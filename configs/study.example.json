@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.1-draft",
+  "status": "template",
+  "task": {
+    "name": null,
+    "objective": null
+  },
+  "physics": {
+    "domain": null,
+    "model_ref": null,
+    "conventions_ref": null,
+    "assumptions": []
+  },
+  "inputs": [],
+  "execution": {
+    "backend": null,
+    "parameters": {}
+  },
+  "validation": {
+    "criteria": []
+  },
+  "outputs": {
+    "artifacts": []
+  }
+}
