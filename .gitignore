@@ -1,0 +1,44 @@
+# Local environments and secrets
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+/secrets/
+*.pem
+*.key
+credentials*.json
+
+# Python and packaging
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local research data and execution products
+/data/
+/runs/
+/outputs/
+/artifacts/
+/checkpoints/
+*.log
+*.root
+*.lhe
+*.lhe.gz
+*.hepmc
+*.hepmc.gz
+*.lhco
+*.lhco.gz
+
+# Editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
