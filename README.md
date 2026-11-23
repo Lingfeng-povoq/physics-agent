@@ -2,7 +2,7 @@
 
 A scaffold for a parton distribution function research agent.
 
-本项目面向 **PDF（parton distribution functions，部分子分布函数）研究**。当前技术参考为 [NNPDF 开源代码](https://nnpdf.mi.infn.it/nnpdf-open-source-code/)及其[技术文档](https://docs.nnpdf.science/index.html)，并为以后接入课题组内部 PDF、分析工具或拟合程序预留接口。
+本项目面向 **PDF（parton distribution functions，部分子分布函数）研究**。当前技术参考为 [NNPDF 开源代码](https://nnpdf.mi.infn.it/nnpdf-open-source-code/)及其[技术文档](https://docs.nnpdf.science/index.html)，并为以后接入特定 PDF、分析工具或拟合程序预留接口。
 
 **当前状态：骨架阶段。** 已确定研究方向；首个具体任务、运行环境和模型宿主仍待确定。尚未接入 LHAPDF、validphys、n3fit 或内部软件，未实现科学计算、任务执行或结果验证。配置示例是字段草案，不是可运行的 NNPDF runcard。
 
