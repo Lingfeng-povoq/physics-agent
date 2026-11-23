@@ -15,6 +15,13 @@ A reproducible NNPDF research executor for an external agent harness.
 
 首项实际结果：中心 χ² = **21.33043960**，N = **16**，χ²/N = **1.33315248**，replica χ² 均值 = **21.39802802**，标准差 = **1.11699832**。独立的协方差二次型计算还交叉检查了中心值与全部 100 个 replicas。范围、约定、参考值和兼容处理见 [复现记录](docs/reproduction.md)。这些计算使用已发布 PDF，没有重新训练 PDF。
 
+## 首个冻结 benchmark
+
+已有的 ATLAS 示例现已整理为 [NNPDF W+jet benchmark v1](benchmarks/nnpdf-wplus-jet-v1/README.md)：
+固定原文图表、数据与理论输入、分箱、统计定义、五项参考值及舍入容差，并提供独立验收程序和未来新会话使用的固定任务。
+它是公开的开发基准；当前只验收数值复现，尚未评测 Agent 自主完成率。
+PDF 研究的物理问题、典型文章结构以及 Han、Ma、Xie / CT18 的参考线索见 [PDF 论文与 Agent 能力地图](docs/pdf-paper-map.md)。
+
 ## 安装与运行
 
 已执行的科学环境为 Linux x86_64、Python 3.12.14、NNPDF 4.1.6、LHAPDF 6.5.6。LHAPDF 是单独的编译依赖。环境文件提供本地 Conda 安装入口，详细步骤和实际测试范围见 [环境说明](docs/environment.md)。

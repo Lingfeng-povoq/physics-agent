@@ -31,3 +31,12 @@ from the presence of an output file. Current executable examples are
 - Diagnose missing assets, incompatible interfaces or numerical failures from evidence. Fix the responsible layer and start a new run; do not overwrite previous evidence or loosen reference tolerances to obtain a pass.
 - Unsupported tasks require implementing and validating a new capability. Do not present a placeholder or a surrogate calculation as the requested physics.
 - Record scope: using released PDF grids is not a PDF refit. A dataset-level chi-squared benchmark is not a reproduction of a full global fit.
+
+## Frozen benchmark
+
+The first fixed benchmark is benchmarks/nnpdf-wplus-jet-v1/README.md. Its
+contract, input pins, task identity and public reference tolerances are frozen.
+Use its independent checker and the separately invoked native validphys output.
+Do not edit benchmark definitions or the checker to obtain a pass. Numerical
+reproduction and autonomous-agent evaluation are different claims; the latter
+has not been performed by defining this benchmark.
