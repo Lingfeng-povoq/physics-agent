@@ -6,14 +6,14 @@ import importlib.util
 import json
 import os
 from pathlib import Path
-import signal
 import subprocess
 import sys
 import uuid
 
 from physics_agent.state.records import event, files_record, now, sha256, write_json
-from physics_agent.tools.assets import prepare_assets
+from physics_agent.tools.assets import prepare_assets, verify_assets
 from physics_agent.validation.contracts import load_task
+from physics_agent.workflows.processes import stop_process_group
 
 
 def doctor():
@@ -52,12 +52,7 @@ def run_task(task_path, runs_root, assets_root):
         try:
             code = process.wait(timeout=task["execution"]["timeout_seconds"])
         except (subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
-            os.killpg(process.pid, signal.SIGTERM)
-            try:
-                process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                os.killpg(process.pid, signal.SIGKILL)
-                process.wait()
+            stop_process_group(process)
             code = 124 if isinstance(exc, subprocess.TimeoutExpired) else 130
             write_json(output / "error.json", {"type": type(exc).__name__, "message": "Worker stopped; partial outputs do not constitute a completed result"})
     result_path = output / "result.json"
@@ -66,7 +61,7 @@ def run_task(task_path, runs_root, assets_root):
         manifest["status"] = result["status"]
         manifest["reference_validation"] = result["reference_validation"]["status"]
     else:
-        manifest["status"] = "timed_out" if code == 124 else "failed"
+        manifest["status"] = "timed_out" if code == 124 else ("interrupted" if code == 130 else "failed")
     manifest.update(finished_at=now(), returncode=code)
     event(output, "worker_finished", returncode=code)
     manifest["artifacts"] = files_record([p for p in output.rglob("*") if p.name != "manifest.json"], output)
@@ -85,6 +80,15 @@ def main(argv=None):
             command.add_argument("--assets-dir", type=Path, default=Path("data"))
         if name == "run":
             command.add_argument("--runs-dir", type=Path, default=Path("runs"))
+        if name == "prepare":
+            command.add_argument("--offline", action="store_true", help="Verify prepared inputs without downloading or extracting")
+    benchmark = commands.add_parser("benchmark", help="Run a frozen benchmark through native CLI, independent acceptance and reporting")
+    benchmark.add_argument("benchmark_id")
+    benchmark.add_argument("--repository-root", type=Path, default=Path.cwd())
+    benchmark.add_argument("--assets-dir", type=Path, default=Path("data"))
+    benchmark.add_argument("--runs-dir", type=Path, default=Path("runs"))
+    benchmark.add_argument("--offline", action="store_true")
+    benchmark.add_argument("--preparation-timeout", type=int, default=1800)
     status = commands.add_parser("status")
     status.add_argument("run_directory", type=Path)
     args = parser.parse_args(argv)
@@ -94,7 +98,18 @@ def main(argv=None):
             value = doctor()
             code = 0 if value["ready"] else 2
         elif args.command == "status":
-            value = json.loads((args.run_directory / "manifest.json").read_text())
+            filename = "workflow.json" if (args.run_directory / "workflow.json").is_file() else "manifest.json"
+            value = json.loads((args.run_directory / filename).read_text())
+        elif args.command == "benchmark":
+            from physics_agent.workflows.benchmark import run_benchmark
+            result, code = run_benchmark(args.benchmark_id, args.repository_root, args.runs_dir,
+                                         args.assets_dir, offline=args.offline,
+                                         preparation_timeout=args.preparation_timeout)
+            value = {key: result[key] for key in ["benchmark_id", "status", "returncode", "workflow_directory",
+                     "calculation_status", "native_execution_status", "independent_acceptance",
+                     "reference_validation", "agent_autonomy_evaluation", "failure"]}
+            report = Path(result["workflow_directory"]) / "report.md"
+            value["report"] = str(report) if report.is_file() and result["stages"][-1]["status"] == "completed" else None
         else:
             task = load_task(args.task)
             if args.command == "plan":
@@ -103,7 +118,7 @@ def main(argv=None):
                          "download_budget_bytes": sum(a["max_bytes"] for a in task["assets"]), "execution": task["execution"],
                          "requires": task["inputs"], "expected": task["validation"]["expected"]}
             elif args.command == "prepare":
-                receipts = prepare_assets(task, args.assets_dir)
+                receipts = (verify_assets if args.offline else prepare_assets)(task, args.assets_dir)
                 value = {"status": "prepared", "assets_directory": str(args.assets_dir.resolve()), "assets": [r["asset"]["name"] for r in receipts]}
             else:
                 value, code = run_task(args.task, args.runs_dir, args.assets_dir)
