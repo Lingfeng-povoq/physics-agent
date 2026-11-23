@@ -18,7 +18,9 @@ python -m pip install -e .
 physics-agent doctor
 ```
 
-Conda-forge 提供 Linux / Python 3.12 的 LHAPDF 6.5.6 包；**本次没有实际执行这份 Conda 环境的求解与安装**，它是本地便捷入口，数值验收应再次运行 ATLAS 基准。LHAPDF 原生库及 Python 绑定必须安装在当前 Python 能找到的环境中。不要用过时或来源不同的同名 PyPI 包替代原生 LHAPDF。
+最初的会话环境使用源码编译路线。随后用户提供的本地验收报告确认：仓库基线 `1cb70689cb70427e00754c8471a413ec7b33ba45` 的 `environment.yml` 已用 Micromamba 在 WSL2 / Ubuntu 24.04.4、Python 3.12.16 的新环境中安装成功，完整 benchmark 通过 104/104。该结果来自用户交付的部署报告，不是本会话直接操作其 WSL 得到。已经完成该验收的环境可以继续用于后续工作，无需为此前已解决的安装中断重复部署。
+
+LHAPDF 原生库及 Python 绑定必须安装在当前 Python 能找到的环境中。不要用过时或来源不同的同名 PyPI 包替代原生 LHAPDF。更新本项目的工作流代码可在已激活环境中执行 `python -m pip install -e . --no-deps`，保留原科学依赖。
 
 若用官方源码编译：先建立 Python 3.12 虚拟环境，安装包快照和 Python 开发头文件、C++ 编译工具；在 LHAPDF 源码目录运行 `./configure --prefix=<环境路径> --disable-static`、`make` 和 `make install`，再安装本项目。根据安装路径设置 `PATH`、`LD_LIBRARY_PATH` 和必要的 `PYTHONPATH`。本次宿主的 Python 前缀经过重定位，因此额外修正了 LHAPDF 生成的 `wrappers/python/build.py` 中 `/install/` 前缀的定位；这属于宿主路径修复，没有修改物理代码，正常本地 Python 安装通常不需要。
 

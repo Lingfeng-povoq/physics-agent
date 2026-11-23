@@ -101,6 +101,8 @@ NNPDF 的候选路径为 `vp-setupfit → n3fit → evolven3fit → postfit`，�
 
 在单项工具之上，`workflows/benchmark.py` 为冻结的 `nnpdf-wplus-jet-v1` 提供完整控制器：先验证冻结定义，再检查环境、准备资产、调用现有科学 worker、独立启动 validphys CLI、调用冻结的 `check.py`，最后形成报告。它只负责阶段顺序、证据关联、失败处理和完成条件；物理计算保持在原有适配代码与 NNPDF 中，参考值验收保持在冻结 checker 中。接口和状态定义见 [工作流说明](benchmark-workflow.md)。
 
-`workflow.json` 是可检查的执行记录，尚不是可恢复作业状态机。当前控制器是同步、本地的一次运行；失败后建立新运行目录。采用这一层是为了让宿主能稳定调用并审查完整任务；宿主的自然语言规划、工具选择及人工介入率还需要单独评测。
+`workflow.json` 与独立 checkpoint 现在共同支持 W+jet 的阶段接续。`resume` 在新目录重新核对输入、环境和资产，然后按数值输入指纹和产物哈希复用计算、原生结果或验收证据；失效从对应阶段向后传播。`workflows/recovery.py` 管理这些身份、证据与本地活动进程检查，不引入新的物理计算。详情见 [可恢复执行](resumable-workflow.md) 和 [实测记录](resumable-workflow-validation.md)。
+
+控制器仍为同步本地进程，不提供分布式调度或训练断点续训。宿主的自然语言规划、工具选择及人工介入率还需要单独评测。
 
 发布 PDF 的插值和实验数据分析是已验证能力。自主选择任意物理问题的建模假设、生成新过程理论网格、全局重拟合及统计结论审查，仍需要分别实现并验证。

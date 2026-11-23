@@ -32,6 +32,8 @@ physics-agent status runs/<实际返回的目录名>
 
 `status` 识别完整工作流的 `workflow.json`，也兼容旧单项任务的 `manifest.json`。命令成功时可阅读目录内 `report.md`；失败时也会尽可能生成报告。报告阶段本身写入失败时，以 `workflow.json` 和错误状态为准。
 
+已有运行可用 `physics-agent resume "runs/实际已有的目录" --repository-root . --offline` 接续。它在新目录核对并复用有效阶段，详见 [可恢复执行](resumable-workflow.md)。本页的 `benchmark` 命令仍从头执行全部阶段。
+
 ## 七个阶段及完成条件
 
 | 阶段 | 输入与动作 | 完成证据 |
@@ -50,7 +52,7 @@ physics-agent status runs/<实际返回的目录名>
 
 ## 证据与状态
 
-总目录保存 `task.json`、`benchmark_snapshot/`、`workflow_sources.json`、`environment_check.json`、`events.jsonl`、`stages/`、`science/`、`native/`、`grade.json`、`report.md` 和最终 `workflow.json`。失败时只保存已产生的部分；缺少产物不会补造。
+总目录保存 `task.json`、`benchmark_snapshot/`、`workflow_sources.json`、`environment_check.json`、`events.jsonl`、`stages/`、`science/`、`native/`、`grade.json`、`report.md` 和最终 `workflow.json`。v0.4 增加 `checkpoints/` 和 `workflow.lock`；接续时部分科学目录来自原尝试，实际路径与清单记录在 checkpoint 中。失败时只保存已产生的部分；缺少产物不会补造。
 
 各外部命令记录实际 argv、cwd、PID、时间、超时和退出码，以及独立的 stdout/stderr 日志。科学 worker 沿用已有 manifest 与日志。总目录的产物索引保存相对路径、字节数与 SHA256；`workflow.json` 本身不递归计算自己的哈希。
 
@@ -84,7 +86,7 @@ physics-agent status runs/<实际返回的目录名>
 
 环境检查限 60 秒，资产准备默认限 1800 秒，可用 `--preparation-timeout` 在 1–3600 秒内调整；科学 worker 使用冻结的 2 线程、600 秒；原生 CLI 限 600 秒；checker 限 120 秒。安装不在命令范围内。完整流程并不承诺 600 秒内结束，冻结的 600 秒预算针对科学 worker。
 
-超时、Ctrl-C 及主线程收到的 SIGTERM 会尝试终止当前受管理子进程组，并清理仍存活的组内后代。SIGKILL、系统崩溃或存储彻底不可写时无法保证完成最终记录。这一版是同步的本地运行，不提供队列、自动重试、阶段续跑或训练 checkpoint 恢复。
+超时、Ctrl-C 及主线程收到的 SIGTERM 会尝试终止当前受管理子进程组，并清理仍存活的组内后代。SIGKILL、系统崩溃或存储彻底不可写时无法保证完成最终记录。v0.4 的 `resume` 可核对已落盘的阶段 checkpoint 并接续；未完成阶段重新执行。当前仍是同步的本地运行，不提供队列、自动重试或训练 checkpoint 恢复。
 
 ## 物理与评测范围
 
