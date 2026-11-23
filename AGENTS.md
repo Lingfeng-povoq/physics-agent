@@ -1,11 +1,12 @@
 # Project instructions
 
-This repository is a scaffold for a parton distribution function (PDF) research
-agent. NNPDF is the initial technical reference. Future research-group PDF sets,
-analysis tools, or fitting codes may be connected; their formats are not known.
-The first executable scientific task has not been selected.
+This repository provides an executable parton distribution function (PDF)
+research toolkit for an external agent harness. NNPDF is the initial technical
+reference. Two pilot backends are implemented: published PDF comparisons and
+dataset chi-squared analysis. Future PDF sources and fitting codes may be
+connected; a full fitting workflow and an internal LLM loop are not implemented.
 
-- Keep changes within the user's requested scope; preserve the lightweight scaffold.
+- Keep changes within the user's requested scope; preserve independently callable scientific tools.
 - Follow the module boundaries in `docs/architecture.md`.
 - Separate PDF sources from analysis backends and fitting backends. A PDF grid does not imply that the fit can be reproduced.
 - Reuse verified upstream APIs, CLIs and runcards; record the exact software and data versions used.
@@ -15,3 +16,18 @@ The first executable scientific task has not been selected.
 - Label templates and unimplemented capabilities explicitly. Do not invent results or describe unrun checks as passed.
 - Keep secrets, large datasets, private PDF assets and run outputs out of version control. Apply the research group's sharing rules to any internal inputs and derived outputs.
 - Do not choose a license, publish a package, or introduce a domain-specific dependency without a task that calls for it.
+
+## Research execution
+
+Read `docs/agent-workflow.md` before carrying out a research task. Use the real
+CLI and inspect its artifacts; never infer numerical success from a plan or
+from the presence of an output file. Current executable examples are
+`configs/nnpdf40-vs31.json` and `configs/atlas-wplus-jet.json`.
+
+- Establish the scientific question, reference target, physical inputs and acceptance criteria before computing.
+- Run `doctor`, validate with `plan`, prepare explicitly pinned assets, then run the task and inspect its manifest, result, logs and numerical checks.
+- Keep execution status, numerical checks and published-reference validation distinct. `not_assessed` is not a passed reproduction.
+- Preserve PDF member semantics, dataset variant, theory ID, cuts and covariance prescription. Do not silently change scientific inputs to make a run succeed.
+- Diagnose missing assets, incompatible interfaces or numerical failures from evidence. Fix the responsible layer and start a new run; do not overwrite previous evidence or loosen reference tolerances to obtain a pass.
+- Unsupported tasks require implementing and validating a new capability. Do not present a placeholder or a surrogate calculation as the requested physics.
+- Record scope: using released PDF grids is not a PDF refit. A dataset-level chi-squared benchmark is not a reproduction of a full global fit.
