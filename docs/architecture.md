@@ -4,7 +4,7 @@
 
 研究方向已确定为 PDF（parton distribution functions，部分子分布函数）。当前以 NNPDF 的公开软件和文档为技术参考，未来允许接入特定 PDF 或软件。首个可执行任务为公开 PDF 比较，以及 NNPDF 软件论文的 ATLAS W+jet χ² 分析复现。已在 Linux / Python 3.12 环境运行；LLM 宿主保持可替换。
 
-本文件同时记录当前边界与后续设计。`pdf_compare`、`dataset_chi2`、输入准备、数值验证和运行记录已实现；拟合、HPC 调度、自定义 PDF 格式和 MCP 服务尚未实现。当前执行器通过可选依赖调用 NNPDF 4.1.6 / LHAPDF 6.5.6，详细验收见 [复现记录](reproduction.md)。
+本文件同时记录当前边界与后续设计。`pdf_compare`、`dataset_chi2`、输入准备、数值验证、运行记录及 W+jet 完整 benchmark 工作流已实现；拟合、HPC 调度、自定义 PDF 格式和 MCP 服务尚未实现。当前执行器通过可选依赖调用 NNPDF 4.1.6 / LHAPDF 6.5.6，详细验收见 [复现记录](reproduction.md) 和 [工作流实测](benchmark-workflow-validation.md)。
 
 ## 从 NNPDF 复用什么
 
@@ -48,7 +48,7 @@ NNPDF 的候选路径为 `vp-setupfit → n3fit → evolven3fit → postfit`，�
 | `configs/` | 研究目标、PDF 引用、数据/理论资产引用、原生 runcard 引用和验收条件 |
 | `skills/` | 任务适用范围、物理解释、操作步骤、诊断和结果解读 |
 | `physics_agent.tools` | PDF 数据接口、分析后端和拟合后端的薄适配 |
-| `physics_agent.workflows` | 当前：一次有界分析与结果生成；未来：长作业、依赖失效与恢复 |
+| `physics_agent.workflows` | 当前：有界分析、七阶段 benchmark、原生执行与独立验收；未来：长作业、依赖失效与恢复 |
 | `physics_agent.state` | 配置、软件/数据版本、种子、成员清单、日志和产物引用 |
 | `physics_agent.validation` | 输入约定、数值稳定性、物理基准和结论适用范围 |
 
@@ -98,5 +98,9 @@ NNPDF 的候选路径为 `vp-setupfit → n3fit → evolven3fit → postfit`，�
 仓库保存领域约定、任务配置和可独立调用的计算工具。自然语言任务的理解、文献检索、方案选择、错误诊断与结论整理由外部 Agent harness 执行；本包没有内置 LLM API 循环。操作规程见 [Agent 工作流](agent-workflow.md)。
 
 执行器的生命周期是 `plan → prepare → run → status`。`prepare` 下载显式列出的 HTTPS 资产，核对 SHA256 并保留上游目录语义；`run` 使用本地 NNPDF loader、独立子进程、线程上限和超时，生成原生 runcard、CSV、图、验证结果和 manifest。结果状态中分别记录程序退出和文献数值验收。每次重算建立新运行目录；目前提供状态读取与可复跑能力，不提供中断拟合的断点续训或作业调度。
+
+在单项工具之上，`workflows/benchmark.py` 为冻结的 `nnpdf-wplus-jet-v1` 提供完整控制器：先验证冻结定义，再检查环境、准备资产、调用现有科学 worker、独立启动 validphys CLI、调用冻结的 `check.py`，最后形成报告。它只负责阶段顺序、证据关联、失败处理和完成条件；物理计算保持在原有适配代码与 NNPDF 中，参考值验收保持在冻结 checker 中。接口和状态定义见 [工作流说明](benchmark-workflow.md)。
+
+`workflow.json` 是可检查的执行记录，尚不是可恢复作业状态机。当前控制器是同步、本地的一次运行；失败后建立新运行目录。采用这一层是为了让宿主能稳定调用并审查完整任务；宿主的自然语言规划、工具选择及人工介入率还需要单独评测。
 
 发布 PDF 的插值和实验数据分析是已验证能力。自主选择任意物理问题的建模假设、生成新过程理论网格、全局重拟合及统计结论审查，仍需要分别实现并验证。
