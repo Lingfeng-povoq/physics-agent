@@ -4,7 +4,7 @@ A reproducible NNPDF research executor for an external agent harness.
 
 本项目面向 **PDF（parton distribution functions，部分子分布函数）研究**。技术参考为 [NNPDF 开源代码](https://nnpdf.mi.infn.it/nnpdf-open-source-code/)及其[技术文档](https://docs.nnpdf.science/index.html)，并为以后接入特定 PDF、分析工具或拟合程序预留接口。
 
-目标是让研究者提供物理问题、数据和验收目标，由 Agent 组织文献检索、计算、验证和报告。**当前已实现两个可运行的分析流程，并实际通过一项论文数值基准；自然语言理解与研究决策由外部 ChatGPT / Codex 等宿主承担。** 本包尚未内置 LLM 循环、全局重拟合或 HPC 调度。
+目标是让研究者提供物理问题、数据和验收目标，由 Agent 理解指定文献，组织计算、验证和报告。**当前已实现两个可运行的分析后端，以及覆盖原生执行、独立验收和报告的完整 W+jet benchmark 工作流；自然语言理解与研究决策由外部 ChatGPT / Codex 等宿主承担。** 本包尚未内置 LLM 循环、全局重拟合或 HPC 调度。
 
 ## 已实际运行的任务
 
@@ -20,6 +20,7 @@ A reproducible NNPDF research executor for an external agent harness.
 已有的 ATLAS 示例现已整理为 [NNPDF W+jet benchmark v1](benchmarks/nnpdf-wplus-jet-v1/README.md)：
 固定原文图表、数据与理论输入、分箱、统计定义、五项参考值及舍入容差，并提供独立验收程序和未来新会话使用的固定任务。
 它是公开的开发基准；当前只验收数值复现，尚未评测 Agent 自主完成率。
+现可通过一个命令执行完整流程；七个必需阶段全部完成才返回 `passed`。本轮真实运行通过 **104/104 项独立检查**，详见 [工作流使用说明](docs/benchmark-workflow.md) 和 [实测记录](docs/benchmark-workflow-validation.md)。冻结的八个 benchmark 文件及科学任务配置保持原样。
 PDF 研究的物理问题、典型文章结构以及 Han、Ma、Xie / CT18 的参考线索见 [PDF 论文与 Agent 能力地图](docs/pdf-paper-map.md)。
 
 ## 安装与运行
@@ -44,24 +45,26 @@ physics-agent prepare configs/nnpdf40-vs31.json --assets-dir data
 physics-agent run configs/nnpdf40-vs31.json --assets-dir data --runs-dir runs
 ```
 
-再运行有固定文献参考值的数据分析：
+运行有固定文献参考值的完整 benchmark：
 
 ```bash
-physics-agent plan configs/atlas-wplus-jet.json
-physics-agent prepare configs/atlas-wplus-jet.json --assets-dir data
-physics-agent run configs/atlas-wplus-jet.json --assets-dir data --runs-dir runs
-physics-agent status runs/<上一步返回的运行目录名>
+physics-agent benchmark nnpdf-wplus-jet-v1 \
+  --repository-root . --assets-dir data --runs-dir runs
+physics-agent status runs/<命令返回的工作流目录名>
 ```
+
+已准备好指定资产时，添加 `--offline`：只核对缓存，不下载或重新解压。命令依次执行任务核对、环境检查、资产准备、科学计算、原生 validphys CLI、冻结验收器和报告。环境需事先安装；本命令不会自动改装环境。此前的 `plan / prepare / run` 单项入口继续保留，单独执行 `run` 不包含新增的完整 benchmark 验收。
 
 PDF 比较的两个压缩包合计约 98 MB；ATLAS 任务另需下载约 **2.81 GB** 的官方 theory 200 压缩包，但只解压本任务相关文件及原有目录。`prepare` 缓存下载并检查 SHA256；`run` 在本地资产上计算，使用线程限制、独立子进程和超时。
 
 每次运行建立独立目录，保存任务快照、原生 validphys runcard、数据与软件版本/哈希、CSV、PNG/SVG、日志、数值检查、文献验收和产物索引。`manifest.json` 中的执行状态与 `reference_validation` 分开记录：没有文献数值参考的任务可以完成计算，但不得宣称已通过文献复现验收。
+完整 benchmark 另外保存 `workflow.json`、独立验收 `grade.json` 和总报告 `report.md`；失败时记录责任阶段、错误类别与后续建议。超时和可处理的中断会停止所管理的进程组，保留该次尝试，重跑使用新目录。
 
 ## 如何交给 Agent
 
 将仓库放在有科学环境和数据访问权限的执行环境中，让具备读写文件、运行进程能力的宿主读取 `AGENTS.md` 与 [Agent 工作流](docs/agent-workflow.md)。例如：
 
-> 阅读 AGENTS.md 和 docs/agent-workflow.md。检查环境，复现 configs/atlas-wplus-jet.json 指定的论文基准；运行真实计算，检查数值验收，报告结果、失败原因和复现范围。
+> 阅读 AGENTS.md、docs/agent-workflow.md 和 docs/benchmark-workflow.md。使用 benchmark 命令执行 nnpdf-wplus-jet-v1，检查 workflow.json、grade.json 与报告，汇报实际结果、失败原因和复现范围。保持冻结的科学输入和验收定义。
 
 Harness 在仓库外管理模型、工具调用和研究循环；本仓库提供领域约定、计算接口与证据记录。同一套接口可供本地 Codex、具备代码执行能力的聊天环境或后续独立应用调用。读取 GitHub 文件本身不会执行计算，也不会自动连接研究者的本地电脑。
 
@@ -69,9 +72,9 @@ Harness 在仓库外管理模型、工具调用和研究循环；本仓库提供
 
 | 路径 | 当前职责 |
 | --- | --- |
-| `src/physics_agent/cli.py` | `doctor / plan / prepare / run / status` |
+| `src/physics_agent/cli.py` | `doctor / plan / prepare / run / benchmark / status` |
 | `src/physics_agent/tools/` | 资产准备、NNPDF / LHAPDF 薄适配、数值计算 |
-| `src/physics_agent/workflows/` | 有界计算 worker、原生 runcard 和结果生成 |
+| `src/physics_agent/workflows/` | 有界计算 worker、完整 benchmark 控制器、进程终止与结果生成 |
 | `src/physics_agent/state/` | 日志、环境与哈希、manifest |
 | `src/physics_agent/validation/` | 配置约定和文献参考值验收 |
 | `configs/` | 两个可运行任务，以及明确标记的长期设计草案 |
@@ -82,6 +85,6 @@ Harness 在仓库外管理模型、工具调用和研究循环；本仓库提供
 python -m pytest -q
 ```
 
-12 项测试已通过；两个真实科学任务另行运行并记录，不在普通单元测试中自动下载大型资产。完整设计见 [架构说明](docs/architecture.md)。当前仅支持这两个后端及 Monte Carlo replicas；Hessian 误差、任意数据导入、拟合与作业恢复需要各自实现和验证。MCP、Plugin、hooks 或正式 skill 可以在工具接口稳定后增加，当前未安装这些集成。
+26 项测试已通过；真实科学任务另行运行并记录，不在普通单元测试中自动下载大型资产。完整设计见 [架构说明](docs/architecture.md)。当前仅支持这两个后端及 Monte Carlo replicas；Hessian 误差、任意数据导入、拟合与作业恢复需要各自实现和验证。MCP、Plugin、hooks 或正式 skill 可以在工具接口稳定后增加，当前未安装这些集成。
 
 仓库名 `physics-agent` 和包名 `physics_agent` 沿用初始项目。大型资产、内部资料和常规运行输出保存在仓库外；仓库目前未选择开源许可证，也未发布软件包。

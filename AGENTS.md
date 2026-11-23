@@ -40,3 +40,18 @@ Use its independent checker and the separately invoked native validphys output.
 Do not edit benchmark definitions or the checker to obtain a pass. Numerical
 reproduction and autonomous-agent evaluation are different claims; the latter
 has not been performed by defining this benchmark.
+
+Use `physics-agent benchmark nnpdf-wplus-jet-v1 --repository-root .
+--assets-dir <cache> --runs-dir <runs>` for the complete frozen workflow. Add
+`--offline` when its assets have already been prepared. Read
+`docs/benchmark-workflow.md`. The command runs all required stages, invokes the
+unchanged independent checker, and writes `workflow.json`, `grade.json` and a
+report. Inspect the overall status and the separate calculation, native CLI,
+independent-acceptance and reference statuses. A low-level `run` command alone
+does not establish complete benchmark acceptance.
+
+On failure, inspect the recorded stage, category and logs. Preserve the failed
+attempt. Environment repair and new capabilities require their own work; this
+workflow does not silently install dependencies, change scientific settings,
+retry indefinitely or resume interrupted work. A fresh process is not a fresh
+LLM session and must not be presented as autonomous-agent evaluation.
