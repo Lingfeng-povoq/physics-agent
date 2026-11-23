@@ -83,6 +83,8 @@ def controlled_workflow(tmp_path, monkeypatch):
     monkeypatch.setattr(workflow, "assets_stage", lambda: {"test_stub": True})
     monkeypatch.setattr(workflow, "calculation_stage", calculation)
     monkeypatch.setattr(workflow, "command", command)
+    # These control-flow fixtures contain no scientific evidence to checkpoint.
+    monkeypatch.setattr(workflow, "save_checkpoint", lambda name: None)
     return workflow, calls
 
 
