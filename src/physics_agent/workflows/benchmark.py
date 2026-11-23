@@ -1,11 +1,12 @@
 """Execute a frozen numerical benchmark, including its independent acceptance.
 
-This is a local, synchronous workflow. It neither runs an LLM nor resumes jobs.
+This is a local, synchronous workflow with validated stage-level resumption.
 The scientific task and the benchmark's independent checker remain unchanged.
 """
 
 from contextlib import contextmanager
 import hashlib
+import inspect
 import json
 import math
 import os
@@ -19,6 +20,7 @@ import uuid
 from physics_agent.state.records import event, files_record, now, sha256, write_json
 from physics_agent.validation.contracts import load_task
 from physics_agent.workflows.processes import stop_process_group
+from physics_agent.workflows import recovery
 
 
 BENCHMARKS = {
@@ -41,8 +43,8 @@ ADVICE = {
     "missing_evidence": "Inspect the producing stage; a successful process exit alone does not establish completion.",
     "validation_error": "Inspect the checker logs and grade.json; do not edit the checker or reference tolerances.",
     "reference_mismatch": "Compare inputs and numerical evidence with the frozen reference; preserve the reported discrepancy.",
-    "timed_out": "Inspect the timed-out stage and its logs; partial outputs are not accepted and no automatic continuation is performed.",
-    "interrupted": "The active managed child was stopped. Preserve this attempt and start a new run when ready.",
+    "timed_out": "Inspect the timed-out stage; resume can reuse completed, verified stages but cannot continue a partially computed stage.",
+    "interrupted": "The active managed child was stopped. Use resume when ready; it preserves this attempt and checks which completed stages remain valid.",
     "reporting_error": "Inspect the report stage and output directory; acceptance evidence alone is not a complete delivery.",
     "internal_error": "Inspect the recorded exception and stage; correct the responsible implementation before rerunning.",
 }
@@ -110,12 +112,17 @@ def handle_termination():
 
 
 class BenchmarkWorkflow:
-    def __init__(self, name, repository, runs, assets, *, offline=False, preparation_timeout=1800):
+    def __init__(self, name, repository, runs, assets, *, offline=False, preparation_timeout=1800,
+                 resume_source=None, from_stage=None):
         if name not in BENCHMARKS:
             raise ValueError(f"Unsupported benchmark: {name}")
         if type(preparation_timeout) is not int or not 1 <= preparation_timeout <= 3600:
             raise ValueError("Preparation timeout must be 1 to 3600 seconds")
+        if from_stage is not None and (resume_source is None or from_stage not in (*recovery.REUSABLE, "report")):
+            raise ValueError("--from-stage requires resume and a supported stage")
         self.name, self.repository = name, Path(repository).resolve()
+        self.source, self.from_stage = resume_source, from_stage
+        self.checkpoints, self.reuse_blocked = {}, None
         self.assets = Path(assets).resolve()
         self.offline, self.preparation_timeout = offline, preparation_timeout
         runs = Path(runs).resolve()
@@ -124,8 +131,9 @@ class BenchmarkWorkflow:
         self.output = runs / f"{name}-{uuid.uuid4().hex[:10]}"
         self.output.mkdir(parents=True, exist_ok=False)
         self.state = {
-            "schema_version": 1, "kind": "benchmark_workflow", "benchmark_id": name,
+            "schema_version": 2, "kind": "benchmark_workflow", "benchmark_id": name,
             "status": "running", "started_at": now(), "workflow_directory": str(self.output),
+            "owner": recovery.process_identity(os.getpid()),
             "repository_directory": str(self.repository), "assets_directory": str(self.assets),
             "offline": offline, "python_executable": sys.executable,
             "timeouts_seconds": {"environment": 60, "assets": preparation_timeout,
@@ -135,6 +143,14 @@ class BenchmarkWorkflow:
             "agent_autonomy_evaluation": "not_performed", "failure": None,
             "stages": [{"name": name, "status": "pending"} for name in STAGES],
         }
+        if self.source:
+            self.state["resume"] = {
+                "source_workflow_directory": str(self.source["directory"]),
+                "source_workflow_sha256": self.source["sha256"],
+                "source_status": self.source["state"]["status"],
+                "source_failure": self.source["state"].get("failure"),
+                "requested_from_stage": from_stage, "decisions": [],
+            }
         self.code = 0
         self.save()
 
@@ -156,6 +172,7 @@ class BenchmarkWorkflow:
             process = subprocess.Popen(record["argv"], cwd=self.repository, env=child_env,
                                        stdout=stdout, stderr=stderr, start_new_session=True)
             record["pid"] = process.pid
+            record["process_identity"] = recovery.process_identity(process.pid)
             write_json(directory / "command.json", record)
             try:
                 code = process.wait(timeout=timeout)
@@ -193,7 +210,9 @@ class BenchmarkWorkflow:
         return {"task_snapshot": "task.json", "frozen_files": "benchmark_snapshot"}
 
     def environment_stage(self):
-        code = self.command("environment", [sys.executable, "-m", "physics_agent.cli", "doctor"], 60)
+        code = self.command("environment", [sys.executable, "-m", "physics_agent.cli", "doctor",
+                            "--fingerprint", "--task", self.output / "task.json",
+                            "--assets-dir", self.assets], 60)
         if code:
             raise WorkflowFailure("environment_error", "Scientific environment diagnosis failed")
         try:
@@ -204,6 +223,12 @@ class BenchmarkWorkflow:
             raise WorkflowFailure("environment_error", f"Unreadable dependency diagnosis: {exc}") from exc
         if self.environment.get("ready") is not True or actual != self.contract["software"]:
             raise WorkflowFailure("environment_error", f"Required versions {self.contract['software']}; found {actual}")
+        self.runtime = self.environment["runtime_fingerprint"]
+        for key, frozen in (("validphys_sources", self.pins["validphys_sources"]),
+                            ("dataset_files", self.pins["dataset_files"])):
+            actual_files = {item["path"]: item["sha256"] for item in self.runtime[key]}
+            if any(actual_files.get(path) != expected for path, expected in frozen.items()):
+                raise WorkflowFailure("input_mismatch", f"Installed {key} differ from the frozen inputs")
         write_json(self.output / "environment_check.json", self.environment)
         return {"diagnosis": "environment_check.json"}
 
@@ -275,6 +300,10 @@ class BenchmarkWorkflow:
         code = self.command("acceptance", command, 120)
         if code not in (0, 1) or not grade_path.is_file():
             raise WorkflowFailure("validation_error", "Independent checker did not produce a readable grading result")
+        return self.evaluate_grade(grade_path, code)
+
+    def evaluate_grade(self, grade_path, code):
+        """Validate both newly executed and hash-verified, reused grading evidence."""
         try:
             grade = read_json(grade_path)
         except (OSError, ValueError) as exc:
@@ -315,6 +344,111 @@ class BenchmarkWorkflow:
             raise WorkflowFailure(category, "Independent acceptance failed: " + "; ".join(failed), 3, "validation_failed")
         return {"grade": "grade.json", **self.state["acceptance_checks"]}
 
+    def stage_identity(self, name):
+        if name == "calculation":
+            return recovery.calculation_identity(
+                self.state["task_canonical_sha256"], sha256(self.directory / "contract.json"),
+                sha256(self.directory / "input-pins.json"), self.assets, self.runtime)
+        if name == "native":
+            code_hash = hashlib.sha256(inspect.getsource(type(self).native_stage).encode()).hexdigest()
+            return recovery.native_identity(self.checkpoints["calculation"], code_hash)
+        return recovery.acceptance_identity(self.checkpoints["calculation"], self.checkpoints["native"],
+                                            sha256(self.directory / "check.py"))
+
+    def save_checkpoint(self, name):
+        if name not in recovery.REUSABLE:
+            return
+        if name == "calculation":
+            values = recovery.validate_science(self.science, self.state["task_canonical_sha256"], self.assets)
+            if recovery.calculation_runtime(self.science) != self.runtime:
+                raise WorkflowFailure("input_mismatch", "Numerical runtime changed between environment check and calculation")
+            artifacts = recovery.evidence(self.science)
+        elif name == "native":
+            values = {"native_directory": str(self.native), "native_execution_status": "completed"}
+            artifacts = recovery.evidence(self.native)
+        else:
+            path = Path(self.state["grade_path"])
+            values, artifacts = {"grade_path": str(path)}, recovery.evidence(path.parent, [path])
+        value = recovery.checkpoint(name, self.name, self.stage_identity(name), artifacts, values)
+        self.checkpoints[name] = value
+        directory = self.output / "checkpoints"
+        directory.mkdir(exist_ok=True)
+        path = directory / (name + ".json")
+        write_json(path, value)
+        record = next(item for item in self.state["stages"] if item["name"] == name)
+        record.update(checkpoint=str(path.relative_to(self.output)), checkpoint_sha256=sha256(path))
+
+    def try_reuse(self, name):
+        if not self.source or name not in recovery.REUSABLE:
+            return None
+        decision = {"stage": name, "action": "executed"}
+        self.state["resume"]["decisions"].append(decision)
+        try:
+            if self.reuse_blocked:
+                raise ValueError(f"Upstream stage {self.reuse_blocked} is being executed again")
+            if self.from_stage and STAGES.index(name) >= STAGES.index(self.from_stage):
+                raise ValueError(f"Explicitly requested execution from {self.from_stage}")
+            if self.source["state"]["schema_version"] == 1:
+                candidate = recovery.legacy_checkpoint(self.source, name, self.checkpoints)
+            else:
+                path = self.source["directory"] / "checkpoints" / (name + ".json")
+                if not path.is_file():
+                    raise ValueError(f"No completed {name} checkpoint in the source attempt")
+                record = next(item for item in self.source["state"]["stages"] if item["name"] == name)
+                if record.get("checkpoint_sha256") and sha256(path) != record["checkpoint_sha256"]:
+                    raise ValueError(f"Saved {name} checkpoint changed")
+                candidate = read_json(path)
+            if (candidate["schema_version"] != 1 or candidate["stage"] != name
+                    or candidate["benchmark_id"] != self.name
+                    or candidate["fingerprint"] != canonical_hash(candidate["identity"])):
+                raise ValueError("Checkpoint identity is invalid")
+            expected = self.stage_identity(name)
+            if candidate["identity"] != expected:
+                fields = recovery.changed_fields(candidate["identity"], expected)
+                raise ValueError("Changed inputs: " + ", ".join(fields[:8]))
+            recovery.verify_evidence(candidate["evidence"])
+            values = candidate["state"]
+            if name == "calculation":
+                science = Path(values["scientific_run_directory"])
+                if candidate["evidence"]["root"] != str(science):
+                    raise ValueError("Calculation evidence points to another directory")
+                values = recovery.validate_science(science, self.state["task_canonical_sha256"], self.assets)
+                self.science = science
+                self.state.update(values)
+                outputs = {"run_directory": os.path.relpath(science, self.output)}
+            elif name == "native":
+                native = Path(values["native_directory"])
+                if candidate["evidence"]["root"] != str(native) or any(not (native / p).is_file() for p in
+                        ("input/runcard.yaml", "tables/dataset_chi2_table.csv", "figures/plot_chi2dist.png")):
+                    raise ValueError("Native checkpoint is incomplete")
+                self.native = native
+                self.state.update(native_directory=str(native), native_execution_status="completed")
+                outputs = {"directory": os.path.relpath(native, self.output)}
+            else:
+                load_benchmark(self.repository, self.name)
+                old_grade = Path(values["grade_path"])
+                if (candidate["evidence"]["root"] != str(old_grade.parent)
+                        or old_grade.name not in {r["path"] for r in candidate["evidence"]["files"]}):
+                    raise ValueError("Grade is not covered by checkpoint evidence")
+                # Keep a local grade copy; its scientific/native paths still bind
+                # exactly the verified original directories, not new placeholders.
+                grade = self.output / "grade.json"
+                grade.write_bytes(old_grade.read_bytes())
+                outputs = self.evaluate_grade(grade, 0)
+            decision.update(action="reused", reason="Matching input fingerprint and verified output hashes",
+                            evidence_directory=candidate["evidence"]["root"])
+            return outputs
+        except (OSError, ValueError, KeyError, TypeError, StopIteration, WorkflowFailure) as exc:
+            decision["reason"] = str(exc)
+            self.reuse_blocked = self.reuse_blocked or name
+            if name == "acceptance":
+                for key in ("metrics", "acceptance_checks", "grade_path"):
+                    self.state.pop(key, None)
+                self.state.update(independent_acceptance="running", reference_validation="not_assessed")
+                # A rejected old grade must not survive a failed checker launch.
+                (self.output / "grade.json").unlink(missing_ok=True)
+            return None
+
     def report_stage(self):
         state = self.state
         rows = [f"# {self.name}", "", f"Workflow outcome: **{self.outcome}**", "",
@@ -322,10 +456,18 @@ class BenchmarkWorkflow:
                 "## Status", "", "| Check | Status |", "| --- | --- |"]
         for key in ("calculation_status", "native_execution_status", "independent_acceptance", "reference_validation", "agent_autonomy_evaluation"):
             rows.append(f"| {key} | {state[key]} |")
-        rows += ["", "## Stages", "", "| Stage | Status |", "| --- | --- |"]
-        rows += [f"| {s['name']} | {s['status']} |" for s in state["stages"] if s["name"] != "report"]
+        rows += ["", "## Stages", "", "| Stage | Status | Execution |", "| --- | --- | --- |"]
+        rows += [f"| {s['name']} | {s['status']} | {s.get('execution', 'not_started')} |"
+                 for s in state["stages"] if s["name"] != "report"]
+        if "resume" in state:
+            resume = state["resume"]
+            rows += ["", "## Resumption", "", f"Source: `{resume['source_workflow_directory']}`", "",
+                     f"Previous outcome: {resume['source_status']}", "",
+                     "| Stage | Action | Reason |", "| --- | --- | --- |"]
+            rows += [f"| {d['stage']} | {d['action']} | {d['reason']} |" for d in resume["decisions"]]
+            rows += ["", "Reused evidence remains in its original directory. Preserve those directories with this attempt."]
         if state.get("metrics"):
-            rows += ["", "## Independently recomputed values", "",
+            rows += ["", "## Values from independent acceptance", "",
                      "| Quantity | Computed | Reference | Absolute tolerance |", "| --- | ---: | ---: | ---: |"]
             for name, spec in state["required_values"].items():
                 rows.append(f"| {name} | {state['metrics'].get(name, 'missing')} | {spec['value']} | {spec['atol']} |")
@@ -337,18 +479,19 @@ class BenchmarkWorkflow:
                  "- [Events](events.jsonl)"]
         for key, label in (("scientific_run_directory", "Scientific run"), ("native_directory", "Native CLI output"), ("grade_path", "Independent grading")):
             if key in state and Path(state[key]).exists():
-                relative = Path(state[key]).relative_to(self.output)
-                rows.append(f"- [{label}]({relative})")
+                relative = os.path.relpath(state[key], self.output)
+                rows.append(f"- [{label}](<{relative}>)")
         rows += ["", "## Scope", "", state.get("claim_scope", "No scientific claim; input validation failed."),
                  "", "This is numerical workflow validation using released PDFs and theory tables. "
                  "The native CLI shares NNPDF's implementation. No PDF refit or autonomous-agent evaluation was performed.", "",
-                 "Stage records support inspection; automatic resumption and checkpoint recovery are not implemented.", ""]
+                 "Resume validates completed stage checkpoints and records reuse explicitly. "
+                 "It does not continue a partially computed stage or a PDF training checkpoint.", ""]
         (self.output / "report.md").write_text("\n".join(rows), encoding="utf-8")
         return {"report": "report.md"}
 
     def stage(self, name):
         record = next(item for item in self.state["stages"] if item["name"] == name)
-        record.update(status="running", started_at=now())
+        record.update(status="running", started_at=now(), execution="executed")
         self.state["current_stage"] = name
         status_key = {"calculation": "calculation_status", "native": "native_execution_status",
                       "acceptance": "independent_acceptance"}.get(name)
@@ -357,7 +500,12 @@ class BenchmarkWorkflow:
         event(self.output, name, status="running")
         self.save()
         try:
-            record["outputs"] = getattr(self, name + "_stage")()
+            reused = self.try_reuse(name)
+            if reused is not None:
+                record["outputs"], record["execution"] = reused, "reused"
+            else:
+                record["outputs"] = getattr(self, name + "_stage")()
+            self.save_checkpoint(name)
             record["status"] = "completed"
         except (Exception, KeyboardInterrupt) as exc:
             if not isinstance(exc, WorkflowFailure):
@@ -380,6 +528,10 @@ class BenchmarkWorkflow:
         return record["status"] == "completed"
 
     def run(self):
+        with recovery.workflow_lock(self.output):
+            return self._run()
+
+    def _run(self):
         self.outcome = "passed"
         with handle_termination():
             for name in STAGES[:-1]:
@@ -399,3 +551,15 @@ class BenchmarkWorkflow:
 
 def run_benchmark(name, repository, runs, assets, **kwargs):
     return BenchmarkWorkflow(name, repository, runs, assets, **kwargs).run()
+
+
+def resume_benchmark(source, repository, runs=None, assets=None, **kwargs):
+    # Hold a shared source lock while reading and using its immutable evidence.
+    with recovery.workflow_lock(source, shared=True):
+        parent = recovery.read_source(source)
+        return BenchmarkWorkflow(
+            parent["state"]["benchmark_id"], repository,
+            runs if runs is not None else parent["directory"].parent,
+            assets if assets is not None else parent["state"]["assets_directory"],
+            resume_source=parent, **kwargs,
+        ).run()
