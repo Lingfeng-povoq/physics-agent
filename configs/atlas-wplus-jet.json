@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "execution": {
+    "timeout_seconds": 600,
+    "threads": 2,
+    "versions": {
+      "nnpdf": "4.1.6",
+      "lhapdf": "6.5.6"
+    }
+  },
+  "validation": {
+    "native_rtol": 1e-9,
+    "native_atol": 1e-9,
+    "expected": {
+      "central_mean": {
+        "value": 21.33,
+        "atol": 0.005
+      },
+      "npoints": {
+        "value": 16,
+        "atol": 0
+      },
+      "chi2_per_data": {
+        "value": 1.333,
+        "atol": 0.0005
+      },
+      "perreplica_mean": {
+        "value": 21.4,
+        "atol": 0.005
+      },
+      "perreplica_std": {
+        "value": 1.117,
+        "atol": 0.0005
+      }
+    }
+  },
+  "name": "atlas-wplus-jet-paper-benchmark",
+  "objective": "Reproduce the 16-point ATLAS W+jet chi-squared example from the NNPDF framework paper using the published NNPDF3.1 NNLO ensemble.",
+  "reference": {
+    "url": "https://arxiv.org/abs/2109.02671v1",
+    "target": "Figures 3.2 and 3.3; numerical table in Figure 3.3",
+    "scope": "Data-theory analysis reproduction against five published rounded quantities, using current validphys with the explicit legacy dataset variant. No PDF refit."
+  },
+  "backend": "dataset_chi2",
+  "inputs": {
+    "pdfs": [
+      "NNPDF31_nnlo_as_0118"
+    ],
+    "dataset_input": {
+      "dataset": "ATLAS_WJ_8TEV_WP-PT",
+      "variant": "legacy",
+      "cfac": [
+        "QCD"
+      ]
+    },
+    "theoryid": 200,
+    "use_cuts": "nocuts",
+    "use_t0": false
+  },
+  "assets": [
+    {
+      "name": "NNPDF31_nnlo_as_0118.tar.gz",
+      "url": "https://lhapdfsets.web.cern.ch/current/NNPDF31_nnlo_as_0118.tar.gz",
+      "sha256": "17035bb64f103f8eb362b9c5ac49281e2fabe0418d0256236b7cb9d6ab9e82af",
+      "destination": "pdfsets",
+      "archive_root": "NNPDF31_nnlo_as_0118",
+      "select": "",
+      "max_bytes": 60000000,
+      "max_expanded_bytes": 250000000
+    },
+    {
+      "name": "theory_200.tgz",
+      "url": "https://nnpdf.web.cern.ch/nnpdf/tables/theory_200.tgz",
+      "sha256": "4b8acfb9fc2b8c73934bb04fc052c893e19a3f18ea69861d5c80a25c974f106b",
+      "destination": "nnpdf/theories",
+      "archive_root": "theory_200",
+      "select": "ATLAS_WP_JET_8TEV_PT",
+      "max_bytes": 3000000000,
+      "max_expanded_bytes": 100000000
+    }
+  ]
+}
