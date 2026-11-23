@@ -2,9 +2,9 @@
 
 ## 目标与阶段
 
-研究方向已确定为 PDF（parton distribution functions，部分子分布函数）。当前以 NNPDF 的公开软件和文档为技术参考，未来允许接入课题组内部 PDF 或软件。首个科研任务、运行环境、LLM 宿主与交付协议尚未确定。
+研究方向已确定为 PDF（parton distribution functions，部分子分布函数）。当前以 NNPDF 的公开软件和文档为技术参考，未来允许接入特定 PDF 或软件。首个可执行任务为公开 PDF 比较，以及 NNPDF 软件论文的 ATLAS W+jet χ² 分析复现。已在 Linux / Python 3.12 环境运行；LLM 宿主保持可替换。
 
-本文件是设计约定；列出的接口和能力均未实现。保留现有 Python 骨架的职责边界，暂不新增运行依赖。
+本文件同时记录当前边界与后续设计。`pdf_compare`、`dataset_chi2`、输入准备、数值验证和运行记录已实现；拟合、HPC 调度、自定义 PDF 格式和 MCP 服务尚未实现。当前执行器通过可选依赖调用 NNPDF 4.1.6 / LHAPDF 6.5.6，详细验收见 [复现记录](reproduction.md)。
 
 ## 从 NNPDF 复用什么
 
@@ -48,13 +48,13 @@ NNPDF 的候选路径为 `vp-setupfit → n3fit → evolven3fit → postfit`，�
 | `configs/` | 研究目标、PDF 引用、数据/理论资产引用、原生 runcard 引用和验收条件 |
 | `skills/` | 任务适用范围、物理解释、操作步骤、诊断和结果解读 |
 | `physics_agent.tools` | PDF 数据接口、分析后端和拟合后端的薄适配 |
-| `physics_agent.workflows` | 阶段推进、输入变更导致的失效、长作业与恢复 |
+| `physics_agent.workflows` | 当前：一次有界分析与结果生成；未来：长作业、依赖失效与恢复 |
 | `physics_agent.state` | 配置、软件/数据版本、种子、成员清单、日志和产物引用 |
 | `physics_agent.validation` | 输入约定、数值稳定性、物理基准和结论适用范围 |
 
 协调器将用户目标转为研究配置，调用已有计算能力，并把产物与验证证据关联。验证失败时保留诊断，由工作流决定修复、重算或结束。
 
-优先使用 Python API 或 CLI；NNPDF 内部的分析配置保持原生 YAML runcard。项目的 JSON 示例仅为外层任务草案，不替代这些 runcard。MCP 可在需要跨宿主调用时暴露稳定工具；Plugin 用于封装交付，hooks 用于确定性的前后检查。这些机制均按需求再实现。
+优先使用 Python API 或 CLI；NNPDF 内部的分析配置保持原生 YAML runcard。两个已实现后端使用外层 JSON 任务配置，并生成可检阅的原生 runcard；`study.example.json` 仍是长期设计草案。MCP 可在需要跨宿主调用时暴露稳定工具；Plugin 用于封装交付，hooks 用于确定性的前后检查。这些机制均按需求再实现。
 
 ## PDF 特有的验证边界
 
@@ -66,7 +66,7 @@ NNPDF 的候选路径为 `vp-setupfit → n3fit → evolven3fit → postfit`，�
 - 数值检查可包括对原生工具的复现、插值或积分收敛和预期极限。求和规则检查须注明积分范围与尾部处理。
 - 拟合诊断需考虑训练/验证划分、随机种子、replica 失败、后处理选择和适当的 closure test；任务成功退出本身不构成物理结论。
 
-## 未来组内资产如何接入
+## 未来特定资产如何接入
 
 | 将来提供的资产 | 需要的配套说明 |
 | --- | --- |
@@ -79,7 +79,7 @@ NNPDF 的候选路径为 `vp-setupfit → n3fit → evolven3fit → postfit`，�
 
 ## 参考与本轮核对
 
-用户确定方向：2026-11-23。以下为技术参考，尚未选择安装或生产使用版本。
+用户确定方向：2026-11-23。以下为架构技术参考；实际运行环境与资产版本另见复现记录。
 
 - [NNPDF 代码入口](https://nnpdf.mi.infn.it/nnpdf-open-source-code/)
 - [NNPDF 文档](https://docs.nnpdf.science/index.html)
@@ -92,3 +92,11 @@ NNPDF 的候选路径为 `vp-setupfit → n3fit → evolven3fit → postfit`，�
 - [LHAPDF PDF 接口](https://www.lhapdf.org/classLHAPDF_1_1PDF.html)
 
 核对了 NNPDF/nnpdf 的 `README.md`、`pyproject.toml`、`validphys2/src/validphys/api.py` 及 `convolution.py` 的接口说明。核对的代码快照为 [396290146b1de48363a41120cdd769d0d2f1fcde](https://github.com/NNPDF/nnpdf/commit/396290146b1de48363a41120cdd769d0d2f1fcde)。此记录表示架构调研所依据的版本，不表示本项目已经兼容或运行了该版本。
+
+## 首个可执行版本与 Agent 宿主
+
+仓库保存领域约定、任务配置和可独立调用的计算工具。自然语言任务的理解、文献检索、方案选择、错误诊断与结论整理由外部 Agent harness 执行；本包没有内置 LLM API 循环。操作规程见 [Agent 工作流](agent-workflow.md)。
+
+执行器的生命周期是 `plan → prepare → run → status`。`prepare` 下载显式列出的 HTTPS 资产，核对 SHA256 并保留上游目录语义；`run` 使用本地 NNPDF loader、独立子进程、线程上限和超时，生成原生 runcard、CSV、图、验证结果和 manifest。结果状态中分别记录程序退出和文献数值验收。每次重算建立新运行目录；目前提供状态读取与可复跑能力，不提供中断拟合的断点续训或作业调度。
+
+发布 PDF 的插值和实验数据分析是已验证能力。自主选择任意物理问题的建模假设、生成新过程理论网格、全局重拟合及统计结论审查，仍需要分别实现并验证。
