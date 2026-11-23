@@ -1,0 +1,75 @@
+{
+  "canonical_hash_algorithm": "SHA256 of UTF-8 json.dumps(sort_keys=True,separators=(comma,colon),ensure_ascii=False,allow_nan=False)",
+  "dataset_files": {
+    "commondata/ATLAS_WJ_8TEV/data_legacy_WP-PT.yaml": "c1163a484dc7f32de5d1382dce8a5f6cb61a8480cd8014b087992e1f238469c3",
+    "commondata/ATLAS_WJ_8TEV/kinematics_WP-PT.yaml": "71ee1a3a6c17a2f274a177b9164d2a1fddaaacba22a2ee4098c6b7f498435d09",
+    "commondata/ATLAS_WJ_8TEV/metadata.yaml": "041938f3475f3d507cf21444443b449f491c0c1304a8aad5bcb555cde4a5d7cf",
+    "commondata/ATLAS_WJ_8TEV/uncertainties_legacy_WP-PT.yaml": "226afbb57387cb56f9632cb6e2255140ea530c4cf57a790d9c709c07fca7a06f",
+    "theory_cards/200.yaml": "1cb0e0345418f0f76bd6ccec73414d84c624dedb5dff83f48e63df51cb0e5fb6"
+  },
+  "native_arguments": {
+    "dataset_input": {
+      "dataset": "ATLAS_WJ_8TEV_WP-PT",
+      "variant": "legacy",
+      "cfac": [
+        "QCD"
+      ]
+    },
+    "theoryid": 200,
+    "use_cuts": "internal",
+    "use_t0": false,
+    "pdf": "NNPDF31_nnlo_as_0118",
+    "filter_rules": [
+      {
+        "dataset": "ATLAS_WJ_8TEV_WP-PT",
+        "rule": "True",
+        "reason": "Explicit all-point mask for the requested nocuts policy"
+      }
+    ]
+  },
+  "asset_receipts": {
+    "NNPDF31_nnlo_as_0118.tar.gz": {
+      "archive_sha256": "17035bb64f103f8eb362b9c5ac49281e2fabe0418d0256236b7cb9d6ab9e82af",
+      "file_records_canonical_sha256": "b2a1e44299ed77990d6ba0c9cdc8613aca4e1806fa7ef91d3a91c8decba7e74a"
+    },
+    "theory_200.tgz": {
+      "archive_sha256": "4b8acfb9fc2b8c73934bb04fc052c893e19a3f18ea69861d5c80a25c974f106b",
+      "file_records_canonical_sha256": "a891ed97595b50f23888d32be4afa03318638adf599a54e06a8daf3c9fd83e39"
+    }
+  },
+  "pdf_file_records_canonical_sha256": "6f78254d9051725fde83296efaca03d5e01c02b5fcad4bd1840a217e700b375c",
+  "pdf_metadata": {
+    "NumMembers": 101,
+    "Particle": 2212,
+    "OrderQCD": 2,
+    "ErrorType": "replicas",
+    "AlphaS_MZ": 0.118,
+    "DataVersion": 1
+  },
+  "validphys_sources": {
+    "api.py": "379d5b1731d76861b44950c57a300330f922701622aadded80f22e439d93ec1e",
+    "convolution.py": "31072b23c2f9531a52bb10aeae8705048de844d11ddc033703b99f96e36b8e06",
+    "core.py": "a68390c7edf9193615e1d36a2e098a02c98a2928de2f898da2736632d3db42cb",
+    "covmats.py": "d086ed2feaccaf55f9666f8be49d245fa7fbbb06bcd870db3415642c53703c74",
+    "pdfgrids.py": "47d6580b80b5114339759f04c088fd07209d3a2e1b46c7ce1e1ebcb13e9cfe05",
+    "results.py": "65a6c7e5b018c9f775b847d99108ff54993a1ab8b9bcf2d84f45794480badb9c"
+  },
+  "data_central_values": [
+    2322.0,
+    5644.0,
+    2973.0,
+    1210.0,
+    537.1,
+    258.1,
+    135.0,
+    73.55,
+    33.73,
+    12.6,
+    5.403,
+    2.55,
+    1.249,
+    0.696,
+    0.3016,
+    0.0774
+  ]
+}
