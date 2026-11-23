@@ -52,6 +52,14 @@ does not establish complete benchmark acceptance.
 
 On failure, inspect the recorded stage, category and logs. Preserve the failed
 attempt. Environment repair and new capabilities require their own work; this
-workflow does not silently install dependencies, change scientific settings,
-retry indefinitely or resume interrupted work. A fresh process is not a fresh
-LLM session and must not be presented as autonomous-agent evaluation.
+workflow does not silently install dependencies, change scientific settings or
+retry indefinitely. For a previous benchmark attempt, read
+`docs/resumable-workflow.md` and use `physics-agent resume <workflow-directory>
+--repository-root . --offline` when the cache is ready. It creates a new attempt,
+reuses only completed stages with matching fingerprints and verified evidence,
+and records every reuse/rerun decision. Preserve the original evidence directories.
+Use `--from-stage` only to request extra execution, never to bypass invalid inputs.
+Do not repeat already satisfied scientific acceptance merely to investigate a
+resolved deployment issue unless a concrete remaining task requires it.
+A fresh process is not a fresh LLM session and must not be presented as
+autonomous-agent evaluation. Stage resumption is not PDF training recovery.

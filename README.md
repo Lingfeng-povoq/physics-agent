@@ -4,7 +4,7 @@ A reproducible NNPDF research executor for an external agent harness.
 
 本项目面向 **PDF（parton distribution functions，部分子分布函数）研究**。技术参考为 [NNPDF 开源代码](https://nnpdf.mi.infn.it/nnpdf-open-source-code/)及其[技术文档](https://docs.nnpdf.science/index.html)，并为以后接入特定 PDF、分析工具或拟合程序预留接口。
 
-目标是让研究者提供物理问题、数据和验收目标，由 Agent 理解指定文献，组织计算、验证和报告。**当前已实现两个可运行的分析后端，以及覆盖原生执行、独立验收和报告的完整 W+jet benchmark 工作流；自然语言理解与研究决策由外部 ChatGPT / Codex 等宿主承担。** 本包尚未内置 LLM 循环、全局重拟合或 HPC 调度。
+目标是让研究者提供物理问题、数据和验收目标，由 Agent 理解指定文献，组织计算、验证和报告。**当前已实现两个可运行的分析后端，以及支持阶段接续、原生执行、独立验收和报告的 W+jet benchmark 工作流；自然语言理解与研究决策由外部 ChatGPT / Codex 等宿主承担。** 本包尚未内置 LLM 循环、全局重拟合或 HPC 调度。
 
 ## 已实际运行的任务
 
@@ -55,6 +55,14 @@ physics-agent status runs/<命令返回的工作流目录名>
 
 已准备好指定资产时，添加 `--offline`：只核对缓存，不下载或重新解压。命令依次执行任务核对、环境检查、资产准备、科学计算、原生 validphys CLI、冻结验收器和报告。环境需事先安装；本命令不会自动改装环境。此前的 `plan / prepare / run` 单项入口继续保留，单独执行 `run` 不包含新增的完整 benchmark 验收。
 
+**接续已有工作流：**
+
+```bash
+physics-agent resume "runs/之前的工作流目录" --repository-root . --offline
+```
+
+v0.4 会建立新尝试，保留旧目录，依据输入指纹和产物哈希决定复用或重算。原生阶段失败时可复用科学计算；报告失败时可复用已通过的计算、原生结果和 grade；代码或环境变化会使相关阶段及其后续结果失效。`--from-stage native` 等选项可要求额外重跑。旧版 v0.3 的完整记录也可核对迁移，详见 [使用说明](docs/resumable-workflow.md) 与 [真实接续实测](docs/resumable-workflow-validation.md)。复用证据仍在原目录，应与新尝试一同保留。
+
 PDF 比较的两个压缩包合计约 98 MB；ATLAS 任务另需下载约 **2.81 GB** 的官方 theory 200 压缩包，但只解压本任务相关文件及原有目录。`prepare` 缓存下载并检查 SHA256；`run` 在本地资产上计算，使用线程限制、独立子进程和超时。
 
 每次运行建立独立目录，保存任务快照、原生 validphys runcard、数据与软件版本/哈希、CSV、PNG/SVG、日志、数值检查、文献验收和产物索引。`manifest.json` 中的执行状态与 `reference_validation` 分开记录：没有文献数值参考的任务可以完成计算，但不得宣称已通过文献复现验收。
@@ -72,9 +80,9 @@ Harness 在仓库外管理模型、工具调用和研究循环；本仓库提供
 
 | 路径 | 当前职责 |
 | --- | --- |
-| `src/physics_agent/cli.py` | `doctor / plan / prepare / run / benchmark / status` |
+| `src/physics_agent/cli.py` | `doctor / plan / prepare / run / benchmark / resume / status` |
 | `src/physics_agent/tools/` | 资产准备、NNPDF / LHAPDF 薄适配、数值计算 |
-| `src/physics_agent/workflows/` | 有界计算 worker、完整 benchmark 控制器、进程终止与结果生成 |
+| `src/physics_agent/workflows/` | 有界计算 worker、benchmark 控制器、checkpoint 与失效判断、进程管理和结果生成 |
 | `src/physics_agent/state/` | 日志、环境与哈希、manifest |
 | `src/physics_agent/validation/` | 配置约定和文献参考值验收 |
 | `configs/` | 两个可运行任务，以及明确标记的长期设计草案 |
@@ -85,6 +93,6 @@ Harness 在仓库外管理模型、工具调用和研究循环；本仓库提供
 python -m pytest -q
 ```
 
-26 项测试已通过；真实科学任务另行运行并记录，不在普通单元测试中自动下载大型资产。完整设计见 [架构说明](docs/architecture.md)。当前仅支持这两个后端及 Monte Carlo replicas；Hessian 误差、任意数据导入、拟合与作业恢复需要各自实现和验证。MCP、Plugin、hooks 或正式 skill 可以在工具接口稳定后增加，当前未安装这些集成。
+44 项测试已通过；真实科学任务另行运行并记录，不在普通单元测试中自动下载大型资产。接续后的真实原生执行和独立验收仍通过 104/104。完整设计见 [架构说明](docs/architecture.md)。当前支持这两个后端及 Monte Carlo replicas，并为 W+jet 提供阶段接续；Hessian 误差、任意数据导入、拟合与训练断点续训需要各自实现和验证。MCP、Plugin、hooks 或正式 skill 可以在工具接口稳定后增加，当前未安装这些集成。
 
 仓库名 `physics-agent` 和包名 `physics_agent` 沿用初始项目。大型资产、内部资料和常规运行输出保存在仓库外；仓库目前未选择开源许可证，也未发布软件包。
