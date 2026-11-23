@@ -1,3 +1,3 @@
-"""Physics research agent scaffold; scientific capabilities are not implemented."""
+"""NNPDF research tools and bounded workflows for an external agent harness."""
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.2.0.dev0"
