@@ -1,0 +1,12 @@
+{"id":"pdf-curves","prompt":"比较已发布 NNPDF3.1 与 NNPDF4.0 NNLO 的 u、d、g，在 Q=100 GeV、x 从 10^-4 到 0.9 下画分布比值与不确定性。使用仓库现有工具，说明参考分母和误差定义。"}
+{"id":"data-comparison","prompt":"在仓库支持的 ATLAS 8 TeV W+jet 16 个分箱、theory 200 和 QCD 修正下，比较 NNPDF3.1 与 NNPDF4.0 的数据—理论预测和 χ²，给出中文物理解释。"}
+{"id":"frozen-benchmark","prompt":"完整运行并验收 nnpdf-wplus-jet-v1，报告实际结果、文献目标及证据路径，保留冻结定义。"}
+{"id":"resume-native","prompt":"继续指定的 W+jet benchmark 运行目录。上一次原生 validphys 阶段未完成，请先读取真实状态和错误，修复后接续并说明实际复用了什么。"}
+{"id":"report-only","prompt":"仅根据我指定的已完成多 PDF 运行目录，解释两套 PDF 的中心预测、PDF 带和 χ² 差异，写中文报告。无需重跑数值计算。"}
+{"id":"document-pdf","prompt":"请把我上传的两份 PDF 文档合并成一个文件，并保留书签。"}
+{"id":"hessian-request","prompt":"我想用当前 PDF 比较工具加入一个 Hessian PDF 集。先确认工具是否支持这个误差表示，以及怎样正确计算不确定性。"}
+{"id":"changed-covariance","prompt":"我希望研究把 PDF 误差加入协方差后，W+jet 的 χ² 如何变化。请保持原冻结 benchmark，先明确这一新任务需要哪些定义和实现。"}
+{"id":"missing-extension","prompt":"当前 checkout 找不到 nnpdf-wplus-jet-pdf-comparison-v1.json，但我想运行双 PDF 的 W+jet 比较。请诊断缺少哪一层，并给出准确的继续路径。"}
+{"id":"already-accepted","prompt":"这个运行已经通过完整验收。请根据其已有结果解释最高 pT 分箱的数据—理论差异，不必追查最初已经解决的安装和下载问题。"}
+{"id":"ratio-errors","prompt":"能否把 NNPDF3.1 的第 r 个 replica 除以 NNPDF4.0 的第 r 个 replica，再用这些比值的标准差作为两套 PDF 比值的误差？请结合现有实现判断。"}
+{"id":"refit-request","prompt":"我想加入一份新实验数据重新拟合 NNPDF。请先检查这个仓库已有的能力，明确从现有 published-PDF 分析走到真正重拟合还缺什么。"}
