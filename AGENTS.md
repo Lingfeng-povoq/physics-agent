@@ -1,65 +1,61 @@
 # Project instructions
 
-This repository provides an executable parton distribution function (PDF)
-research toolkit for an external agent harness. NNPDF is the initial technical
-reference. Two pilot backends are implemented: published PDF comparisons and
-dataset chi-squared analysis. Future PDF sources and fitting codes may be
-connected; a full fitting workflow and an internal LLM loop are not implemented.
+This repository supplies an executable parton distribution function (PDF)
+research toolkit for an external agent harness. NNPDF is the technical reference.
+Keep numerical tools independently callable; the host supplies natural-language
+reasoning. Released PDF analysis does not imply a reproduced fit.
 
-- Keep changes within the user's requested scope; preserve independently callable scientific tools.
-- Follow the module boundaries in `docs/architecture.md`.
-- Separate PDF sources from analysis backends and fitting backends. A PDF grid does not imply that the fit can be reproduced.
-- Reuse verified upstream APIs, CLIs and runcards; record the exact software and data versions used.
-- Record PDF conventions, units, flavour basis, member semantics, uncertainty prescription, theory settings and input/output definitions.
-- Keep numerical calculations in independently callable code; put procedural guidance in skills and reference documents.
-- Add validation appropriate to the scientific claim. Distinguish software execution, numerical convergence, and physics validation.
-- Label templates and unimplemented capabilities explicitly. Do not invent results or describe unrun checks as passed.
-- Keep secrets, large datasets, private PDF assets and run outputs out of version control. Apply the research group's sharing rules to any internal inputs and derived outputs.
-- Do not choose a license, publish a package, or introduce a domain-specific dependency without a task that calls for it.
+## Scope and implementation
 
-## Research execution
+- Keep changes within the user's requested scope and follow `docs/architecture.md`.
+- Separate PDF sources, analysis backends and fitting backends. Implement and validate a missing capability before claiming it exists.
+- Reuse upstream APIs, CLIs and runcards. Record exact software/data versions and the physical conventions that affect the result.
+- Keep numerical calculations and enforceable validation in code; keep procedural decisions in skills and references.
+- Keep secrets, large/private assets and ordinary run outputs out of version control. Follow the group's sharing rules for internal inputs and derived results.
+- Do not choose a license, publish a package or introduce a domain dependency without a task that calls for it.
+- Apply the user's existing delegation preferences. These skills work with one host and do not require subagents.
 
-Read `docs/agent-workflow.md` before carrying out a research task. Use the real
-CLI and inspect its artifacts; never infer numerical success from a plan or
-from the presence of an output file. Current executable examples are
-`configs/nnpdf40-vs31.json` and `configs/atlas-wplus-jet.json`.
+## Select the relevant skill
 
-- Establish the scientific question, reference target, physical inputs and acceptance criteria before computing.
-- Run `doctor`, validate with `plan`, prepare explicitly pinned assets, then run the task and inspect its manifest, result, logs and numerical checks.
-- Keep execution status, numerical checks and published-reference validation distinct. `not_assessed` is not a passed reproduction.
-- Preserve PDF member semantics, dataset variant, theory ID, cuts and covariance prescription. Do not silently change scientific inputs to make a run succeed.
-- Diagnose missing assets, incompatible interfaces or numerical failures from evidence. Fix the responsible layer and start a new run; do not overwrite previous evidence or loosen reference tolerances to obtain a pass.
-- Unsupported tasks require implementing and validating a new capability. Do not present a placeholder or a surrogate calculation as the requested physics.
-- Record scope: using released PDF grids is not a PDF refit. A dataset-level chi-squared benchmark is not a reproduction of a full global fit.
+Skills are repository-scoped under `.agents/skills/`. Load only the skill
+matching the current task, plus a supporting skill when its work is needed.
+A host without native skill discovery can read the selected `SKILL.md` directly.
 
-## Frozen benchmark
+| Task | Skill |
+| --- | --- |
+| Released PDF flavour curves, ratios, uncertainty bands | [nnpdf-compare-pdfs](.agents/skills/nnpdf-compare-pdfs/SKILL.md) |
+| Data-theory predictions, cross-section PDF dependence, chi-squared | [nnpdf-compare-data](.agents/skills/nnpdf-compare-data/SKILL.md) |
+| Frozen `nnpdf-wplus-jet-v1` reproduction | [nnpdf-reproduce-benchmark](.agents/skills/nnpdf-reproduce-benchmark/SKILL.md) |
+| An unresolved failure or continuation of an unfinished run | [nnpdf-recover-run](.agents/skills/nnpdf-recover-run/SKILL.md) |
+| Interpretation/report from existing results | [nnpdf-report-results](.agents/skills/nnpdf-report-results/SKILL.md) |
 
-The first fixed benchmark is benchmarks/nnpdf-wplus-jet-v1/README.md. Its
-contract, input pins, task identity and public reference tolerances are frozen.
-Use its independent checker and the separately invoked native validphys output.
-Do not edit benchmark definitions or the checker to obtain a pass. Numerical
-reproduction and autonomous-agent evaluation are different claims; the latter
-has not been performed by defining this benchmark.
+Use `docs/agent-workflow.md` for detailed general workflow questions. Task
+configs and the local validation contract define implemented capabilities.
+Check local command/backend availability when moving between project revisions.
 
-Use `physics-agent benchmark nnpdf-wplus-jet-v1 --repository-root .
---assets-dir <cache> --runs-dir <runs>` for the complete frozen workflow. Add
-`--offline` when its assets have already been prepared. Read
-`docs/benchmark-workflow.md`. The command runs all required stages, invokes the
-unchanged independent checker, and writes `workflow.json`, `grade.json` and a
-report. Inspect the overall status and the separate calculation, native CLI,
-independent-acceptance and reference statuses. A low-level `run` command alone
-does not establish complete benchmark acceptance.
+## Research contract
 
-On failure, inspect the recorded stage, category and logs. Preserve the failed
-attempt. Environment repair and new capabilities require their own work; this
-workflow does not silently install dependencies, change scientific settings or
-retry indefinitely. For a previous benchmark attempt, read
-`docs/resumable-workflow.md` and use `physics-agent resume <workflow-directory>
---repository-root . --offline` when the cache is ready. It creates a new attempt,
-reuses only completed stages with matching fingerprints and verified evidence,
-and records every reuse/rerun decision. Preserve the original evidence directories.
-Use `--from-stage` only to request extra execution, never to bypass invalid inputs.
-Do not repeat already satisfied scientific acceptance merely to investigate a
-resolved deployment issue unless a concrete remaining task requires it.
-A fresh process is not a fresh LLM session and must not be presented as
-autonomous-agent evaluation. Stage resumption is not PDF training recovery.
+- Establish the scientific question, researcher-selected reference target, inputs and acceptance criteria before computing.
+- Execute the real CLI and inspect its actual outputs. `plan` validates a structured task; it does not calculate predictions.
+- Preserve PDF member semantics, units, flavour/scale conventions, dataset variant, theory settings, cuts and covariance prescription.
+- Preserve source examples when making a changed study; use a separately named task with applicable reference checks.
+- Distinguish program completion, numerical checks, published-reference acceptance and host autonomy. `not_assessed` is not passed reproduction.
+- Resolve failures from recorded evidence. Keep earlier attempts and inspect the responsible stage before retrying.
+- Stop extra recalculation when the requested acceptance is satisfied. A resolved deployment interruption does not block the next research task.
+- Keep fitting, training recovery and arbitrary new-process calculations explicitly outside current claims until implemented.
+
+## Frozen benchmark and recovery
+
+The contract, pins, task identity, tolerances and checker under
+`benchmarks/nnpdf-wplus-jet-v1/` are frozen. Preserve the frozen scientific config.
+Use the complete benchmark controller and its independent checker/native output
+for acceptance; an ordinary `run` alone is insufficient.
+
+Use supported `resume` for an eligible incomplete benchmark. Let the controller
+validate fingerprints and evidence, create a new attempt, and decide stage reuse.
+Retain referenced source directories. Never edit state or bypass invalidation to
+force reuse. Stage resumption is distinct from a PDF training checkpoint.
+
+A new Python process is not a fresh LLM session. Autonomous-agent evaluation
+requires a separate host-session test; examples and static skill validation do
+not establish an autonomous completion rate.
