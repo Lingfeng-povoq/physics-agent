@@ -14,6 +14,7 @@ from physics_agent.state.records import event, files_record, now, sha256, write_
 from physics_agent.tools.assets import prepare_assets, verify_assets
 from physics_agent.validation.contracts import load_task
 from physics_agent.workflows.processes import stop_process_group
+from physics_agent.workflows.recovery import process_identity
 
 
 def doctor():
@@ -49,6 +50,8 @@ def run_task(task_path, runs_root, assets_root):
     command = [sys.executable, "-m", "physics_agent.workflows.reproduce", str(output / "task.json"), str(output), str(Path(assets_root).resolve())]
     with (output / "stdout.log").open("w") as stdout, (output / "stderr.log").open("w") as stderr:
         process = subprocess.Popen(command, env=env, stdout=stdout, stderr=stderr, start_new_session=True)
+        manifest["process_identity"] = process_identity(process.pid)
+        write_json(output / "manifest.json", manifest)
         try:
             code = process.wait(timeout=task["execution"]["timeout_seconds"])
         except (subprocess.TimeoutExpired, KeyboardInterrupt) as exc:
@@ -72,7 +75,10 @@ def run_task(task_path, runs_root, assets_root):
 def main(argv=None):
     parser = argparse.ArgumentParser(description="NNPDF research task executor. Use with an external LLM harness.")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("doctor", help="Inspect installed scientific dependencies")
+    diagnosis = commands.add_parser("doctor", help="Inspect installed scientific dependencies")
+    diagnosis.add_argument("--fingerprint", action="store_true", help="Record the benchmark's numerical runtime identity")
+    diagnosis.add_argument("--task", type=Path)
+    diagnosis.add_argument("--assets-dir", type=Path, default=Path("data"))
     for name in ["plan", "prepare", "run"]:
         command = commands.add_parser(name)
         command.add_argument("task", type=Path)
@@ -89,27 +95,52 @@ def main(argv=None):
     benchmark.add_argument("--runs-dir", type=Path, default=Path("runs"))
     benchmark.add_argument("--offline", action="store_true")
     benchmark.add_argument("--preparation-timeout", type=int, default=1800)
+    resume = commands.add_parser("resume", help="Continue a benchmark in a new directory, reusing verified completed stages")
+    resume.add_argument("run_directory", type=Path)
+    resume.add_argument("--repository-root", type=Path, default=Path.cwd())
+    resume.add_argument("--assets-dir", type=Path, help="Defaults to the source attempt's asset directory")
+    resume.add_argument("--runs-dir", type=Path, help="Defaults to the source attempt's parent directory")
+    resume.add_argument("--offline", action="store_true")
+    resume.add_argument("--preparation-timeout", type=int, default=1800)
+    resume.add_argument("--from-stage", choices=["calculation", "native", "acceptance", "report"],
+                        help="Force this stage and its dependants to execute; earlier stages still require valid evidence")
     status = commands.add_parser("status")
     status.add_argument("run_directory", type=Path)
     args = parser.parse_args(argv)
     try:
         code = 0
         if args.command == "doctor":
+            if args.fingerprint:
+                if args.task is None:
+                    raise ValueError("doctor --fingerprint requires --task")
+                os.environ["LHAPDF_DATA_PATH"] = str(args.assets_dir.resolve() / "pdfsets") + ":" + os.environ.get("LHAPDF_DATA_PATH", "")
             value = doctor()
             code = 0 if value["ready"] else 2
+            if args.fingerprint and value["ready"]:
+                from physics_agent.workflows.recovery import capture_runtime
+                value["runtime_fingerprint"] = capture_runtime(load_task(args.task))
         elif args.command == "status":
             filename = "workflow.json" if (args.run_directory / "workflow.json").is_file() else "manifest.json"
             value = json.loads((args.run_directory / filename).read_text())
-        elif args.command == "benchmark":
-            from physics_agent.workflows.benchmark import run_benchmark
-            result, code = run_benchmark(args.benchmark_id, args.repository_root, args.runs_dir,
-                                         args.assets_dir, offline=args.offline,
-                                         preparation_timeout=args.preparation_timeout)
+        elif args.command in {"benchmark", "resume"}:
+            from physics_agent.workflows.benchmark import run_benchmark, resume_benchmark
+            if args.command == "benchmark":
+                result, code = run_benchmark(args.benchmark_id, args.repository_root, args.runs_dir,
+                                             args.assets_dir, offline=args.offline,
+                                             preparation_timeout=args.preparation_timeout)
+            else:
+                result, code = resume_benchmark(args.run_directory, args.repository_root, args.runs_dir,
+                                                args.assets_dir, offline=args.offline,
+                                                preparation_timeout=args.preparation_timeout,
+                                                from_stage=args.from_stage)
             value = {key: result[key] for key in ["benchmark_id", "status", "returncode", "workflow_directory",
                      "calculation_status", "native_execution_status", "independent_acceptance",
                      "reference_validation", "agent_autonomy_evaluation", "failure"]}
             report = Path(result["workflow_directory"]) / "report.md"
             value["report"] = str(report) if report.is_file() and result["stages"][-1]["status"] == "completed" else None
+            value["stage_execution"] = {stage["name"]: stage.get("execution", "not_started") for stage in result["stages"]}
+            if "resume" in result:
+                value["resume"] = result["resume"]
         else:
             task = load_task(args.task)
             if args.command == "plan":
