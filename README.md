@@ -72,7 +72,7 @@ PDF 比较的两个压缩包合计约 98 MB；ATLAS 任务另需下载约 **2.81
 
 将仓库放在有科学环境和数据访问权限的执行环境中，让具备读写文件、运行进程能力的宿主读取 `AGENTS.md` 与 [项目 skills](skills/README.md)，按需查阅 [Agent 工作流](docs/agent-workflow.md)。例如：
 
-> 阅读 AGENTS.md，使用 $nnpdf-reproduce-benchmark 执行 nnpdf-wplus-jet-v1。检查实际 workflow.json、grade.json 与报告，汇报结果和复现范围；参考资料按 skill 指引读取，保持冻结的科学输入和验收定义。
+> 阅读 AGENTS.md，使用 $pdf-research-plan 组织并完成 nnpdf-wplus-jet-v1 的复现。检查实际 workflow.json、grade.json 与报告，汇报结果和复现范围；参考资料按 skill 指引读取，保持冻结的科学输入和验收定义。
 
 Harness 在仓库外管理模型、工具调用和研究循环；本仓库提供领域约定、计算接口与证据记录。同一套接口可供本地 Codex、具备代码执行能力的聊天环境或后续独立应用调用。读取 GitHub 文件本身不会执行计算，也不会自动连接研究者的本地电脑。
 
@@ -93,6 +93,6 @@ Harness 在仓库外管理模型、工具调用和研究循环；本仓库提供
 python -m pytest -q
 ```
 
-44 项测试已通过；真实科学任务另行运行并记录，不在普通单元测试中自动下载大型资产。接续后的真实原生执行和独立验收仍通过 104/104。完整设计见 [架构说明](docs/architecture.md)。当前支持这两个后端及 Monte Carlo replicas，并为 W+jet 提供阶段接续；Hessian 误差、任意数据导入、拟合与训练断点续训需要各自实现和验证。已提供五个项目内 [skills](skills/README.md)，供宿主按任务读取；发现入口位于 `.agents/skills/`，共享参考按需加载。MCP、Plugin 和 hooks 尚未部署。
+44 项测试已通过；真实科学任务另行运行并记录，不在普通单元测试中自动下载大型资产。接续后的真实原生执行和独立验收仍通过 104/104。完整设计见 [架构说明](docs/architecture.md)。当前支持这两个后端及 Monte Carlo replicas，并为 W+jet 提供阶段接续；Hessian 误差、任意数据导入、拟合与训练断点续训需要各自实现和验证。已提供八个按通用研究步骤组织的 [skills](skills/README.md)，供宿主先分解问题，再按需组合；入口位于 `.agents/skills/`。具体案例在配置与案例参考中，执行可选择现有后端、NNPDF 原生工具或所需的新实现。方法说明与已完成的科学验证分别记录。MCP、Plugin 和 hooks 尚未部署。
 
 仓库名 `physics-agent` 和包名 `physics_agent` 沿用初始项目。大型资产、内部资料和常规运行输出保存在仓库外；仓库目前未选择开源许可证，也未发布软件包。

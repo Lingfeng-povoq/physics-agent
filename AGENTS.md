@@ -1,61 +1,40 @@
 # Project instructions
 
-This repository supplies an executable parton distribution function (PDF)
-research toolkit for an external agent harness. NNPDF is the technical reference.
-Keep numerical tools independently callable; the host supplies natural-language
-reasoning. Released PDF analysis does not imply a reproduced fit.
+This repository provides tools and reusable workflows for parton distribution
+function (PDF) research. NNPDF is the initial technical reference. The external
+host supplies scientific reasoning, task decomposition and tool use.
 
-## Scope and implementation
+## Start from the scientific question
 
-- Keep changes within the user's requested scope and follow `docs/architecture.md`.
-- Separate PDF sources, analysis backends and fitting backends. Implement and validate a missing capability before claiming it exists.
-- Reuse upstream APIs, CLIs and runcards. Record exact software/data versions and the physical conventions that affect the result.
-- Keep numerical calculations and enforceable validation in code; keep procedural decisions in skills and references.
-- Keep secrets, large/private assets and ordinary run outputs out of version control. Follow the group's sharing rules for internal inputs and derived results.
-- Do not choose a license, publish a package or introduce a domain dependency without a task that calls for it.
-- Apply the user's existing delegation preferences. These skills work with one host and do not require subagents.
+- Preserve the researcher's question, selected paper/benchmark and intended claim.
+- Decompose new studies into the necessary scientific operations; do not fit an unfamiliar question to an existing example.
+- For a new multi-stage study, use `pdf-research-plan`. For an identified single stage, use its skill directly. Entries are in `.agents/skills/`; the [index](skills/README.md) also supports hosts without native discovery.
+- Load only relevant skills and reference sections. Conceptual questions need no numerical pipeline; report-only requests can use existing outputs.
+- Preserve the user's existing delegation preferences and authorization. These workflows do not require subagents.
 
-## Select the relevant skill
+## Methods, tools and cases
 
-Skills are repository-scoped under `.agents/skills/`. Load only the skill
-matching the current task, plus a supporting skill when its work is needed.
-A host without native skill discovery can read the selected `SKILL.md` directly.
+- Skills describe reusable decisions and input/output requirements. Specific datasets, sets, scales, cuts, theory IDs and reference tolerances belong in study configs and case contracts.
+- A project adapter's current limitations do not define the scope of PDF research. Use a matching adapter, a native NNPDF API/runcard, or develop the required independently callable component.
+- When developing a capability, define its method, inputs, outputs and meaningful numerical checks. Distinguish written guidance, available implementation and completed scientific validation.
+- Keep PDF sources, prediction/analysis backends and fitting backends separate. Follow `docs/architecture.md`; a grid/evaluator alone is not a fitting program.
+- Keep calculations and enforceable checks in code. Use skills for method choices, execution decisions and interpretation.
+- Do not choose a license, publish a package or introduce an unrelated dependency without a task that calls for it.
 
-| Task | Skill |
-| --- | --- |
-| Released PDF flavour curves, ratios, uncertainty bands | [nnpdf-compare-pdfs](.agents/skills/nnpdf-compare-pdfs/SKILL.md) |
-| Data-theory predictions, cross-section PDF dependence, chi-squared | [nnpdf-compare-data](.agents/skills/nnpdf-compare-data/SKILL.md) |
-| Frozen `nnpdf-wplus-jet-v1` reproduction | [nnpdf-reproduce-benchmark](.agents/skills/nnpdf-reproduce-benchmark/SKILL.md) |
-| An unresolved failure or continuation of an unfinished run | [nnpdf-recover-run](.agents/skills/nnpdf-recover-run/SKILL.md) |
-| Interpretation/report from existing results | [nnpdf-report-results](.agents/skills/nnpdf-report-results/SKILL.md) |
+## Scientific execution
 
-Use `docs/agent-workflow.md` for detailed general workflow questions. Task
-configs and the local validation contract define implemented capabilities.
-Check local command/backend availability when moving between project revisions.
+- Resolve physical and statistical definitions before computing: quantities/units, hadron/flavours, scales, theory, member/error semantics, data selection and covariance/likelihood.
+- Reuse suitable upstream interfaces. Record exact inputs, software, configurations, commands and actual output locations.
+- Preserve examples when creating a changed study. Use reference checks only when applicable to its inputs and claim.
+- Inspect actual results. The project `plan` command validates a config; it does not perform physical planning or numerical prediction.
+- Keep prior attempts, diagnose the responsible failure, and recompute only affected dependencies where supported. Use the actual controller or native checkpoint semantics.
+- Continue useful authorized work when an adapter is missing. Identify concrete missing data, access or an unresolved method if further progress is blocked.
+- Stop extra recalculation once the requested question and acceptance are satisfied. Resolved deployment interruptions do not become new prerequisites.
 
-## Research contract
+## Evidence and sharing
 
-- Establish the scientific question, researcher-selected reference target, inputs and acceptance criteria before computing.
-- Execute the real CLI and inspect its actual outputs. `plan` validates a structured task; it does not calculate predictions.
-- Preserve PDF member semantics, units, flavour/scale conventions, dataset variant, theory settings, cuts and covariance prescription.
-- Preserve source examples when making a changed study; use a separately named task with applicable reference checks.
-- Distinguish program completion, numerical checks, published-reference acceptance and host autonomy. `not_assessed` is not passed reproduction.
-- Resolve failures from recorded evidence. Keep earlier attempts and inspect the responsible stage before retrying.
-- Stop extra recalculation when the requested acceptance is satisfied. A resolved deployment interruption does not block the next research task.
-- Keep fitting, training recovery and arbitrary new-process calculations explicitly outside current claims until implemented.
-
-## Frozen benchmark and recovery
-
-The contract, pins, task identity, tolerances and checker under
-`benchmarks/nnpdf-wplus-jet-v1/` are frozen. Preserve the frozen scientific config.
-Use the complete benchmark controller and its independent checker/native output
-for acceptance; an ordinary `run` alone is insufficient.
-
-Use supported `resume` for an eligible incomplete benchmark. Let the controller
-validate fingerprints and evidence, create a new attempt, and decide stage reuse.
-Retain referenced source directories. Never edit state or bypass invalidation to
-force reuse. Stage resumption is distinct from a PDF training checkpoint.
-
-A new Python process is not a fresh LLM session. Autonomous-agent evaluation
-requires a separate host-session test; examples and static skill validation do
-not establish an autonomous completion rate.
+- Preserve frozen benchmark definitions, input pins, scientific configs, tolerances and checkers under `benchmarks/`. Follow the selected contract's complete controller/checks where provided.
+- Separate execution success, numerical/physical checks, reference reproduction and host autonomy. Unassessed targets are not passed reproductions.
+- A native cross-check sharing the calculation's implementation is not an independent perturbative calculation. A new process is not a fresh LLM-session evaluation.
+- Keep private assets, secrets, large datasets and ordinary run outputs out of version control. Apply group sharing rules to internal inputs and derived outputs.
+- Report measured results, inferences and missing evidence distinctly. Do not claim an unexecuted fit, update or generalized workflow has passed scientific validation.
