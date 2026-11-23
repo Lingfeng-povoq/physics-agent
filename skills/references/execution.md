@@ -1,69 +1,54 @@
-# Project execution reference
+# Execution routes for PDF research
 
-Read the needed section once per checkout/interface change. Resolve paths relative to the physics-agent repository. Keep the current interpreter and task version pins aligned.
+Choose an implementation after defining the scientific operation. Resolve local paths from the repository and selected study; inspect the installed version for unfamiliar interfaces.
 
-## Capabilities and task selection
+## Choose the route
 
-| User's task | Local implementation | Starting configuration or command |
+| Route | When it fits | Action |
 | --- | --- | --- |
-| Compare released flavour PDFs at x and Q | `pdf_compare` | `configs/nnpdf40-vs31.json` |
-| One PDF against registered data and theory | `dataset_chi2` | `configs/atlas-wplus-jet.json` |
-| Compare 2–4 MC PDF sets for fixed W+jet data | `dataset_compare` extension, if locally present | `configs/nnpdf-wplus-jet-pdf-comparison-v1.json` |
-| Complete frozen W+jet reproduction | Benchmark controller | `physics-agent benchmark nnpdf-wplus-jet-v1` |
-| Continue a prior W+jet benchmark | Recovery controller, if locally present | `physics-agent resume <workflow-directory>` |
+| Project adapter | Its input/physics contract covers the requested operation | Use its CLI, state and numerical checks |
+| Native NNPDF/LHAPDF | An upstream provider, API or runcard performs the operation | Bind the task's inputs, run it, and save equivalent provenance and checks |
+| New integration or method | Existing interfaces do not cover the request | Define the missing operation, implement the smallest reusable component and validate it before the full calculation |
 
-For an unfamiliar checkout, inspect `src/physics_agent/validation/contracts.py` for accepted backends and fields and use `physics-agent --help` for commands. The multi-PDF extension and recovery controller were developed on different project revisions; detect local capabilities instead of assuming both are installed.
+Do not turn a missing project config into a claim that the scientific task cannot be performed. Conversely, an upstream tutorial is not evidence that the local integration has already been executed successfully.
 
-The multi-PDF extension was delivered from the WSL branch `wjet-pdf-comparison-v1`. Its config and `src/physics_agent/tools/dataset_compare.py` must be present and accepted by `plan`. Their absence is a missing implementation in this checkout, not a missing PDF download.
+## Existing project adapter
 
-`configs/study.example.json` is a design draft. Arbitrary data ingestion, Hessian treatment, new hard-process grids, PDF fitting and training-checkpoint recovery require their own implemented and validated workflows.
+Inspect `src/physics_agent/validation/contracts.py` and local `--help` for actual support. Current published-grid adapters accept Monte Carlo sets; their restriction is not a general restriction on PDF research.
 
-## Prepare and run
+```bash
+physics-agent doctor
+physics-agent plan "$task"
+physics-agent prepare "$task" --assets-dir data --offline
+physics-agent run "$task" --assets-dir data --runs-dir runs
+```
 
-1. Use the existing scientific environment. If available, the local deployment provides `artifacts/local-deployment-v1/activate.sh`. Otherwise follow [environment setup](../../docs/environment.md); do not hardcode another user's home path.
-2. Run `physics-agent doctor`. Run `physics-agent plan "$task"` to validate the schema, inputs and declared work. Numerical execution checks the task's exact NNPDF/LHAPDF versions; `doctor` alone does not validate them.
-3. For prepared assets, run `physics-agent prepare "$task" --assets-dir data --offline`. If it reports missing assets and the task authorizes network preparation, run the same command without `--offline`. Respect an explicit offline requirement and any download budget.
-4. Run `physics-agent run "$task" --assets-dir data --runs-dir runs`. Capture its actual output directory and exit status. A benchmark uses its dedicated controller instead of manually repeating these stages.
-5. Read compact status/results before detailed arrays or logs. Use the existing interpretation skill for the physics answer.
+`plan` validates the adapter config; scientific problem decomposition happens in the host. `doctor` checks dependency availability, while task execution enforces its version requirements. Use the existing scientific environment or the [environment guide](../../docs/environment.md).
 
-For a new research config, preserve the source example, use a new name, explicitly pin assets, and bind the declared reference target to the changed question. An unchanged paper target is not automatically valid for a different PDF or selection.
+For prepared assets, use offline preparation. For missing assets, follow the study's network/budget policy and omit `--offline` when online preparation is authorized. Do not change scientific inputs to repair an installation or download problem.
+
+The available adapter profiles, actual example configs and specialized controller commands are in [case profiles](../cases/README.md). Read only a profile matching the study. The optional multi-PDF extension exists on a different working branch; detect its config and backend locally.
+
+## Native and extended calculations
+
+NNPDF's [validphys workflow](https://docs.nnpdf.science/vp/getting-started.html) accepts resources and actions in a YAML runcard. Use `validphys --help` or `validphys --help <action>` to inspect supported inputs, then run `validphys <runcard.yaml>`. The [Python API](https://docs.nnpdf.science/vp/api.html) supports analyses needing access to returned objects.
+
+Select a provider by the requested quantity, using the [tutorial index](https://docs.nnpdf.science/tutorials/index.html), installed source and action help. Relevant entry points include [PDFs and luminosities](https://docs.nnpdf.science/tutorials/plot_pdfs.html), [data-theory comparisons](https://docs.nnpdf.science/tutorials/datthcomp.html) and [new plotting/table providers](https://docs.nnpdf.science/tutorials/newplottingfn.html). Do not copy example physics settings as task defaults.
+
+Use native fitting/update workflows for inference; detailed method pointers belong in the inference reference. Check real dependencies, CPU/GPU needs and execution limits before production. Preserve upstream consistency checks.
+
+When a reusable operation is missing, implement it in the appropriate scientific layer or a replayable study program. Keep numerical checks in code when enforceable. A new script need not pretend to emit the project CLI's schema; record how its outputs map to the scientific quantities and checks.
 
 ## Result entry points
 
-| Task | First read | Targeted detail |
-| --- | --- | --- |
-| Any ordinary run | `manifest.json`, `result.json` | Task snapshot, `environment.json` and `asset_receipts.json` as needed |
-| PDF curves | Result checks and conventions | `pdf_values.csv`, `pdf_inputs.json`, `pdf_ratio.png`, `pdf_uncertainty.png` |
-| Single-PDF data chi-squared | Metrics and checks | `chi2_summary.csv`, `data_theory.csv`, `chi2_replicas.csv`, covariance and prediction arrays |
-| Multi-PDF W+jet | Metrics and per-set native checks | `chi2_summary.csv`, `data_theory.csv`, `pdf_ratio.csv` and the per-set paths recorded by the result |
-| Frozen benchmark | `workflow.json`, `grade.json`, `report.md` | Follow stored paths to scientific/native outputs and reused evidence |
+Project ordinary runs provide `manifest.json` and `result.json`; follow their paths to task snapshots, input receipts, arrays, tables and plots. The registered controller adds `workflow.json`, `grade.json` and a report. Native NNPDF outputs and new programs may use different names: record actual paths and meanings in the study record.
 
-The ordinary run emits `native-runcard.yaml` for review; that file alone does not prove native execution. The full benchmark invokes the native CLI and independent checker. The multi-PDF extension invokes per-set native comparisons internally. Preserve these distinctions in the report.
+Record input/version identity, exact configuration or script, executed command, return status, outputs and validation evidence. An emitted native runcard alone is not a completed native cross-check. Identify shared numerical implementations when claiming independence.
 
-For command details, use local `--help`. Consult [benchmark stages](../../docs/benchmark-workflow.md) or [resume semantics](../../docs/resumable-workflow.md) only when that workflow is involved.
+## Failures and continuation
 
-## Failures and missing capabilities
+Locate the first relevant failure and inspect its bounded log excerpt. Distinguish environment/assets, API mismatch, scientific input incompatibility, numerical problems and reference disagreement. Keep prior attempts and reuse already read instructions when unchanged.
 
-| Evidence | Action |
-| --- | --- |
-| Missing dependency or version mismatch | Activate or repair the intended environment; preserve task pins unless the scientific task explicitly changes |
-| Missing/unverified assets | Prepare the specified assets under the task's network/budget policy |
-| Unknown backend or rejected fields | Check the local contract and extension availability; do not bypass validation |
-| Changed upstream interface | Inspect installed API/help and the corresponding official implementation; fix the adapter and validate the affected behavior |
-| Numerical/native mismatch | Inspect arrays, units, bin ordering, member semantics and conventions before another run |
-| Frozen-reference mismatch | Diagnose the declared calculation; keep reference values and tolerances fixed |
-| Report-stage failure | Use verified benchmark recovery when supported; retain earlier successful evidence |
+The project's `resume` applies to its implemented benchmark workflow; consult [its semantics](../../docs/resumable-workflow.md) only for that controller. Native fits and external jobs require their own supported checkpoint/job mechanisms. Ordinary scripts without resumable stages rerun the needed unit after repair.
 
-Inspect a failed stage's bounded log tail or exact error before reading a whole log. Reuse already read instructions in the same task unless the file, task or interface changed. After a context reset, reconstruct necessary state from the recorded files.
-
-Use official NNPDF documentation and the installed source for technical questions. Consult the researcher-selected paper for definitions and fit participation. A restricted benchmark's access policy is supplied by its evaluation protocol, not by the skill.
-
-## Upstream entry points
-
-- [NNPDF software and examples](https://nnpdf.mi.infn.it/nnpdf-open-source-code/)
-- [validphys getting started](https://docs.nnpdf.science/vp/getting-started.html)
-- [validphys Python API](https://docs.nnpdf.science/vp/api.html)
-- [NNPDF tutorials](https://docs.nnpdf.science/tutorials/index.html)
-- [Add a validphys plot or table](https://docs.nnpdf.science/tutorials/newplottingfn.html)
-
-Extend the independently callable scientific layer when a new task needs it; keep uncertainty definitions and numerical acceptance in code where enforceable.
+If a dependency is missing, prepare it, bind an upstream implementation, or develop the needed component within the authorized task. Stop only at a concrete unresolved scientific choice, missing resource/access or method that cannot currently be completed; state that boundary precisely.

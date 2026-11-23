@@ -1,65 +1,54 @@
-# PDF physics conventions
+# Physics conventions for PDF research
 
-Read the section relevant to the current decision. The task and installed backend define the implemented calculation; use the references below to understand and extend it.
+Apply the sections relevant to the requested quantity. A study's physical and statistical definitions take precedence over the defaults of a convenient example. Concrete settings for existing regressions are in their case profiles and configs.
 
-## PDF values
+## PDF quantities and theory
 
-- The current PDF comparison outputs `x*f_i(x,Q)`. LHAPDF `xfxQ` accepts Q in GeV; `xfxQ2` accepts Q squared in GeV squared. Record the quantity and scale, and convert explicitly if a paper plots `f`.
-- The local flavour interface accepts PDG IDs: 1=d, 2=u, 3=s, 4=c, 5=b, 21=g and negative quark IDs for antiquarks. Check the set's actual flavour list and x/Q domain.
-- Fix the hadron species, perturbative order, alpha_s and relevant theory assumptions for a controlled comparison. If their difference is the research variable, state it.
-- Compare at a common grid and scale. A released PDF can be evaluated only within its supported capabilities; a filename alone does not establish the evolution scheme or fitting history.
-- `pdf_compare` normalizes to the first set's member-0 curve. A normalized band uses that fixed denominator. It is not an uncertainty for a random ratio of two ensembles.
-- Near-zero denominators need a defined mask or an absolute comparison. Inspect the CSV when fixed plot limits hide values.
+- Distinguish f from xf and Q from Q squared. LHAPDF `xfxQ` uses Q in GeV; `xfxQ2` uses Q squared in GeV squared. Convert explicitly when matching another convention.
+- Resolve the hadron/beam, per-hadron or per-nucleon normalization, flavour basis and active flavours. Inspect actual set metadata and valid x/Q domains; do not silently extrapolate or fill an unsupported flavour with zero.
+- Record perturbative order, alpha_s, heavy-flavour scheme, masses, evolution settings and scales when relevant. Differences may be research variables; otherwise keep them consistent for a controlled comparison.
+- For derived flavour combinations, record coefficients and basis. For moments or sum rules, record the integration range, convergence and treatment of unmeasured tails. A truncated integral need not equal a full-range sum rule.
+- For luminosities, record the channel, beam energy, normalization, integration measure and rapidity range. For observables, bind the hard kernel/grid, corrections, fiducial definition and bin integration.
+- Positivity checks must apply to the stated scheme, scale and quantity; do not reject arbitrary PDF results solely because a component is negative.
 
-## Ensemble statistics
+## Ensembles and propagated errors
 
-The verified project tasks use Monte Carlo replicas. Read set metadata before extending to another representation.
+Read the set's uncertainty representation and confidence level before selecting a formula.
 
-For N error members, define the replica mean and population spread by
+For Monte Carlo PDFs, identify the central definition, actual error members, weights, variance normalization and interval. Exclude a stored central member from the error ensemble when the representation defines it that way. Keep central-member predictions, ensemble averages, standard deviations and quantiles distinct. For nonlinear observables, evaluating a central PDF and averaging member predictions need not commute.
 
-```text
-replica_mean = sum(t[r], r=1..N) / N
-replica_sigma^2 = sum((t[r] - replica_mean)^2, r=1..N) / N
-central_prediction = t[0]
-```
+For Hessian PDFs, use the set's symmetric/asymmetric eigenvector prescription and any tolerance or confidence-level conversion. Member count alone does not identify paired eigenvectors or a Monte Carlo ensemble. Use an appropriate verified upstream routine or implement and check the stated method.
 
-The current tasks preserve validphys's `ddof=0` spread. Exclude member 0 from that spread. Do not replace the declared centre by the compressed replica mean. For hadronic predictions, evaluation with a central PDF and averaging replica predictions need not coincide.
+Propagate variations through the observable. Distinguish a band divided by a fixed reference centre from an uncertainty on a random ratio. Matching member indices across independently released sets do not establish correlations. Define a joint treatment when the statistic requires one; handle near-zero denominators explicitly.
 
-A central 68% quantile interval and a one-standard-deviation band are different summaries; the current PDF plotting backend records the validphys 15.87/84.13 percentiles separately. Label both if shown. Hessian eigenvectors and confidence-level rescaling require their own prescription and a supported backend.
+Keep PDF, alpha_s, missing-order, numerical and other uncertainties identified. Adding them in quadrature or covariance form requires assumptions about dependence. An existing plotting convention does not determine the likelihood.
 
-Replica indices from independently released PDF sets do not define paired draws. A central ratio is supported; a ratio uncertainty requires an explicit joint treatment. Keep PDF, alpha_s and missing-order uncertainties separately identified.
+## Data, covariance and likelihood
 
-## Data and theory
+Bind the original data version, units, bin identifiers, normalization and selection to the corresponding predictions. Preserve a mapping through cuts and transformations. Transform covariance consistently with a change of units, normalization or basis.
 
-Resolve dataset identifier, variant, original bin indices, cuts, observable units, normalization, theory ID and correction factors. Read the theory card for alpha_s, masses, perturbative order and scale choices when compatibility is in question.
+For a Gaussian data comparison, evaluate `chi2 = (t-d).T @ solve(C, t-d)` with the declared C. Specify which experimental, PDF or theory components enter, the treatment of multiplicative systematics, t0 or nuisance shifts, and correlations across datasets.
 
-For the frozen W+jet study: the task specifies `ATLAS_WJ_8TEV_WP-PT`, `legacy`, theory 200 and the QCD correction, with all 16 bins. The adapter's explicit all-point mask implements the requested `nocuts` policy. An empty/default filter is not a reliable replacement.
+Plot bars `sqrt(diag(C))` omit correlations. Normalized data or constraints can create dependent modes; handle them through a stated statistical model rather than undocumented regularization. Do not invent unavailable correlations from a figure.
 
-The multi-PDF W+jet extension keeps that same data/theory setup, member 0 and 100 replicas for each set, unshifted predictions, and experimental covariance. Confirm availability and exact validation constraints in the local extension.
+Report chi-squared per retained data point separately from a fitted-model reduced chi-squared. Central chi-squared and its distribution across PDF members answer different questions. A difference between fits' chi-squared values has no automatic Wilks interpretation.
 
-Use the same ordered data vector and covariance across a controlled PDF comparison. Diagonal plot bars are `sqrt(diag(C_exp))`; preserve off-diagonal correlations in chi-squared. Correct units consistently for data, predictions and covariance.
+Check whether the comparison data participated in each PDF fit. Correlations or PDF-response plots show sensitivity under the chosen ensemble; establishing the effect of new data may require a reweighting, profiling or refitting study with overlap accounted for.
 
-Whether the data entered a PDF fit is a separate factual question. Establish the fit's data version and cuts from its paper or configuration. Do not infer participation from a set's name or from how well it describes the measurement.
+## Validation and claims
 
-## Correlated comparisons
+Use meaningful numerical checks, physical limits and target-specific comparisons. A separately invoked native tool sharing the same convolution checks integration; it is not an independent perturbative calculation. A covariance quadratic-form check tests the statistic rather than the hard process.
 
-For residual `r = t - d`, evaluate `chi2 = r.T @ solve(C, r)` using the declared covariance. Preserve the backend's checks on ordering, finite values and positive definiteness. The present task prescription uses experimental covariance with `use_t0=false` and adds neither PDF nor theory covariance.
+For fits and updates, retain method, prior, seeds/selection where relevant, and diagnostics. Released-grid predictions, posterior reweighting and a full fit are different delivered results. Follow the declared precision and scope of a reference instead of inferring full-paper reproduction from a similar figure.
 
-Changing the covariance, nuisance-shift convention or cuts changes the statistical problem. Carry such a request into a separately specified analysis with appropriate implementation. Do not tune these choices to improve a frozen reference match.
+## Technical sources
 
-Central chi-squared and the distribution of replica chi-squared answer different questions. Report `chi2/N_data` with the retained point count. It is not automatically a fitted-model reduced chi-squared with `N_data - N_parameters` degrees of freedom.
-
-A per-bin difference divided by its diagonal experimental error is a descriptive scale, not the correlated global discrepancy. A difference between PDF-set chi-squared values does not automatically yield a Wilks significance or establish a globally superior fit.
-
-An independently recomputed covariance quadratic form checks the statistic. A separate validphys invocation checks integration and outputs. If both paths share the same upstream convolution, neither constitutes an independent perturbative calculation.
-
-## Official technical references
-
-- [NNPDF PDF plots, distances and luminosities](https://docs.nnpdf.science/tutorials/plot_pdfs.html)
+- [NNPDF PDF plots and luminosities](https://docs.nnpdf.science/tutorials/plot_pdfs.html)
 - [NNPDF data-theory comparison](https://docs.nnpdf.science/tutorials/datthcomp.html)
-- [validphys statistical objects and providers](https://docs.nnpdf.science/modules/validphys/validphys.html)
-- [NNPDF experimental data format](https://docs.nnpdf.science/data/commondata.html)
+- [NNPDF statistics and covariance providers](https://docs.nnpdf.science/modules/validphys/validphys.html)
+- [NNPDF data format](https://docs.nnpdf.science/data/commondata.html)
+- [NNPDF fitting methodology](https://docs.nnpdf.science/n3fit/methodology.html)
 - [LHAPDF interface design](https://www.lhapdf.org/design.html)
-- [LHAPDF metadata flags](https://www.lhapdf.org/config.html)
+- [LHAPDF metadata](https://www.lhapdf.org/config.html)
 
-The task's version pins and saved implementation provenance take priority over unverified assumptions about a newer web example.
+Use the installed implementation and pinned version to resolve differences from a current web example.
