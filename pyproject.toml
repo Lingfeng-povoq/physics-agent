@@ -5,16 +5,23 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "physics-agent"
 dynamic = ["version"]
-description = "A starting scaffold for a physics research agent"
+description = "A reproducible NNPDF research task executor for external agent harnesses"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = []
 classifiers = [
-  "Development Status :: 1 - Planning",
+  "Development Status :: 3 - Alpha",
   "Intended Audience :: Science/Research",
   "Programming Language :: Python :: 3",
   "Topic :: Scientific/Engineering :: Physics",
 ]
+
+[project.optional-dependencies]
+nnpdf = ["nnpdf==4.1.6"]
+test = ["pytest>=8"]
+
+[project.scripts]
+physics-agent = "physics_agent.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
