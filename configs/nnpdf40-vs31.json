@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "execution": {
+    "timeout_seconds": 600,
+    "threads": 2,
+    "versions": {
+      "nnpdf": "4.1.6",
+      "lhapdf": "6.5.6"
+    }
+  },
+  "validation": {
+    "native_rtol": 1e-9,
+    "native_atol": 1e-9,
+    "expected": {}
+  },
+  "name": "nnpdf40-vs31-pdf-comparison",
+  "objective": "Compare the released NNPDF4.0 and NNPDF3.1 NNLO PDFs and their uncertainties at Q=100 GeV.",
+  "reference": {
+    "url": "https://arxiv.org/abs/2109.02653v4",
+    "target": "Section 5.2.1, Figures 5.2 and 5.3",
+    "scope": "Partial analysis reproduction with 100-replica compressed public grids. No refit and no certified pointwise equality to the published figures."
+  },
+  "backend": "pdf_compare",
+  "inputs": {
+    "pdfs": [
+      "NNPDF40_nnlo_as_01180",
+      "NNPDF31_nnlo_as_0118"
+    ],
+    "Q_GeV": 100,
+    "flavours": [
+      2,
+      -2,
+      1,
+      -1,
+      3,
+      -3,
+      4,
+      21
+    ],
+    "x": {
+      "min": 0.0001,
+      "max": 0.9,
+      "points": 121
+    }
+  },
+  "assets": [
+    {
+      "name": "NNPDF40_nnlo_as_01180.tar.gz",
+      "url": "https://lhapdfsets.web.cern.ch/current/NNPDF40_nnlo_as_01180.tar.gz",
+      "sha256": "6adff9ed17b71c0476b77342bf0295b300e7fa76332b6993ef678228a7d41eae",
+      "destination": "pdfsets",
+      "archive_root": "NNPDF40_nnlo_as_01180",
+      "select": "",
+      "max_bytes": 70000000,
+      "max_expanded_bytes": 300000000
+    },
+    {
+      "name": "NNPDF31_nnlo_as_0118.tar.gz",
+      "url": "https://lhapdfsets.web.cern.ch/current/NNPDF31_nnlo_as_0118.tar.gz",
+      "sha256": "17035bb64f103f8eb362b9c5ac49281e2fabe0418d0256236b7cb9d6ab9e82af",
+      "destination": "pdfsets",
+      "archive_root": "NNPDF31_nnlo_as_0118",
+      "select": "",
+      "max_bytes": 60000000,
+      "max_expanded_bytes": 250000000
+    }
+  ]
+}
