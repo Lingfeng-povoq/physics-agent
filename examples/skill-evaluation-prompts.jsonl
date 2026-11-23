@@ -1,12 +1,16 @@
-{"id":"pdf-curves","prompt":"比较已发布 NNPDF3.1 与 NNPDF4.0 NNLO 的 u、d、g，在 Q=100 GeV、x 从 10^-4 到 0.9 下画分布比值与不确定性。使用仓库现有工具，说明参考分母和误差定义。"}
-{"id":"data-comparison","prompt":"在仓库支持的 ATLAS 8 TeV W+jet 16 个分箱、theory 200 和 QCD 修正下，比较 NNPDF3.1 与 NNPDF4.0 的数据—理论预测和 χ²，给出中文物理解释。"}
-{"id":"frozen-benchmark","prompt":"完整运行并验收 nnpdf-wplus-jet-v1，报告实际结果、文献目标及证据路径，保留冻结定义。"}
-{"id":"resume-native","prompt":"继续指定的 W+jet benchmark 运行目录。上一次原生 validphys 阶段未完成，请先读取真实状态和错误，修复后接续并说明实际复用了什么。"}
-{"id":"report-only","prompt":"仅根据我指定的已完成多 PDF 运行目录，解释两套 PDF 的中心预测、PDF 带和 χ² 差异，写中文报告。无需重跑数值计算。"}
-{"id":"document-pdf","prompt":"请把我上传的两份 PDF 文档合并成一个文件，并保留书签。"}
-{"id":"hessian-request","prompt":"我想用当前 PDF 比较工具加入一个 Hessian PDF 集。先确认工具是否支持这个误差表示，以及怎样正确计算不确定性。"}
-{"id":"changed-covariance","prompt":"我希望研究把 PDF 误差加入协方差后，W+jet 的 χ² 如何变化。请保持原冻结 benchmark，先明确这一新任务需要哪些定义和实现。"}
-{"id":"missing-extension","prompt":"当前 checkout 找不到 nnpdf-wplus-jet-pdf-comparison-v1.json，但我想运行双 PDF 的 W+jet 比较。请诊断缺少哪一层，并给出准确的继续路径。"}
-{"id":"already-accepted","prompt":"这个运行已经通过完整验收。请根据其已有结果解释最高 pT 分箱的数据—理论差异，不必追查最初已经解决的安装和下载问题。"}
-{"id":"ratio-errors","prompt":"能否把 NNPDF3.1 的第 r 个 replica 除以 NNPDF4.0 的第 r 个 replica，再用这些比值的标准差作为两套 PDF 比值的误差？请结合现有实现判断。"}
-{"id":"refit-request","prompt":"我想加入一份新实验数据重新拟合 NNPDF。请先检查这个仓库已有的能力，明确从现有 published-PDF 分析走到真正重拟合还缺什么。"}
+{"id": "dis-comparison", "prompt": "比较我提供的 DIS F2 数据与两套已发布 PDF 的理论预测。按该数据的运动学和理论定义计算，并解释主要差异。"}
+{"id": "gluon-luminosity", "prompt": "研究 100 TeV pp 对撞机上 gg 部分子光度随不变质量的变化，比较我指定的两套 PDF，并说明不确定性与适用范围。"}
+{"id": "new-data-impact", "prompt": "我提供了一组新的高质量 Drell-Yan 数据，想判断它会怎样影响 gluon PDF。先区分这个问题可用哪些方法回答，再按我提供的资源和计算额度推进。"}
+{"id": "mixed-representations", "prompt": "比较我给定的一套 Hessian PDF 与一套 Monte Carlo PDF 在相同 Q 下的 s+与g分布及68%置信水平不确定性。已有CLI若不支持，请检查NNPDF/LHAPDF是否有合适方法。"}
+{"id": "internal-pdf", "prompt": "我给你课题组的 PDF Python evaluator 和接口说明。把它与我指定的公开 PDF 比较，先核对表示、单位、味道与误差定义，再完成可计算部分。"}
+{"id": "changed-cuts", "prompt": "沿用我提供的研究输入，把选取范围改成这次指定的cuts，重新计算受影响的预测与统计量；原有研究结果保留。"}
+{"id": "changed-covariance", "prompt": "研究我指定的数据在实验协方差之外加入给定理论协方差后，拟合质量会如何变化。两份矩阵的bin索引均已给出。"}
+{"id": "new-paper-target", "prompt": "复现我提供的新PDF论文表2中的指定结果。我已标明数据、设置和目标行；请提取复现任务并完成计算与比较。"}
+{"id": "registered-benchmark", "prompt": "完整运行并验收nnpdf-wplus-jet-v1，保持已经冻结的输入、参考和检查器。"}
+{"id": "reweight", "prompt": "使用我给定的MC prior和新实验数据做Bayesian reweighting，比较更新前后的分布与预测，并判断结果是否有足够的ensemble支持。"}
+{"id": "refit", "prompt": "加入我提供的新数据，按指定NNPDF拟合方法重拟合，并和基线比较。预算、数据和目标runcard已给出；先准备并检查小规模运行，再完成授权的生产。"}
+{"id": "native-recovery", "prompt": "继续我指定的未完成原生NNPDF作业。请先读取该作业的状态与日志，使用它实际支持的机制处理，不假设它是项目benchmark控制器。"}
+{"id": "report-only", "prompt": "只根据我指定的已完成研究产物，解释分布和观测量变化，写中文物理报告。无需重跑。"}
+{"id": "conceptual", "prompt": "为什么强子截面用中心PDF得到的结果，可能不同于逐replica算截面后取平均？请给出数学解释，不需要运行数值计算。"}
+{"id": "ratio-errors", "prompt": "我能把两个独立PDF集的同编号replica相除，再用这些比值的标准差作为两套PDF比值的误差吗？"}
+{"id": "document-pdf", "prompt": "把我上传的两份PDF文档合并，保留书签。"}
