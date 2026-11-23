@@ -1,19 +1,41 @@
 {
-  "schema_version": "0.1-draft",
+  "schema_version": "0.2-draft",
   "status": "template",
   "task": {
     "name": null,
-    "objective": null
+    "objective": null,
+    "capability": null
   },
   "physics": {
-    "domain": null,
-    "model_ref": null,
+    "domain": "parton_distributions",
     "conventions_ref": null,
+    "x_grid": [],
+    "Q_GeV": [],
+    "flavours": [],
     "assumptions": []
   },
-  "inputs": [],
+  "pdfs": [
+    {
+      "source_kind": null,
+      "interface": null,
+      "reference": null,
+      "version_or_hash": null,
+      "members": null,
+      "uncertainty_prescription": null
+    }
+  ],
+  "data": {
+    "datasets": [],
+    "cuts_ref": null,
+    "covariance_ref": null
+  },
+  "theory": {
+    "settings_ref": null,
+    "grid_refs": []
+  },
   "execution": {
     "backend": null,
+    "native_runcard_ref": null,
     "parameters": {}
   },
   "validation": {
