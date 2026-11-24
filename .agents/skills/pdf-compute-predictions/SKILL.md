@@ -21,6 +21,8 @@ For a controlled comparison, vary only the intended inputs. Record any requested
 
 Use the [execution routes](../../../skills/references/execution.md). Prefer an existing verified adapter when it covers the request; otherwise use a suitable native provider/API or build the needed reusable calculation. Inspect the installed interface and official implementation for an unfamiliar operation.
 
+For finite-range moments, inspect the [member-resolved moment tool](../../../docs/pdf-moments.md). Set the order, flavour coefficients and domain from the scientific question; retain its member outputs and tail diagnostics.
+
 Preserve the supplied task or create a separately named runcard/script for changed physics. Verify a representative point or small calculation before a new or adapted method is used at scale. Check dimensions and known limits; a toy calculation validates implementation only, not the requested full study.
 
 Execute within the task's resource policy. Save the exact configuration, input identities, actual commands, run status and output locations. Keep every evaluated member associated with its set and bin/grid indices.
