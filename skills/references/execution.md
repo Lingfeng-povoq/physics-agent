@@ -14,7 +14,7 @@ Do not turn a missing project config into a claim that the scientific task canno
 
 ## Existing project adapter
 
-Inspect `src/physics_agent/validation/contracts.py` and local `--help` for actual support. Current published-grid adapters accept Monte Carlo sets; their restriction is not a general restriction on PDF research.
+Inspect the chosen operation's contract and local `--help` for actual support. The original `plan / prepare / run` adapters in `src/physics_agent/validation/contracts.py` accept Monte Carlo sets; their restriction is not a general restriction on PDF research.
 
 ```bash
 physics-agent doctor
@@ -28,6 +28,8 @@ physics-agent run "$task" --assets-dir data --runs-dir runs
 For prepared assets, use offline preparation. For missing assets, follow the study's network/budget policy and omit `--offline` when online preparation is authorized. Do not change scientific inputs to repair an installation or download problem.
 
 The available adapter profiles, actual example configs and specialized controller commands are in [case profiles](../cases/README.md). Read only a profile matching the study. The optional multi-PDF extension exists on a different working branch; detect its config and backend locally.
+
+For finite-range moments, the separate `physics-agent moments <task.json> --pdf-path <local-root> --output <new-directory>` operation supports complete replica, symmetric-Hessian and paired-Hessian sets. Its [contract and outputs](../../docs/pdf-moments.md) include member integrals, quadrature comparisons and explicit range/tail diagnostics. It requires local LHAPDF grids, has its own schema and does not run a fit. Use its saved observables with `tools.pdf_statistics.summarize_members` when the statistical prescription matches the research question.
 
 ## Native and extended calculations
 
