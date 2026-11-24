@@ -70,6 +70,8 @@ PDF 比较的两个压缩包合计约 98 MB；ATLAS 任务另需下载约 **2.81
 
 ## 如何交给 Agent
 
+**通用 PDF 矩工具：** `physics-agent moments` 可对本地 LHAPDF 集计算任意味道线性组合的有限区间矩，逐成员传播 replica / Hessian 误差，并保存积分收敛、网格外贡献和可选的求和规则诊断。它使用独立任务配置，不改变原有 benchmark 的定义；详见 [接口说明](docs/pdf-moments.md) 和 [验证范围](docs/pdf-moments-validation.md)。
+
 将仓库放在有科学环境和数据访问权限的执行环境中，让具备读写文件、运行进程能力的宿主读取 `AGENTS.md` 与 [项目 skills](skills/README.md)，按需查阅 [Agent 工作流](docs/agent-workflow.md)。例如：
 
 > 阅读 AGENTS.md，使用 $pdf-research-plan 组织并完成 nnpdf-wplus-jet-v1 的复现。检查实际 workflow.json、grade.json 与报告，汇报结果和复现范围；参考资料按 skill 指引读取，保持冻结的科学输入和验收定义。
@@ -80,7 +82,7 @@ Harness 在仓库外管理模型、工具调用和研究循环；本仓库提供
 
 | 路径 | 当前职责 |
 | --- | --- |
-| `src/physics_agent/cli.py` | `doctor / plan / prepare / run / benchmark / resume / status` |
+| `src/physics_agent/cli.py` | `doctor / plan / prepare / run / moments / benchmark / resume / status` |
 | `src/physics_agent/tools/` | 资产准备、NNPDF / LHAPDF 薄适配、数值计算 |
 | `src/physics_agent/workflows/` | 有界计算 worker、benchmark 控制器、checkpoint 与失效判断、进程管理和结果生成 |
 | `src/physics_agent/state/` | 日志、环境与哈希、manifest |
@@ -93,6 +95,6 @@ Harness 在仓库外管理模型、工具调用和研究循环；本仓库提供
 python -m pytest -q
 ```
 
-44 项测试已通过；真实科学任务另行运行并记录，不在普通单元测试中自动下载大型资产。接续后的真实原生执行和独立验收仍通过 104/104。完整设计见 [架构说明](docs/architecture.md)。当前支持这两个后端及 Monte Carlo replicas，并为 W+jet 提供阶段接续；Hessian 误差、任意数据导入、拟合与训练断点续训需要各自实现和验证。已提供八个按通用研究步骤组织的 [skills](skills/README.md)，供宿主先分解问题，再按需组合；入口位于 `.agents/skills/`。具体案例在配置与案例参考中，执行可选择现有后端、NNPDF 原生工具或所需的新实现。方法说明与已完成的科学验证分别记录。MCP、Plugin 和 hooks 尚未部署。
+轻量测试不自动下载大型资产；真实科学任务另行执行并记录。此前 W+jet 接续运行的原生执行和独立验收通过 104/104；新增矩工具的测试与真实网格回归见 [验证记录](docs/pdf-moments-validation.md)。完整设计见 [架构说明](docs/architecture.md)。原有两个后端支持 Monte Carlo replicas，W+jet 支持阶段接续；新增矩与成员统计工具支持普通 Hessian 表示，这不表示其他后端自动获得 Hessian 支持。任意数据导入、拟合与训练断点续训仍需各自实现和验证。已提供八个按通用研究步骤组织的 [skills](skills/README.md)，供宿主先分解问题，再按需组合；入口位于 `.agents/skills/`。具体案例在配置与案例参考中，执行可选择现有后端、NNPDF 原生工具或所需的新实现。方法说明与已完成的科学验证分别记录。MCP、Plugin 和 hooks 尚未部署。
 
 仓库名 `physics-agent` 和包名 `physics_agent` 沿用初始项目。大型资产、内部资料和常规运行输出保存在仓库外；仓库目前未选择开源许可证，也未发布软件包。
