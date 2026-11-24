@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "name": "photon-moments-regression-v1",
+  "pdf_sets": [
+    {
+      "name": "NNPDF31_nnlo_as_0118_luxqed",
+      "data_version": 2
+    },
+    {
+      "name": "LUXqed17_plus_PDF4LHC15_nnlo_100",
+      "data_version": 10001
+    }
+  ],
+  "moments": [
+    {
+      "name": "photon-nnpdf",
+      "pdf": "NNPDF31_nnlo_as_0118_luxqed",
+      "flavours": {
+        "22": 1
+      },
+      "order": 2,
+      "scales_GeV": [
+        1.65,
+        91.2
+      ],
+      "x_min": 1e-12,
+      "x_max": 1,
+      "extrapolation": "native",
+      "cutoffs": [
+        1e-09
+      ],
+      "tail_budget": 1e-07
+    },
+    {
+      "name": "total-momentum-nnpdf",
+      "pdf": "NNPDF31_nnlo_as_0118_luxqed",
+      "flavours": "all",
+      "order": 2,
+      "scales_GeV": [
+        1.65,
+        91.2
+      ],
+      "x_min": 1e-12,
+      "x_max": 1,
+      "extrapolation": "native",
+      "cutoffs": [],
+      "physical_check": {
+        "target": 1,
+        "atol": 0.0005
+      }
+    },
+    {
+      "name": "photon-lux",
+      "pdf": "LUXqed17_plus_PDF4LHC15_nnlo_100",
+      "flavours": {
+        "22": 1
+      },
+      "order": 2,
+      "scales_GeV": [
+        91.2
+      ],
+      "x_min": 1e-12,
+      "x_max": 1,
+      "extrapolation": "native",
+      "cutoffs": [
+        1e-09
+      ],
+      "tail_budget": 1e-07
+    },
+    {
+      "name": "total-momentum-lux",
+      "pdf": "LUXqed17_plus_PDF4LHC15_nnlo_100",
+      "flavours": "all",
+      "order": 2,
+      "scales_GeV": [
+        91.2
+      ],
+      "x_min": 1e-12,
+      "x_max": 1,
+      "extrapolation": "native",
+      "cutoffs": [],
+      "physical_check": {
+        "target": 1,
+        "atol": 0.0005
+      }
+    }
+  ],
+  "numerics": {
+    "absolute_tolerance": 1e-07,
+    "relative_tolerance": 0,
+    "panels_per_decade": 8,
+    "linear_panels": 32
+  },
+  "statistics": {
+    "replica_ddof": 1,
+    "confidence_level": 68.26894921370858
+  },
+  "positivity": "signed",
+  "lhapdf_version": "6.5.4"
+}
