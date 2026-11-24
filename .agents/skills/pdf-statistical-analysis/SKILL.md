@@ -21,6 +21,8 @@ Write down the centre, interval/variance prescription, confidence level, likelih
 
 Choose a matching [execution route](../../../skills/references/execution.md). If a project adapter supports only one representation, use an appropriate native method or extend the adapter; keep the requested statistical question intact.
 
+For complete ordered member observables, `physics_agent.tools.pdf_statistics.summarize_members` implements replica and ordinary Hessian prescriptions. Read [its conventions and limits](../../../docs/pdf-moments.md#statistical-conventions) before use; this does not add Hessian support to every existing backend.
+
 ## Check and interpret
 
 Use a stable linear solve for covariance quadratic forms. Resolve singular modes through the specified statistical model, not by an undocumented regularization. Inspect influential bins and nuisance shifts where they help explain a discrepancy.
