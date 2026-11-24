@@ -106,6 +106,10 @@ def main(argv=None):
                         help="Force this stage and its dependants to execute; earlier stages still require valid evidence")
     status = commands.add_parser("status")
     status.add_argument("run_directory", type=Path)
+    moments = commands.add_parser("moments", help="Integrate member-resolved moments using local LHAPDF grids")
+    moments.add_argument("task", type=Path)
+    moments.add_argument("--output", type=Path, required=True, help="New output directory; existing directories are not overwritten")
+    moments.add_argument("--pdf-path", type=Path, action="append", default=[], help="Local LHAPDF data root; repeat for multiple roots")
     args = parser.parse_args(argv)
     try:
         code = 0
@@ -141,6 +145,13 @@ def main(argv=None):
             value["stage_execution"] = {stage["name"]: stage.get("execution", "not_started") for stage in result["stages"]}
             if "resume" in result:
                 value["resume"] = result["resume"]
+        elif args.command == "moments":
+            from physics_agent.workflows.moments import run_moments
+            result, code = run_moments(args.task, args.output, args.pdf_path)
+            value = {key: result[key] for key in ("task", "status", "returncode", "run_directory", "reference_validation")}
+            value["requested_checks_passed"] = result.get("requested_checks_passed")
+            if "error" in result:
+                value["error"] = result["error"]
         else:
             task = load_task(args.task)
             if args.command == "plan":
