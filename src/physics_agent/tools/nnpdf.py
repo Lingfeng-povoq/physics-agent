@@ -24,6 +24,13 @@ def local_api():
     return API(providers, Config, Environment, net=False)
 
 
+def local_loader(profile=None):
+    """Return the official local-only loader, using the specified NNPDF profile."""
+    from validphys.loader import Loader
+
+    return Loader(profile)
+
+
 def check_versions(pins):
     import lhapdf
 

@@ -76,6 +76,8 @@ PDF 比较的两个压缩包合计约 98 MB；ATLAS 任务另需下载约 **2.81
 
 质子–质子[部分子亮度](docs/pdf-luminosity.md)可通过 `LHAPDFEnsemble.luminosity()` 逐成员计算。显式指定有序初态、尺度、快度范围和微分归一化，并用 `divide()` 计算同集能量比。
 
+[原生数据—理论比较](docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset)可用 `prepare_nnpdf_dataset()` 绑定已注册数据、理论、选点和固定实验协方差，再用 `compare_nnpdf_dataset()` 比较完整 PDF ensemble 和任意保留点子集。
+
 将仓库放在有科学环境和数据访问权限的执行环境中，让具备读写文件、运行进程能力的宿主读取 `AGENTS.md` 与 [项目 skills](skills/README.md)，按需查阅 [Agent 工作流](docs/agent-workflow.md)。例如：
 
 > 阅读 AGENTS.md，使用 $pdf-research-plan 组织并完成 nnpdf-wplus-jet-v1 的复现。检查实际 workflow.json、grade.json 与报告，汇报结果和复现范围；参考资料按 skill 指引读取，保持冻结的科学输入和验收定义。

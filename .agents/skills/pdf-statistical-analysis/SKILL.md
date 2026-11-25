@@ -25,6 +25,8 @@ For complete ordered member observables, `physics_agent.tools.pdf_statistics.sum
 
 For [native derived quantities](../../../docs/pdf-derived.md#statistics), use the complete aligned `MemberValues` for summaries and `member_covariance` or `member_correlation` for paired results. Use `replica_quantiles` only for unweighted replicas. Inspect zero, near-zero, negative and extreme-ratio diagnostics before reporting a spread. Undefined members prevent a complete ensemble summary.
 
+For [fixed-covariance comparisons](../../../docs/dataset-comparison.md), keep the experimental or explicit fixed-t0 prescription unchanged across all compared PDFs. Report member-0 χ², mean of replica χ² and χ² of the replica-mean prediction individually. Subgroups use principal covariance submatrices in original point coordinates.
+
 ## Check and interpret
 
 Use a stable linear solve for covariance quadratic forms. Resolve singular modes through the specified statistical model, not by an undocumented regularization. Inspect influential bins and nuisance shifts where they help explain a discrepancy.

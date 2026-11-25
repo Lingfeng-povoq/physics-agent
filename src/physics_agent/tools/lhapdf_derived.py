@@ -209,6 +209,11 @@ class LHAPDFEnsemble:
     def ensemble(self):
         return self._ensemble
 
+    @property
+    def provenance(self):
+        """Return the resolved native release, member files and settings."""
+        return deepcopy(self._provenance)
+
     def point(self, coefficients: Mapping[int, float], x, Q_GeV, *,
               convention="xf", extrapolation="error"):
         """Evaluate sum_i c_i f_i or sum_i c_i x*f_i on all native members."""

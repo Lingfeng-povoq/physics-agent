@@ -27,6 +27,8 @@ For local PDF points or ratios, use [`LHAPDFEnsemble`](../../../docs/pdf-derived
 
 For [pp luminosities](../../../docs/pdf-luminosity.md), use `LHAPDFEnsemble.luminosity()` with explicit ordered PDG pairs and weights, beam energy, mass, Q, rapidity and normalization. Use the same member in both beams. Check the native channel's actual flavour content and domain before choosing validphys. Retain the actual backend, member values, two-beam x ranges and per-member quadrature estimates. Use aligned `divide()` for energy ratios.
 
+For [registered data–theory comparisons](../../../docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset), use `prepare_nnpdf_dataset` and `compare_nnpdf_dataset`. Declare the registered variant, theory, corrections, shared observable unit and cuts. Keep the original point IDs and all native member labels with the predictions and covariance.
+
 Preserve the supplied task or create a separately named runcard/script for changed physics. Verify a representative point or small calculation before a new or adapted method is used at scale. Check dimensions and known limits; a toy calculation validates implementation only, not the requested full study.
 
 Execute within the task's resource policy. Save the exact configuration, input identities, actual commands, run status and output locations. Keep every evaluated member associated with its set and bin/grid indices.
