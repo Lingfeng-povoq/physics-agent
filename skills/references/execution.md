@@ -22,6 +22,7 @@ contains a runnable example, input contract, output and scientific checks.
 | One-step Bayesian reweighting of a complete MC prior | [`pdf_reweighting.ReplicaPosterior`](../../docs/pdf-reweighting.md) | Fixed-covariance total member χ², explicit likelihood, verified native parity and synthetic-data update |
 | Fixed-covariance linear Hessian profiling | [`HessianBasis` and `profile_dataset`](../../docs/pdf-profiling.md) | Explicit steps and precision, verified symmetric Hessian convolution and synthetic update; paired response tested analytically |
 | Boundary PDF evolution and matching | [`prepare_operator` and `apply_operator`](../../docs/pdf-evolution.md) | Native EKO for fixed-boundary unpolarized spacelike QCD with explicit flavour schemes |
+| Native PDF fit and closure | [`NativeFit`](../../docs/pdf-fitting.md) | Native runcards, n3fit replicas, EKO export and postfit with an independently checked Level-0 example |
 | Fit | [inference methods](inference-methods.md) and installed native workflows | Method references and native entry points |
 
 Use native metadata to select uncertainty representations. Grid evaluation and
