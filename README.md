@@ -4,16 +4,20 @@ A reproducible NNPDF research executor for an external agent harness.
 
 本项目面向 **PDF（parton distribution functions，部分子分布函数）研究**。技术参考为 [NNPDF 开源代码](https://nnpdf.mi.infn.it/nnpdf-open-source-code/)及其[技术文档](https://docs.nnpdf.science/index.html)，并为以后接入特定 PDF、分析工具或拟合程序预留接口。
 
-目标是让研究者提供物理问题、数据和验收目标，由 Agent 理解指定文献，组织计算、验证和报告。**当前已实现两个可运行的分析后端，以及支持阶段接续、原生执行、独立验收和报告的 W+jet benchmark 工作流；自然语言理解与研究决策由外部 ChatGPT / Codex 等宿主承担。** 本包尚未内置 LLM 循环、全局重拟合或 HPC 调度。
+研究者提供物理问题、输入和验收目标。外部宿主理解文献、确定定义并调用已有工具，科学代码负责计算并保存可复核的成员和输入。先从 [工具路线](skills/references/execution.md#find-the-tool)选择匹配的入口。定义超出既有接口时，查阅原生 NNPDF／LHAPDF provider，再按需扩展缺少的操作。
 
 ## 已实际运行的任务
 
-| 任务 | 输入与工具 | 验证状态 |
+| 能力 | 入口 | 已验证范围 |
 | --- | --- | --- |
-| ATLAS W+jet 数据与理论的 χ² | 16 个数据点、NNPDF3.1 NNLO、theory 200、validphys / LHAPDF | [NNPDF 软件论文](https://arxiv.org/abs/2109.02671v1)图 3.3 的五项数值全部在公布精度内一致 |
-| NNPDF4.0 与 NNPDF3.1 比较 | NNLO、Q = 100 GeV、8 个味道、公开 100-replica PDF 网格 | 数值接口检查通过；属于[原论文](https://arxiv.org/abs/2109.02653v4)§5.2.1 分析的部分复现，没有对原图进行逐点验收 |
+| PDF 点值、组合、比值和有限区间矩 | [`LHAPDFEnsemble.point`、`point_ratio`、`moment`、`moment_ratio`](docs/pdf-derived.md#direct-lhapdf-evaluation) | 真实 LHAPDF 网格上的点值比和矩比，逐成员核验。保存输入指纹、分母诊断与积分收敛 |
+| 单独运行有限区间矩任务 | [`physics-agent moments`](docs/pdf-moments.md) | LHAPDF 光子矩和总动量回归。独立任务配置可指定收敛、截断和尾部检查 |
+| 质子–质子部分子亮度 | [`LHAPDFEnsemble.luminosity`](docs/pdf-luminosity.md) | 真实 gg、五味 qqbar、带权和非对称用例。含等价 validphys 原生核、独立积分、三种归一化及同集能量比 |
+| 注册数据—理论比较 | [`prepare_nnpdf_dataset`、`compare_nnpdf_dataset`](docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset) | theory 200、legacy FK、replica PDF。W+jet 和 HERA 的数据中心协方差及 BCDMS 的固定 `t0` 子集 |
+| 成员统计 | [`MemberValues.summary`、`member_covariance`、`member_correlation`](docs/pdf-derived.md#statistics) | 真实 replica 与对称 Hessian 网格用于派生量和亮度。成对 Hessian 传播有解析测试 |
+| 已注册的 PDF 曲线比较 | [`configs/nnpdf40-vs31.json`](configs/nnpdf40-vs31.json) | NNLO、Q=100 GeV、8 个味道及两套公开 100-replica 网格，覆盖原论文 §5.2.1 的部分分析。[论文](https://arxiv.org/abs/2109.02653v4) |
 
-首项实际结果：中心 χ² = **21.33043960**，N = **16**，χ²/N = **1.33315248**，replica χ² 均值 = **21.39802802**，标准差 = **1.11699832**。独立的协方差二次型计算还交叉检查了中心值与全部 100 个 replicas。范围、约定、参考值和兼容处理见 [复现记录](docs/reproduction.md)。这些计算使用已发布 PDF，没有重新训练 PDF。
+注册数据接口的真 Hessian 卷积、PineAPPL、复合 FK 和其它理论或数据变体尚未实测。拟合、重加权、profiling 和演化的程序选择见 [原生路线](skills/references/execution.md#execute-a-matching-route)。这些方法当前属于宿主按研究问题另行选择的上游工作，仓库的已验收能力以上表为准。
 
 ## 首个冻结 benchmark
 
@@ -70,19 +74,11 @@ PDF 比较的两个压缩包合计约 98 MB；ATLAS 任务另需下载约 **2.81
 
 ## 如何交给 Agent
 
-**通用 PDF 矩工具：** `physics-agent moments` 可对本地 LHAPDF 集计算任意味道线性组合的有限区间矩，逐成员传播 replica / Hessian 误差，并保存积分收敛、网格外贡献和可选的求和规则诊断。它使用独立任务配置，不改变原有 benchmark 的定义；详见 [接口说明](docs/pdf-moments.md) 和 [验证范围](docs/pdf-moments-validation.md)。
+在具有科学环境、数据权限和进程执行能力的宿主中打开仓库根目录。已明确的单项操作可以直接使用对应 skill 或工具。新研究需要选择方法、拆解多步依赖时，从 `pdf-research-plan` 开始。只打开选中的技能和相关工具说明。[技能索引](skills/README.md) · [Agent 工作流](docs/agent-workflow.md)
 
-本地 LHAPDF 网格可直接用 Python [计算 PDF 派生量](docs/pdf-derived.md#direct-lhapdf-evaluation)。入口 `LHAPDFEnsemble` 支持 PDG-ID 线性组合的 `f`、`xf`、逐成员点值比和有限区间矩比，默认保留符号并限制在网格内。结果可保存原始成员、输入指纹、分母诊断和积分收敛，并按 replica 或普通 Hessian 误差表示汇总。
+> 使用 $pdf-compute-predictions。用已缓存的 NNPDF3.1 NNLO 计算指定 x、Q 处的奇异海比值，按 PDG 系数明确分子和分母，保留全部成员及统计约定。
 
-质子–质子[部分子亮度](docs/pdf-luminosity.md)可通过 `LHAPDFEnsemble.luminosity()` 逐成员计算。显式指定有序初态、尺度、快度范围和微分归一化，并用 `divide()` 计算同集能量比。
-
-[原生数据—理论比较](docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset)可用 `prepare_nnpdf_dataset()` 绑定已注册数据、理论、选点和固定实验协方差，再用 `compare_nnpdf_dataset()` 比较完整 PDF ensemble 和任意保留点子集。
-
-将仓库放在有科学环境和数据访问权限的执行环境中，让具备读写文件、运行进程能力的宿主读取 `AGENTS.md` 与 [项目 skills](skills/README.md)，按需查阅 [Agent 工作流](docs/agent-workflow.md)。例如：
-
-> 阅读 AGENTS.md，使用 $pdf-research-plan 组织并完成 nnpdf-wplus-jet-v1 的复现。检查实际 workflow.json、grade.json 与报告，汇报结果和复现范围；参考资料按 skill 指引读取，保持冻结的科学输入和验收定义。
-
-Harness 在仓库外管理模型、工具调用和研究循环；本仓库提供领域约定、计算接口与证据记录。同一套接口可供本地 Codex、具备代码执行能力的聊天环境或后续独立应用调用。读取 GitHub 文件本身不会执行计算，也不会自动连接研究者的本地电脑。
+固定案例按各自的合同运行。外部宿主负责理解问题和调用工具，本仓库提供领域约定、数值接口和证据记录。检查技能发现、接口可用性或数值结果时，分别记录证据来源。[验证层次](docs/skills.md#验证层次)
 
 ## 代码边界
 
@@ -93,7 +89,7 @@ Harness 在仓库外管理模型、工具调用和研究循环；本仓库提供
 | `src/physics_agent/workflows/` | 有界计算 worker、benchmark 控制器、checkpoint 与失效判断、进程管理和结果生成 |
 | `src/physics_agent/state/` | 日志、环境与哈希、manifest |
 | `src/physics_agent/validation/` | 配置约定和文献参考值验收 |
-| `configs/` | 两个可运行任务，以及明确标记的长期设计草案 |
+| `configs/` | 注册任务与示例，包括独立的矩工具配置 |
 | `docs/` | 架构、Agent 操作规程、环境与复现记录 |
 | `tests/` | 输入错误、资产完整性、物理选择条件与失败/超时状态测试 |
 
@@ -101,6 +97,6 @@ Harness 在仓库外管理模型、工具调用和研究循环；本仓库提供
 python -m pytest -q
 ```
 
-轻量测试不自动下载大型资产；真实科学任务另行执行并记录。此前 W+jet 接续运行的原生执行和独立验收通过 104/104；新增矩工具的测试与真实网格回归见 [验证记录](docs/pdf-moments-validation.md)。完整设计见 [架构说明](docs/architecture.md)。原有两个后端支持 Monte Carlo replicas，W+jet 支持阶段接续；新增矩与成员统计工具支持普通 Hessian 表示，这不表示其他后端自动获得 Hessian 支持。任意数据导入、拟合与训练断点续训仍需各自实现和验证。已提供八个按通用研究步骤组织的 [skills](skills/README.md)，供宿主先分解问题，再按需组合；入口位于 `.agents/skills/`。具体案例在配置与案例参考中，执行可选择现有后端、NNPDF 原生工具或所需的新实现。方法说明与已完成的科学验证分别记录。MCP、Plugin 和 hooks 尚未部署。
+轻量测试使用现有环境，真实网格和冻结工作流另有验证记录。项目使用已发布的 PDF 和本地缓存。已验收的科学计算可以在输入、实现与设置一致时复用，其范围和限制见 [工具路线](skills/references/execution.md) 和 [工作流实测](docs/benchmark-workflow-validation.md)。
 
 仓库名 `physics-agent` 和包名 `physics_agent` 沿用初始项目。大型资产、内部资料和常规运行输出保存在仓库外；仓库目前未选择开源许可证，也未发布软件包。

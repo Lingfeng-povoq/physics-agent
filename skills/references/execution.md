@@ -63,8 +63,11 @@ YAML resources and actions. Inspect `validphys --help <action>` and the
 See [PDF/luminosity](https://docs.nnpdf.science/tutorials/plot_pdfs.html),
 [data-theory](https://docs.nnpdf.science/tutorials/datthcomp.html) and
 [provider](https://docs.nnpdf.science/tutorials/newplottingfn.html) tutorials.
-Use the study's definitions, not tutorial defaults. Build only the missing
-adapter/method, and check a small case before the full calculation.
+For a differential mass–rapidity surface, inspect
+`validphys --help lumigrid2d` and `validphys.pdfgrids.lumigrid2d`.
+Check its native channel, Q=M and nonnegative rapidity-grid convention
+against the requested definition. Use the study's definitions and verify a
+small case before extending or running it at scale.
 
 ## Result entry points
 

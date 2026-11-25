@@ -6,20 +6,19 @@ host supplies scientific reasoning, task decomposition and tool use.
 
 ## Start from the scientific question
 
-- Preserve the researcher's question, selected paper/benchmark and intended claim.
-- Decompose new studies into the necessary scientific operations; do not fit an unfamiliar question to an existing example.
-- For a new multi-stage study, use `pdf-research-plan`. For an identified single stage, use its skill directly. Entries are in `.agents/skills/`; the [index](skills/README.md) also supports hosts without native discovery.
-- Load only relevant skills and reference sections. Conceptual questions need no numerical pipeline; report-only requests can use existing outputs.
-- Preserve the user's existing delegation preferences and authorization. These workflows do not require subagents.
+- Preserve the researcher's question, selected paper or benchmark, and intended claim. Identify the observable, units, physical domain and statistical choices before selecting a tool.
+- Open the matching skill directly for a specified single operation. Use `pdf-research-plan` when the study needs method selection or spans dependent operations. Conceptual and report-only requests can start from theory or existing evidence.
+- Project skills live under `.agents/skills/`. Use the [index](skills/README.md) if the host needs it. Read only the selected skill, tool contract and relevant reference sections.
+- Preserve the user's delegation preferences and authorization. One host can compose the necessary steps.
 
-## Methods, tools and cases
+## Choose the calculation
 
-- Skills describe reusable decisions and input/output requirements. Specific datasets, sets, scales, cuts, theory IDs and reference tolerances belong in study configs and case contracts.
-- A project adapter's current limitations do not define the scope of PDF research. Use a matching adapter, a native NNPDF API/runcard, or develop the required independently callable component.
-- When developing a capability, define its method, inputs, outputs and meaningful numerical checks. Distinguish written guidance, available implementation and completed scientific validation.
-- Keep PDF sources, prediction/analysis backends and fitting backends separate. Follow `docs/architecture.md`; a grid/evaluator alone is not a fitting program.
-- Keep calculations and enforceable checks in code. Use skills for method choices, execution decisions and interpretation.
-- Do not choose a license, publish a package or introduce an unrelated dependency without a task that calls for it.
+- Use the [tool routes](skills/references/execution.md#find-the-tool) to find a matching implemented operation. Read that tool's scientific contract and use the prepared environment and assets.
+- When the contract does not cover the physical definition, use a matching native NNPDF or LHAPDF provider. Extend only the missing operation and validate it on a representative case.
+- Use [case profiles](skills/cases/README.md) when the researcher requests that case. Keep its datasets, scales, theory and acceptance settings in the case configuration.
+- Keep PDF sources, analysis backends and fitting backends separate. Follow [the architecture](docs/architecture.md). Record which interface exists, which path ran and what was independently verified.
+- Keep numerical calculations and enforceable checks in code. Use skills for method choices, execution decisions and interpretation.
+- Preserve the project's licensing, publication and dependency scope unless the task calls for a change.
 
 ## Scientific execution
 
