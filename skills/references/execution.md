@@ -20,13 +20,15 @@ contains a runnable example, input contract, output and scientific checks.
 | Already prepared data and prediction arrays | [dataset_comparison.ExperimentalData / MemberPredictions / compare_dataset](../../docs/dataset-comparison.md) | Explicit axes and fixed positive-definite covariance; caller supplies correct data identity, units and provenance |
 | Registered reproduction or older CLI analysis | [case profiles](../cases/README.md) | Exact case contract; do not transfer its pins to a new question |
 | One-step Bayesian reweighting of a complete MC prior | [`pdf_reweighting.ReplicaPosterior`](../../docs/pdf-reweighting.md) | Fixed-covariance total member χ², explicit likelihood, verified native parity and synthetic-data update |
-| Profiling, evolution or fit | [inference methods](inference-methods.md) and installed native workflows | Method references and native entry points |
+| Fixed-covariance linear Hessian profiling | [`HessianBasis` and `profile_dataset`](../../docs/pdf-profiling.md) | Explicit steps and precision, verified symmetric Hessian convolution and synthetic update; paired response tested analytically |
+| Evolution or fit | [inference methods](inference-methods.md) and installed native workflows | Method references and native entry points |
 
 Use native metadata to select uncertainty representations. Grid evaluation and
 luminosity have real replica and symmetric Hessian checks; paired Hessian
 propagation has analytic tests, not a real paired-grid demonstration.
-Registered FK comparisons have not been scientifically exercised with Hessian
-grids, PineAPPL, compound FK, other theory IDs or variants. Input unit in the
+Registered FK comparisons now also have symmetric Hessian evidence for
+legacy W+jet theory 200. Real paired Hessian convolutions, PineAPPL, compound
+FK and other theory IDs or variants remain unverified here. Input unit in the
 registered adapter is an explicit caller declaration. These boundaries do not
 prevent a new authorized native or extended calculation; verify that path.
 

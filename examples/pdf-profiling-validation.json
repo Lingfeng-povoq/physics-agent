@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "scope": "synthetic-data linear Hessian update with released PDF and original FK predictions",
+  "prior_pdf": "NNPDF31_nnlo_as_0118_hessian",
+  "data_version": 1,
+  "positivity": "native",
+  "basis": "Gaussian one-sigma from native released confidence level",
+  "penalty": "identity precision in Gaussian one-sigma coordinates; original fit tolerance not inferred",
+  "dataset": {
+    "name": "ATLAS_WJ_8TEV_WP-PT",
+    "theoryid": 200,
+    "variant": "legacy",
+    "cfactors": ["QCD"],
+    "unit": "fb/GeV",
+    "cuts": "nocuts",
+    "point_ids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  },
+  "synthetic": {
+    "covariance": "0.0025 times the frozen registered data-centred covariance; a hypothetical 5% of its errors",
+    "covariance_multiplier": 0.0025,
+    "generation": "member 0 plus linear response at truth plus lower Cholesky factor of synthetic covariance times standard Gaussian draw",
+    "truth": "first right singular vector of the whitened prediction response, sign fixed by positive largest-magnitude component",
+    "truth_norm": 0.85,
+    "bit_generator": "PCG64",
+    "seed": 25201
+  },
+  "observables": {
+    "x": 0.02,
+    "Q_GeV": 2,
+    "moment_range": [0.001, 0.1],
+    "moment_order": 2,
+    "gg_sqrts_GeV": 13000,
+    "gg_mass_GeV": 1000
+  },
+  "diagnostics": {"native_step_limit": 1.0, "even_fraction_limit": 0.25,
+                  "minimum_leading_mode_variance_reduction": 0.25, "minimum_shift_norm": 0.1},
+  "tolerances": {
+    "prediction": {"atol": 2e-14, "rtol": 2e-12},
+    "native_uncertainty": {"atol": 2e-14, "rtol": 2e-11},
+    "solve": {"atol": 2e-10, "rtol": 5e-9},
+    "independent_optimizer": {"atol": 2e-7, "rtol": 2e-7}
+  }
+}

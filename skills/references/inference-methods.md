@@ -33,7 +33,7 @@ Compare the resulting distributions and requested observables with the prior. Do
 
 ## Profile a Hessian representation
 
-Specify eigenvector coordinates, confidence/tolerance convention, data likelihood, nuisance treatment and the order of the PDF/observable response approximation. Use an existing suitable implementation only after checking those assumptions; the project currently has no verified profiling adapter.
+Specify eigenvector coordinates, confidence/tolerance convention, data likelihood, nuisance treatment and the order of the PDF/observable response approximation. For fixed covariance and a declared quadratic prior, use [the linear profiling tool](../../docs/pdf-profiling.md) after checking those assumptions.
 
 If needed, implement the objective and verify it on an analytically controlled quadratic case before using the study data. Check pulls, curvature and departures from the local response approximation. If the approximation fails, revisit the method instead of presenting a local profile as a general refit.
 
