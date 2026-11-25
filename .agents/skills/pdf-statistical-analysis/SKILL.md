@@ -13,6 +13,7 @@ Fix the estimand, data/member axes, error representation, centre, interval and c
 | Aligned derived observables | [pdf_derived.ratio, member_covariance, member_correlation, replica_quantiles](../../../docs/pdf-derived.md#statistics) |
 | Data/prediction arrays with fixed covariance | [dataset_comparison.compare_dataset](../../../docs/dataset-comparison.md) |
 | Registered dataset | [nnpdf_comparison.compare_nnpdf_dataset](../../../docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset) |
+| Noisy closure predictions | [`closure_diagnostics`](../../../docs/pdf-closure.md) with the declared reference covariance and measured point/member axes |
 
 Preserve actual member IDs. Distinguish member 0, replica mean, variance normalization (ddof), and quantile intervals. Use the set's ordinary Hessian prescription and CL; weighted or compound error representations need a matching method. Replica quantiles are for unweighted replicas.
 

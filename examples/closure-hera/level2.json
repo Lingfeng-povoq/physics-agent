@@ -1,0 +1,89 @@
+{
+  "dataset": "HERA_NC_318GEV_EM-SIGMARED",
+  "data_version": 1,
+  "selected_points_expected": 159,
+  "theory_id": 40000001,
+  "law_pdf": "NNPDF40_nlo_as_01180",
+  "law_pdf_data_version": 1,
+  "law_member": 0,
+  "replicas": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "postfit": {
+    "minimum": 1,
+    "chi2_nsigma": 4.0,
+    "arclength_nsigma": 4.0,
+    "integrability": 0.5
+  },
+  "tolerances": {
+    "pseudodata_atol": 5e-08,
+    "pseudodata_rtol": 1e-07,
+    "native_chi2_abs": 5e-05,
+    "native_chi2_rel": 0.0002,
+    "grid_readback_abs": 3e-06,
+    "grid_readback_rel": 3e-06,
+    "covariance_abs": 1e-15,
+    "covariance_rel": 1e-11,
+    "estimator_abs": 1e-11,
+    "estimator_rel": 1e-10
+  },
+  "criterion": "Exact native reconstruction of noise draws to numeric tolerance, axis identity, fit score and grid round-trip agreement. No physics gate on chi2, bias, variance, delta or truth-in-interval fraction.",
+  "level": 2,
+  "minimum_science_members": 20,
+  "seeds": {
+    "filter": 25401,
+    "mc": 25402,
+    "nn": 2,
+    "trvl": 1,
+    "bootstrap": 25403
+  },
+  "common_split": true,
+  "bootstrap_draws": 512,
+  "diagnostic_point_ids": [
+    0,
+    79,
+    158
+  ],
+  "covariance": {
+    "level1": "experimental covariance built on t_star, without weights",
+    "level2": "native t0 sampling covariance using filtered commondata",
+    "fit": "native t0 fitting covariance; original setup covariance also pinned",
+    "reference": "fixed t0 fitting covariance in the original point basis"
+  },
+  "score_definitions": {
+    "bias": "chi2(mean_prediction,t_star)/N",
+    "variance": "mean_replica chi2(prediction,mean_prediction)/N (divisor R)",
+    "delta": "[chi2(mean_prediction,d1)-chi2(t_star,d1)]/N, native delta_chi2_table convention",
+    "spread": "sample standard deviation and covariance (divisor R-1)",
+    "bootstrap": "member-resampling with replacement, conditional on shared d1 and fixed split"
+  }
+}
