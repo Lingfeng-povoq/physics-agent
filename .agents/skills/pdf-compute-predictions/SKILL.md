@@ -1,42 +1,24 @@
 ---
 name: pdf-compute-predictions
-description: "Computes quantities from parton distributions using a suitable NNPDF/LHAPDF API, runcard or scientific adapter. Use for f or xf curves, flavour combinations, moments, parton luminosities, structure functions and cross-section predictions, including scans over PDF sets or theory settings."
+description: "Compute PDF-dependent quantities with the existing project and NNPDF/LHAPDF interfaces: f/xf, flavour sums and ratios, moments, pp parton luminosities, structure functions and data-theory predictions. Use for numerical predictions, not a new fit or document PDFs."
 ---
 
 # Compute PDF-dependent quantities
 
-## Define the calculation
+Fix the quantity, units, x/Q or observable domain, member prescription and varying inputs. Use the matching entry below before implementing another solver. Full arguments, examples and output schemas are in the linked tool docs; read only the relevant entry.
 
-Take the prepared inputs and requested quantity. State the mathematical definition, independent variables, units and normalization before selecting a tool. Read [physics conventions](../../../skills/references/physics-conventions.md) for the quantities involved.
+| Scientific operation | Entry point and contract |
+| --- | --- |
+| PDF points, combinations, ratios | [lhapdf_derived.LHAPDFEnsemble.point / point_ratio](../../../docs/pdf-derived.md#direct-lhapdf-evaluation) |
+| Finite-range moments, ratios of moments | [LHAPDFEnsemble.moment / moment_ratio](../../../docs/pdf-derived.md#direct-lhapdf-evaluation), or [physics-agent moments](../../../docs/pdf-moments.md) for a saved task |
+| pp parton luminosity | [LHAPDFEnsemble.luminosity(Luminosity(...))](../../../docs/pdf-luminosity.md) |
+| Registered dataset, FK predictions and fixed covariance | [nnpdf_comparison.prepare_nnpdf_dataset / compare_nnpdf_dataset](../../../docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset) |
+| Other quantities or sources | [native provider or minimal extension](../../../skills/references/execution.md) |
 
-Select the relevant calculation:
+All Python tool modules are under `physics_agent.tools`. For ratios of aligned observables use `lhapdf_derived.divide`; statistics are in pdf-statistical-analysis.
 
-- Distributions or flavour combinations: define f versus xf, basis, coefficients, x grid and Q convention.
-- Moments or luminosities: define integrand, channels, beam energy, integration range and any rapidity restriction. Track numerical integration and uncovered tails.
-- Structure functions or cross sections: match the hard kernel, perturbative settings, scales, corrections, fiducial definition and retained data bins.
+Keep f/xf and Q/Q² explicit. Integrate each operand of a moment ratio separately. For luminosities declare ordered PDG pairs, weights, beam energy, Q, rapidity and normalization; use the same member in both beams. Do not silently add beam symmetries or change the domain. For registered data, declare variant, theory, corrections, units and original point selection.
 
-For a controlled comparison, vary only the intended inputs. Record any requested differences in theory assumptions. Choose member evaluation according to the set's actual error representation and the downstream statistic.
+Use signed/native positivity as intended, check PDF support and declare extrapolation. Reuse native interpolation and convolution; extend only the missing operation. A supported interface is not proof every input combination has been tested.
 
-## Select and run the implementation
-
-Use the [execution routes](../../../skills/references/execution.md). Prefer an existing verified adapter when it covers the request; otherwise use a suitable native provider/API or build the needed reusable calculation. Inspect the installed interface and official implementation for an unfamiliar operation.
-
-For finite-range moments, inspect the [member-resolved moment tool](../../../docs/pdf-moments.md). Set the order, flavour coefficients and domain from the scientific question; retain its member outputs and tail diagnostics.
-
-For local PDF points or ratios, use [`LHAPDFEnsemble`](../../../docs/pdf-derived.md#direct-lhapdf-evaluation) with explicit PDG coefficients, f or xf, x and Q, and signed or native positivity. Stay within each member's Q range and declare any native x extrapolation. `moment_ratio` integrates both operands separately. Save its member operands and quotients, input provenance, denominator diagnostics and convergence evidence.
-
-For [pp luminosities](../../../docs/pdf-luminosity.md), use `LHAPDFEnsemble.luminosity()` with explicit ordered PDG pairs and weights, beam energy, mass, Q, rapidity and normalization. Use the same member in both beams. Check the native channel's actual flavour content and domain before choosing validphys. Retain the actual backend, member values, two-beam x ranges and per-member quadrature estimates. Use aligned `divide()` for energy ratios.
-
-For [registered data–theory comparisons](../../../docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset), use `prepare_nnpdf_dataset` and `compare_nnpdf_dataset`. Declare the registered variant, theory, corrections, shared observable unit and cuts. Keep the original point IDs and all native member labels with the predictions and covariance.
-
-Preserve the supplied task or create a separately named runcard/script for changed physics. Verify a representative point or small calculation before a new or adapted method is used at scale. Check dimensions and known limits; a toy calculation validates implementation only, not the requested full study.
-
-Execute within the task's resource policy. Save the exact configuration, input identities, actual commands, run status and output locations. Keep every evaluated member associated with its set and bin/grid indices.
-
-## Deliver numerical predictions
-
-Save central/member predictions and the metadata needed for uncertainty propagation. A central-member prediction and an ensemble-average prediction are distinct when the observable is nonlinear in PDFs; retain the declared definition.
-
-Check finite values, physical domain, units and ordering. For integral quantities, retain convergence evidence and the treatment of uncomputed regions. A requested quantity should not be silently replaced by the nearest quantity supported by a plotting function.
-
-Pass predictions to pdf-statistical-analysis when uncertainty or data agreement is needed, and to pdf-validate-results for the chosen scientific checks. Use pdf-report-results to answer the question from the resulting evidence.
+Run the necessary calculation; check a small representative case for new methods. Save member outputs, provenance, actual backend, units, convergence and relevant diagnostics. Continue to statistical analysis/validation/report only where the requested claim needs them.

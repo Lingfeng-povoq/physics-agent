@@ -1,34 +1,19 @@
 ---
 name: pdf-validate-results
-description: "Validates numerical and physical claims in parton-distribution studies, including reproduction of a researcher-specified paper or benchmark. Use for cross-checks, convergence tests, consistency checks, fit validation and acceptance against a defined target, without binding validation to one process or dataset."
+description: "Validate a PDF research claim, numerical implementation or supplied reproduction target. Use for convergence, physical/statistical checks, and reference comparisons; choose checks proportionate to the claim, not a compulsory full audit."
 ---
 
-# Validate PDF research results
+# Validate PDF results
 
-## Define what must be established
+State the claim being checked and distinguish execution success, numerical accuracy, physical/statistical validity, reference reproduction and host autonomy.
 
-Take the requested claim, task settings and actual outputs. Separate software completion, numerical accuracy, physical consistency, agreement with a reference, and autonomous-host performance. Select checks that can establish the requested claim; no fixed process-specific checklist applies to every study.
+1. Match the actual inputs, definitions, units, axes, cuts, theory and statistical choices to the claim.
+2. For a new/changed method, compare representative values, convergence and a suitable independent identity or calculation. Retain signs, tails and declared domain.
+3. For a physical or statistical claim, use the applicable limits, constraints, likelihood, fit/update diagnostics or predictive checks; do not impose irrelevant tests.
+4. For a reproduction, use the supplied paper/contract and its precision; set tolerances independently of the result. Digitized curves carry digitization uncertainty.
 
-For reproduction, read the researcher's chosen paper/contract and identify the exact quantities, input conventions, reference source and tolerances. Preserve frozen definitions. If only a plotted curve is available, include digitization and rounding limits rather than claiming unavailable exact precision.
+Check existing tool diagnostics and reuse verified evidence when dependencies match. Read [tool routes](../../../skills/references/execution.md) and [physics conventions](../../../skills/references/physics-conventions.md) only as needed. A frozen registered benchmark retains its original complete checker/controller. A second command sharing the same convolution is not an independent perturbative calculation.
 
-Use [physics conventions](../../../skills/references/physics-conventions.md) to identify relevant distinctions and [execution routes](../../../skills/references/execution.md) to locate implemented checkers. A registered benchmark may supply a specialized controller; its case-specific requirements stay in its contract/profile.
+On failure, identify the responsible input/method and repair/recompute the affected part within authorization. Preserve previous attempts. Never loosen a frozen criterion merely to pass; a changed physical question is a new study.
 
-## Check at the necessary levels
-
-1. Confirm inputs, units, flavours, member/point ordering, cuts and theory settings match the claim. Reuse existing verified evidence when its dependencies remain unchanged.
-2. For a new numerical method, assess representative values, precision/convergence and an independent identity or calculation where available.
-3. For physical consistency, choose applicable limits, sum rules, scale behaviour or constraints. State integration domains and tails; use positivity conditions appropriate to the scheme and quantity.
-4. For statistical or fitting claims, inspect the likelihood/error prescription and the relevant uncertainty, stability, closure or predictive checks.
-5. For a reference comparison, compute differences with the stated normalization and tolerance. Diagnose mismatches before changing any scientific assumption.
-
-A separate command using the same convolution is an integration cross-check, not an independent perturbative calculation. File existence or an emitted runcard does not establish that a calculation ran.
-
-## Resolve findings
-
-Trace a failed check to the responsible input, implementation or assumption. Recompute affected outputs after a justified correction; preserve the earlier evidence. Do not change a frozen target to obtain a pass. Record a legitimate new scientific specification as a new analysis.
-
-If the method cannot support the intended claim, identify the missing check or required extension and carry out the relevant work when authorized. Do not convert an unassessed target into a successful reproduction.
-
-## Deliver and stop
-
-Provide a compact claim/check/result table with evidence locations and material limitations. Follow a supplied acceptance contract when one exists. Stop additional checking when the requested claim is adequately supported; completed numerical acceptance alone does not establish fresh-session agent autonomy.
+Deliver the relevant check, outcome, evidence and limitations. Stop once the requested claim is adequately supported. Do not count an unrun check or a successful script exit as a scientific pass.

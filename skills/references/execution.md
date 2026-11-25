@@ -1,20 +1,48 @@
 # Execution routes for PDF research
 
-Choose an implementation after defining the scientific operation. Resolve local paths from the repository and selected study; inspect the installed version for unfamiliar interfaces.
+Start with the physical definition, then choose the smallest matching implementation.
+The table describes the integrated 2.3 baseline, not a restriction on what the
+researcher may ask. Check the actual checkout and installed software.
 
-## Choose the route
+## Find the tool
 
-| Route | When it fits | Action |
+Python modules below are under `physics_agent.tools`. Each linked document
+contains a runnable example, input contract, output and scientific checks.
+
+| Operation | First matching route | Verified scope / boundary |
 | --- | --- | --- |
-| Project adapter | Its input/physics contract covers the requested operation | Use its CLI, state and numerical checks |
-| Native NNPDF/LHAPDF | An upstream provider, API or runcard performs the operation | Bind the task's inputs, run it, and save equivalent provenance and checks |
-| New integration or method | Existing interfaces do not cover the request | Define the missing operation, implement the smallest reusable component and validate it before the full calculation |
+| Local PDF point, linear flavour combination | [lhapdf_derived.LHAPDFEnsemble.point](../../docs/pdf-derived.md#direct-lhapdf-evaluation) | f/xf, explicit PDG coefficients, full members, signed/native positivity |
+| Aligned point ratio or ratio of moments | [LHAPDFEnsemble.point_ratio / moment_ratio; lhapdf_derived.divide](../../docs/pdf-derived.md#direct-lhapdf-evaluation) | Same-ensemble members, finite domains, diagnostics; integrate operands separately |
+| Finite-range PDF moment study | [LHAPDFEnsemble.moment or physics-agent moments](../../docs/pdf-moments.md) | Local LHAPDF, Mellin order, convergence and tail evidence; CLI has separate task schema |
+| pp parton luminosity | [LHAPDFEnsemble.luminosity; pdf_luminosity.Luminosity](../../docs/pdf-luminosity.md) | Ordered weighted pairs, independent Q, rapidity cuts, three normalizations; audited equivalent validphys kernel or explicit integration |
+| Registered data and FK comparison | [nnpdf_comparison.prepare_nnpdf_dataset / compare_nnpdf_dataset](../../docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset) | Real legacy/theory 200/replica comparisons, data-centred or fixed t0 experimental covariance, original point IDs and marginal subgroups |
+| Member uncertainty, covariance/correlation, quantiles | [pdf_derived and pdf_statistics](../../docs/pdf-derived.md#statistics) | Unweighted replicas and ordinary Hessian; matching ensemble for paired quantities |
+| Already prepared data and prediction arrays | [dataset_comparison.ExperimentalData / MemberPredictions / compare_dataset](../../docs/dataset-comparison.md) | Explicit axes and fixed positive-definite covariance; caller supplies correct data identity, units and provenance |
+| Registered reproduction or older CLI analysis | [case profiles](../cases/README.md) | Exact case contract; do not transfer its pins to a new question |
+| Reweighting, profiling, evolution or fit | [inference methods](inference-methods.md) and installed native workflows | Method references, not an integrated, validated general fit/update backend |
 
-Do not turn a missing project config into a claim that the scientific task cannot be performed. Conversely, an upstream tutorial is not evidence that the local integration has already been executed successfully.
+Use native metadata to select uncertainty representations. Grid evaluation and
+luminosity have real replica and symmetric Hessian checks; paired Hessian
+propagation has analytic tests, not a real paired-grid demonstration.
+Registered FK comparisons have not been scientifically exercised with Hessian
+grids, PineAPPL, compound FK, other theory IDs or variants. Input unit in the
+registered adapter is an explicit caller declaration. These boundaries do not
+prevent a new authorized native or extended calculation; verify that path.
 
-## Existing project adapter
+The high-level LHAPDF interface defaults to signed PDFs; native FK comparisons
+use native positivity. Check the intended prescription rather than mixing
+them by habit. Do not pair independently released ensembles by index.
 
-Inspect the chosen operation's contract and local `--help` for actual support. The original `plan / prepare / run` adapters in `src/physics_agent/validation/contracts.py` accept Monte Carlo sets; their restriction is not a general restriction on PDF research.
+## Execute a matching route
+
+Prefer an existing verified operation if its contract matches the question.
+Otherwise use an appropriate upstream provider or write a minimal reusable
+integration. Do not force a project wrapper onto a different physics definition,
+or reimplement a working native PDF interpolator or FK convolution.
+
+Use the prepared local environment and assets first. See [environment](../../docs/environment.md)
+when setup is needed. Inspect the installed entry point and task schema, not
+only an online example. Example commands for the older registered CLI:
 
 ```bash
 physics-agent doctor
@@ -23,34 +51,38 @@ physics-agent prepare "$task" --assets-dir data --offline
 physics-agent run "$task" --assets-dir data --runs-dir runs
 ```
 
-`plan` validates the adapter config; scientific problem decomposition happens in the host. `doctor` checks dependency availability, while task execution enforces its version requirements. Use the existing scientific environment or the [environment guide](../../docs/environment.md).
+`plan` validates supported task JSON; it is not a scientific planner.
+Use offline preparation with cached assets; follow the task's network/budget
+policy for missing assets. The frozen benchmark has its own controller and
+acceptance rules. For moments use its documented separate schema, not the
+older CLI task format.
 
-For prepared assets, use offline preparation. For missing assets, follow the study's network/budget policy and omit `--offline` when online preparation is authorized. Do not change scientific inputs to repair an installation or download problem.
-
-The available adapter profiles, actual example configs and specialized controller commands are in [case profiles](../cases/README.md). Read only a profile matching the study. The optional multi-PDF extension exists on a different working branch; detect its config and backend locally.
-
-For finite-range moments, the separate `physics-agent moments <task.json> --pdf-path <local-root> --output <new-directory>` operation supports complete replica, symmetric-Hessian and paired-Hessian sets. Its [contract and outputs](../../docs/pdf-moments.md) include member integrals, quadrature comparisons and explicit range/tail diagnostics. It requires local LHAPDF grids, has its own schema and does not run a fit. Use its saved observables with `tools.pdf_statistics.summarize_members` when the statistical prescription matches the research question.
-
-## Native and extended calculations
-
-NNPDF's [validphys workflow](https://docs.nnpdf.science/vp/getting-started.html) accepts resources and actions in a YAML runcard. Use `validphys --help` or `validphys --help <action>` to inspect supported inputs, then run `validphys <runcard.yaml>`. The [Python API](https://docs.nnpdf.science/vp/api.html) supports analyses needing access to returned objects.
-
-Select a provider by the requested quantity, using the [tutorial index](https://docs.nnpdf.science/tutorials/index.html), installed source and action help. Relevant entry points include [PDFs and luminosities](https://docs.nnpdf.science/tutorials/plot_pdfs.html), [data-theory comparisons](https://docs.nnpdf.science/tutorials/datthcomp.html) and [new plotting/table providers](https://docs.nnpdf.science/tutorials/newplottingfn.html). Do not copy example physics settings as task defaults.
-
-Use native fitting/update workflows for inference; detailed method pointers belong in the inference reference. Check real dependencies, CPU/GPU needs and execution limits before production. Preserve upstream consistency checks.
-
-When a reusable operation is missing, implement it in the appropriate scientific layer or a replayable study program. Keep numerical checks in code when enforceable. A new script need not pretend to emit the project CLI's schema; record how its outputs map to the scientific quantities and checks.
+NNPDF [validphys](https://docs.nnpdf.science/vp/getting-started.html) accepts
+YAML resources and actions. Inspect `validphys --help <action>` and the
+[Python API](https://docs.nnpdf.science/vp/api.html) or installed source.
+See [PDF/luminosity](https://docs.nnpdf.science/tutorials/plot_pdfs.html),
+[data-theory](https://docs.nnpdf.science/tutorials/datthcomp.html) and
+[provider](https://docs.nnpdf.science/tutorials/newplottingfn.html) tutorials.
+Use the study's definitions, not tutorial defaults. Build only the missing
+adapter/method, and check a small case before the full calculation.
 
 ## Result entry points
 
-Project ordinary runs provide `manifest.json` and `result.json`; follow their paths to task snapshots, input receipts, arrays, tables and plots. The registered controller adds `workflow.json`, `grade.json` and a report. Native NNPDF outputs and new programs may use different names: record actual paths and meanings in the study record.
-
-Record input/version identity, exact configuration or script, executed command, return status, outputs and validation evidence. An emitted native runcard alone is not a completed native cross-check. Identify shared numerical implementations when claiming independence.
+Direct Python APIs return member-labelled observables or comparison records;
+save their serialized data together with definitions, provenance and checks.
+Ordinary CLI runs produce `manifest.json` and `result.json`; the registered
+controller also produces `workflow.json`, `grade.json` and a report.
+Native runs and custom scripts can use different file names. Record actual
+commands, software/input identities, result paths, completion status and
+validation. An emitted runcard is not evidence of execution. A native
+cross-check with a shared kernel verifies integration, not a new independent
+hard-scattering calculation.
 
 ## Failures and continuation
 
-Locate the first relevant failure and inspect its bounded log excerpt. Distinguish environment/assets, API mismatch, scientific input incompatibility, numerical problems and reference disagreement. Keep prior attempts and reuse already read instructions when unchanged.
-
-The project's `resume` applies to its implemented benchmark workflow; consult [its semantics](../../docs/resumable-workflow.md) only for that controller. Native fits and external jobs require their own supported checkpoint/job mechanisms. Ordinary scripts without resumable stages rerun the needed unit after repair.
-
-If a dependency is missing, prepare it, bind an upstream implementation, or develop the needed component within the authorized task. Stop only at a concrete unresolved scientific choice, missing resource/access or method that cannot currently be completed; state that boundary precisely.
+Locate the first relevant error and a bounded log excerpt. Fix the responsible
+environment, input, method or output layer. Reuse matching evidence.
+The project's [resume mechanism](../../docs/resumable-workflow.md) applies
+only to its implemented benchmark controller. A native fit/job needs its own
+checkpoint/job support; a script without checkpoints reruns the affected unit.
+Do not change scientific definitions to repair an infrastructure error.
