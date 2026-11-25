@@ -11,7 +11,7 @@ import math
 from numbers import Integral, Real
 from statistics import fmean
 
-from .pdf_statistics import ERROR_TYPES, summarize_members
+from .pdf_statistics import ERROR_TYPES, hessian_confidence_scale, summarize_members
 
 
 def _finite(value, name):
@@ -244,3 +244,41 @@ def replica_correlation(first, second):
     if abs(corr) > 1 + 1e-12:
         raise ValueError("Numerically inconsistent correlation")
     return max(-1.0, min(1.0, corr))
+
+
+def _hessian_displacements(observable):
+    values = observable.values
+    if observable.ensemble.error_type == "symmhessian":
+        return tuple(value - values[0] for value in values[1:])
+    return tuple((plus - minus) / 2 for plus, minus in zip(values[1::2], values[2::2], strict=True))
+
+
+def member_covariance(first, second, *, replica_ddof=1, confidence_level=None):
+    """Paired replica covariance or symmetric Hessian eigenvector covariance.
+
+    Hessian covariance uses the CL-scaled dot product of displacements.
+    Paired Hessian displacements are half-differences of ordered variations.
+    """
+    _same_ensemble(first, second)
+    if first.ensemble.error_type == "replicas":
+        if confidence_level is not None:
+            raise ValueError("Confidence-level scaling applies to Hessian covariance only")
+        return replica_covariance(first, second, ddof=replica_ddof)
+    scale = hessian_confidence_scale(first.ensemble.native_confidence_level, confidence_level)
+    covariance = math.fsum(a * b for a, b in
+                           zip(_hessian_displacements(first), _hessian_displacements(second), strict=True))
+    return _finite(covariance * scale**2, "Hessian covariance")
+
+
+def member_correlation(first, second):
+    """Paired replica Pearson or Hessian eigenvector correlation."""
+    _same_ensemble(first, second)
+    if first.ensemble.error_type == "replicas":
+        return replica_correlation(first, second)
+    first = _hessian_displacements(first)
+    second = _hessian_displacements(second)
+    norm_first, norm_second = math.hypot(*first), math.hypot(*second)
+    if not norm_first or not norm_second:
+        return None
+    value = math.fsum((a / norm_first) * (b / norm_second) for a, b in zip(first, second, strict=True))
+    return max(-1.0, min(1.0, _finite(value, "Hessian correlation")))

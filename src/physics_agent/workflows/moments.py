@@ -13,6 +13,7 @@ import platform
 import re
 
 from physics_agent.state.records import files_record, now, sha256, write_json
+from physics_agent.tools.lhapdf_members import load_member, native_value
 from physics_agent.tools.pdf_moments import Moment, grid_x_knots, integrate_moment
 from physics_agent.tools.pdf_statistics import ERROR_TYPES, ONE_SIGMA_CL, summarize_members
 
@@ -106,11 +107,6 @@ def load_moment_task(path):
     return task
 
 
-def _value(obj, name):
-    value = getattr(obj, name)
-    return value() if callable(value) else value
-
-
 def _file(path):
     return {"path": str(path), "bytes": path.stat().st_size, "sha256": sha256(path)}
 
@@ -142,9 +138,9 @@ def _evaluate(task, output, lhapdf, paths):
             if directory is None:
                 raise FileNotFoundError(f"Local PDF set {name} is missing; prepare it before running moments")
             pdfset = lhapdf.getPDFSet(name)
-            error_type, count = _value(pdfset, "errorType"), _value(pdfset, "size")
-            data_version = _value(pdfset, "dataversion")
-            native_cl = _value(pdfset, "errorConfLevel") if error_type != "replicas" else None
+            error_type, count = native_value(pdfset, "errorType"), native_value(pdfset, "size")
+            data_version = native_value(pdfset, "dataversion")
+            native_cl = native_value(pdfset, "errorConfLevel") if error_type != "replicas" else None
             if error_type not in ERROR_TYPES:
                 raise ValueError(f"Unsupported error type {error_type!r}; compound/custom prescriptions are not inferred")
             if data_version != specification["data_version"]:
@@ -159,26 +155,10 @@ def _evaluate(task, output, lhapdf, paths):
             selected = [item for item in task["moments"] if item["pdf"] == name]
             groups = {(item["name"], q): [] for item in selected for q in item["scales_GeV"]}
             for member, member_file in enumerate(member_files):
-                # The module factory translates native exceptions to Python;
-                # PDFSet.mkPDF in the 6.5.4 binding lacks that exception guard.
-                pdf = lhapdf.mkPDF(name, member)
-                info = pdf.info()
-                expected_type = "central" if member == 0 else ("replica" if error_type == "replicas" else "error")
-                if _value(pdf, "type") != expected_type:
-                    raise ValueError(f"Unexpected member type for {name}/{member}")
-                native_force = int(info.get_entry("ForcePositive", 0))
-                if task["positivity"] == "signed":
-                    # In the 6.5.x Python binding there is no setForcePositive.
-                    # Set metadata on this freshly loaded member BEFORE its
-                    # first xfxQ call; the native C++ getter caches it lazily.
-                    info.set_entry("ForcePositive", 0)
-                flavours = pdf.flavors()
-                bounds = {"grid_x_min": _value(pdf, "xMin"), "grid_x_max": _value(pdf, "xMax"),
-                          "q_min": math.sqrt(_value(pdf, "q2Min")), "q_max": math.sqrt(_value(pdf, "q2Max"))}
-                record["member_metadata"].append({"member": member, "flavours": flavours, **bounds,
-                    "native_force_positive": native_force, "effective_force_positive": int(info.get_entry("ForcePositive", 0)),
-                    "interpolator": info.get_entry("Interpolator", "logcubic"),
-                    "extrapolator": info.get_entry("Extrapolator", "continuation")})
+                pdf, metadata = load_member(lhapdf, name, member, error_type, task["positivity"])
+                record["member_metadata"].append(metadata)
+                flavours = metadata["flavours"]
+                bounds = {key: metadata[key] for key in ("grid_x_min", "grid_x_max", "q_min", "q_max")}
                 knots = grid_x_knots(member_file)
                 for item in selected:
                     coefficients = ({pid: 1.0 for pid in flavours} if item["flavours"] == "all" else
@@ -230,7 +210,7 @@ def _check_group(item, q, results, variants, task, pdfset):
         native = {"status": "not_applicable", "reason": "LHAPDF's standard-deviation prescription uses ddof=1"}
     else:
         upstream = pdfset.uncertainty([r["value"] for r in results], task["statistics"]["confidence_level"])
-        differences = {field: abs(main[field]-_value(upstream, native_field)) for field, native_field in
+        differences = {field: abs(main[field]-native_value(upstream, native_field)) for field, native_field in
                        (("central", "central"), ("error", "errsymm"), ("error_plus", "errplus"), ("error_minus", "errminus"))}
         native = {"status": "checked", "absolute_differences": differences,
                   "passed": all(d <= 1e-12 + 1e-9*abs(main[k]) for k, d in differences.items())}

@@ -23,6 +23,8 @@ Choose a matching [execution route](../../../skills/references/execution.md). If
 
 For complete ordered member observables, `physics_agent.tools.pdf_statistics.summarize_members` implements replica and ordinary Hessian prescriptions. Read [its conventions and limits](../../../docs/pdf-moments.md#statistical-conventions) before use; this does not add Hessian support to every existing backend.
 
+For [native derived quantities](../../../docs/pdf-derived.md#statistics), use the complete aligned `MemberValues` for summaries and `member_covariance` or `member_correlation` for paired results. Use `replica_quantiles` only for unweighted replicas. Inspect zero, near-zero, negative and extreme-ratio diagnostics before reporting a spread. Undefined members prevent a complete ensemble summary.
+
 ## Check and interpret
 
 Use a stable linear solve for covariance quadratic forms. Resolve singular modes through the specified statistical model, not by an undocumented regularization. Inspect influential bins and nuisance shifts where they help explain a discrepancy.

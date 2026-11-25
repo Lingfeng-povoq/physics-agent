@@ -33,11 +33,11 @@
 
 ## 参考项目的真正共性
 
-- [ColliderAgent orchestrator](https://github.com/HET-AGI/ColliderAgent/blob/1140f39e8730889422a64a141fbd3ca10529e13b/src/skills/pheno-pipeline-orchestrator/SKILL.md)按建模、事件生成、分析和后处理拆解任务；已有输入允许跳过步骤，增量研究沿依赖更新。
-- [ColliderAgent simulator](https://github.com/HET-AGI/ColliderAgent/blob/1140f39e8730889422a64a141fbd3ca10529e13b/src/skills/madgraph-simulator/SKILL.md)把模型、过程与参数作为输入。正文有具体过程示例，但这些例子不是它唯一能处理的研究对象。
-- [SMEFT-Pheno-Agent](https://github.com/NBAlexis/SMEFT-Pheno-Agent/blob/55ca67c8ac57664afe6297c6448085c1198668d3/SKILL.md)主 skill 组织由用户提供的过程、模型与运行设置，阶段参考定义输入和交付。
+- ColliderAgent 将可复用的建模、事件生成、分析和后处理技能接到独立领域工具。用户提供过程与参数，已有输入可沿依赖跳过已完成的环节。[论文](https://arxiv.org/abs/2603.14553) · [源码](https://github.com/HET-AGI/ColliderAgent/tree/1140f39e8730889422a64a141fbd3ca10529e13b)
+- SMEFT-Pheno-Agent 以用户给定的过程、模型和运行设置组织阶段，阶段清单记录生成的配置、产物和决策。[论文](https://arxiv.org/abs/2607.22331) · [源码](https://github.com/NBAlexis/SMEFT-Pheno-Agent/tree/55ca67c8ac57664afe6297c6448085c1198668d3)
+- LQCDMaster 通过领域技能组织 PyQUDA 格点 QCD 工作流，保存测量脚本、提交材料、日志与数值结果。[论文](https://arxiv.org/abs/2607.15001) · [源码](https://github.com/sjtu-sai-agents/LQCD_Master/tree/32ad34ec019ed63f44563d63a56f7f1e3c4523ac)
 
-借鉴可复用操作、可变研究输入、明确依赖和按需参考。它们仍有各自技术栈和方法假设，不等于能够不加判断地解决所有领域问题。按用户要求不检查此前 404 的仓库。
+本项目参考它们的可复用操作、明确输入依赖和可检查产物。
 
 NNPDF 本身也通过 [validphys/reportengine](https://docs.nnpdf.science/vp/index.html)用资源与 actions 组合计算依赖。原生技术支持优先使用 [NNPDF 文档](https://docs.nnpdf.science/index.html)、安装版本的源码与对应方法文献。
 

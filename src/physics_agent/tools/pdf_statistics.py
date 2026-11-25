@@ -14,6 +14,16 @@ ONE_SIGMA_CL = 68.26894921370858
 ERROR_TYPES = {"replicas", "symmhessian", "hessian"}
 
 
+def hessian_confidence_scale(native_confidence_level, confidence_level=None):
+    """Gaussian confidence-level conversion for ordinary Hessian errors."""
+    native_cl = float(native_confidence_level)
+    target_cl = ONE_SIGMA_CL if confidence_level is None else float(confidence_level)
+    if not 0 < native_cl < 100 or not 0 < target_cl < 100:
+        raise ValueError("Hessian confidence levels must lie strictly between 0 and 100")
+    normal = NormalDist()
+    return normal.inv_cdf((1 + target_cl / 100) / 2) / normal.inv_cdf((1 + native_cl / 100) / 2)
+
+
 def summarize_members(values, error_type, *, replica_ddof=1,
                       native_confidence_level=None, confidence_level=None):
     """Return central and symmetric/asymmetric errors; values[0] is member 0.
@@ -48,8 +58,7 @@ def summarize_members(values, error_type, *, replica_ddof=1,
         native_cl = ONE_SIGMA_CL if native_confidence_level is None else float(native_confidence_level)
         if not math.isfinite(native_cl) or not 0 < native_cl < 100:
             raise ValueError("Hessian native confidence level must lie between 0 and 100")
-        normal = NormalDist()
-        scale = normal.inv_cdf((1 + target_cl / 100) / 2) / normal.inv_cdf((1 + native_cl / 100) / 2)
+        scale = hessian_confidence_scale(native_cl, target_cl)
         central = values[0]
         if error_type == "symmhessian":
             symmetric = math.sqrt(math.fsum((v - central) ** 2 for v in values[1:]))
