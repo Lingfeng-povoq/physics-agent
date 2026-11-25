@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "main_case": "pdf-evolution-validation.json",
+  "purpose": "resolve the high-x interpolation tail without changing reference tolerances, and check NNLO integration iteration sensitivity",
+  "high_x_nodes": {"start": 0.68, "stop": 0.995, "count": 27, "additional": [0.9, 0.998, 0.999]},
+  "precision": {"original": "round-forward", "target": [2, 4], "iterations": 2,
+                "rtol": 0.01, "xf_atol": 0.001}
+}

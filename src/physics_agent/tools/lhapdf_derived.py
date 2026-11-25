@@ -214,6 +214,12 @@ class LHAPDFEnsemble:
         """Return the resolved native release, member files and settings."""
         return deepcopy(self._provenance)
 
+    def member_evaluator(self, member):
+        """Return the native xf callable for an explicitly identified member."""
+        if type(member) is not int or not 0 <= member < self.ensemble.size:
+            raise ValueError("Use an original integer member ID")
+        return self._pdfs[member].xfxQ
+
     def point(self, coefficients: Mapping[int, float], x, Q_GeV, *,
               convention="xf", extrapolation="error"):
         """Evaluate sum_i c_i f_i or sum_i c_i x*f_i on all native members."""

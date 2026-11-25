@@ -1,0 +1,8 @@
+{
+  "name": "release-grid-refined",
+  "source_case": "release",
+  "single_change": "Lambert x grid from 60 to 96 nodes",
+  "grid": 96,
+  "iterations": 1,
+  "acceptance": "same published-grid nodes, members and original combined tolerances"
+}

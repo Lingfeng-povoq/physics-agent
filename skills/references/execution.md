@@ -21,7 +21,8 @@ contains a runnable example, input contract, output and scientific checks.
 | Registered reproduction or older CLI analysis | [case profiles](../cases/README.md) | Exact case contract; do not transfer its pins to a new question |
 | One-step Bayesian reweighting of a complete MC prior | [`pdf_reweighting.ReplicaPosterior`](../../docs/pdf-reweighting.md) | Fixed-covariance total member χ², explicit likelihood, verified native parity and synthetic-data update |
 | Fixed-covariance linear Hessian profiling | [`HessianBasis` and `profile_dataset`](../../docs/pdf-profiling.md) | Explicit steps and precision, verified symmetric Hessian convolution and synthetic update; paired response tested analytically |
-| Evolution or fit | [inference methods](inference-methods.md) and installed native workflows | Method references and native entry points |
+| Boundary PDF evolution and matching | [`prepare_operator` and `apply_operator`](../../docs/pdf-evolution.md) | Native EKO for fixed-boundary unpolarized spacelike QCD with explicit flavour schemes |
+| Fit | [inference methods](inference-methods.md) and installed native workflows | Method references and native entry points |
 
 Use native metadata to select uncertainty representations. Grid evaluation and
 luminosity have real replica and symmetric Hessian checks; paired Hessian
