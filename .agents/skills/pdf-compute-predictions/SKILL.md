@@ -25,6 +25,8 @@ For finite-range moments, inspect the [member-resolved moment tool](../../../doc
 
 For local PDF points or ratios, use [`LHAPDFEnsemble`](../../../docs/pdf-derived.md#direct-lhapdf-evaluation) with explicit PDG coefficients, f or xf, x and Q, and signed or native positivity. Stay within each member's Q range and declare any native x extrapolation. `moment_ratio` integrates both operands separately. Save its member operands and quotients, input provenance, denominator diagnostics and convergence evidence.
 
+For [pp luminosities](../../../docs/pdf-luminosity.md), use `LHAPDFEnsemble.luminosity()` with explicit ordered PDG pairs and weights, beam energy, mass, Q, rapidity and normalization. Use the same member in both beams. Check the native channel's actual flavour content and domain before choosing validphys. Retain the actual backend, member values, two-beam x ranges and per-member quadrature estimates. Use aligned `divide()` for energy ratios.
+
 Preserve the supplied task or create a separately named runcard/script for changed physics. Verify a representative point or small calculation before a new or adapted method is used at scale. Check dimensions and known limits; a toy calculation validates implementation only, not the requested full study.
 
 Execute within the task's resource policy. Save the exact configuration, input identities, actual commands, run status and output locations. Keep every evaluated member associated with its set and bin/grid indices.

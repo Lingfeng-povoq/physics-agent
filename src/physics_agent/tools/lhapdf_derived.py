@@ -267,6 +267,22 @@ class LHAPDFEnsemble:
         }
         return PDFObservable(MemberValues(self.ensemble, values), record, deepcopy(self._provenance), convergence)
 
+    def luminosity(self, definition, *, normalization="dL_dM2", extrapolation="error",
+                   backend="auto", epsabs=1e-10, epsrel=1e-6):
+        """Integrate an explicit pp luminosity on every aligned native member."""
+        from .lhapdf_luminosity import evaluate_members
+
+        metadata = [
+            {**meta, "particle": int(pdf.info().get_entry("Particle", 0))}
+            for pdf, meta in zip(self._pdfs, self._metadata, strict=True)
+        ]
+        values, record, convergence = evaluate_members(
+            definition, self._pdfs, self._grids, metadata,
+            normalization=normalization, extrapolation=extrapolation,
+            backend=backend, epsabs=epsabs, epsrel=epsrel,
+        )
+        return PDFObservable(MemberValues(self.ensemble, values), record, deepcopy(self._provenance), convergence)
+
     def point_ratio(self, numerator, denominator, x, Q_GeV, *, convention="xf",
                     extrapolation="error", **diagnostics):
         return divide(

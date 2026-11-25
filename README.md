@@ -74,6 +74,8 @@ PDF 比较的两个压缩包合计约 98 MB；ATLAS 任务另需下载约 **2.81
 
 本地 LHAPDF 网格可直接用 Python [计算 PDF 派生量](docs/pdf-derived.md#direct-lhapdf-evaluation)。入口 `LHAPDFEnsemble` 支持 PDG-ID 线性组合的 `f`、`xf`、逐成员点值比和有限区间矩比，默认保留符号并限制在网格内。结果可保存原始成员、输入指纹、分母诊断和积分收敛，并按 replica 或普通 Hessian 误差表示汇总。
 
+质子–质子[部分子亮度](docs/pdf-luminosity.md)可通过 `LHAPDFEnsemble.luminosity()` 逐成员计算。显式指定有序初态、尺度、快度范围和微分归一化，并用 `divide()` 计算同集能量比。
+
 将仓库放在有科学环境和数据访问权限的执行环境中，让具备读写文件、运行进程能力的宿主读取 `AGENTS.md` 与 [项目 skills](skills/README.md)，按需查阅 [Agent 工作流](docs/agent-workflow.md)。例如：
 
 > 阅读 AGENTS.md，使用 $pdf-research-plan 组织并完成 nnpdf-wplus-jet-v1 的复现。检查实际 workflow.json、grade.json 与报告，汇报结果和复现范围；参考资料按 skill 指引读取，保持冻结的科学输入和验收定义。
