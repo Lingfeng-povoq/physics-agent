@@ -15,9 +15,10 @@ A reproducible NNPDF research executor for an external agent harness.
 | 质子–质子部分子亮度 | [`LHAPDFEnsemble.luminosity`](docs/pdf-luminosity.md) | 真实 gg、五味 qqbar、带权和非对称用例。含等价 validphys 原生核、独立积分、三种归一化及同集能量比 |
 | 注册数据—理论比较 | [`prepare_nnpdf_dataset`、`compare_nnpdf_dataset`](docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset) | theory 200、legacy FK、replica PDF。W+jet 和 HERA 的数据中心协方差及 BCDMS 的固定 `t0` 子集 |
 | 成员统计 | [`MemberValues.summary`、`member_covariance`、`member_correlation`](docs/pdf-derived.md#statistics) | 真实 replica 与对称 Hessian 网格用于派生量和亮度。成对 Hessian 传播有解析测试 |
+| 一步 Bayesian replica 重加权 | [`ReplicaPosterior.from_dataset_comparison`](docs/pdf-reweighting.md#python-core) | 与 validphys 的全部 replica 权重对照通过。固定伪数据更新验证预测、点值比和亮度的加权统计 |
 | 已注册的 PDF 曲线比较 | [`configs/nnpdf40-vs31.json`](configs/nnpdf40-vs31.json) | NNLO、Q=100 GeV、8 个味道及两套公开 100-replica 网格，覆盖原论文 §5.2.1 的部分分析。[论文](https://arxiv.org/abs/2109.02653v4) |
 
-注册数据接口的真 Hessian 卷积、PineAPPL、复合 FK 和其它理论或数据变体尚未实测。拟合、重加权、profiling 和演化的程序选择见 [原生路线](skills/references/execution.md#execute-a-matching-route)。这些方法当前属于宿主按研究问题另行选择的上游工作，仓库的已验收能力以上表为准。
+注册数据接口的真 Hessian 卷积、PineAPPL、复合 FK 和其它理论或数据变体尚未实测。拟合、profiling 和演化的程序选择见 [原生路线](skills/references/execution.md#execute-a-matching-route)。这些方法当前属于宿主按研究问题另行选择的上游工作，仓库的已验收能力以上表为准。
 
 ## 首个冻结 benchmark
 

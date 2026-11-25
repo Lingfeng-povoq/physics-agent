@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "scope": "native numerical interface comparison and synthetic-data update",
+  "prior_pdf": "NNPDF31_nnlo_as_0118",
+  "prior_data_version": 1,
+  "positivity": "native",
+  "dataset": "ATLAS_WJ_8TEV_WP-PT",
+  "theoryid": 200,
+  "variant": "legacy",
+  "cfactors": ["QCD"],
+  "unit": "fb/GeV",
+  "cuts": "nocuts",
+  "point_ids": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "covariance": "original registered data-centred experimental covariance, frozen for real parity and synthetic noise/likelihood",
+  "synthetic": {
+    "label": "synthetic-data update",
+    "generation": "truth prediction plus lower Cholesky factor of the unchanged 16-point experimental covariance times 16 independent standard normal variates",
+    "bit_generator": "PCG64",
+    "seed": 25101,
+    "truth_member_id": 17,
+    "likelihoods": ["gaussian_vector", "nnpdf_chi"],
+    "support_flags": {"entropy_neff_below": 25, "kish_neff_below": 20, "max_probability_above": 0.1}
+  },
+  "observables": {
+    "point_ratio": {"numerator": {"3": 1, "-3": 1}, "denominator": {"-2": 1, "-1": 1},
+                    "x": 0.02, "Q_GeV": 2, "convention": "xf"},
+    "gg_luminosity": {"sqrts_GeV": 13000, "mass_GeV": 1000, "normalization": "dL_dM2"}
+  },
+  "tolerances": {
+    "prediction": {"atol": 2e-14, "rtol": 2e-12},
+    "covariance": {"atol": 1e-17, "rtol": 1e-11},
+    "chi2": {"atol": 1e-8, "rtol": 1e-9},
+    "weights": {"atol": 5e-14, "rtol": 5e-12},
+    "neff": {"atol": 5e-12, "rtol": 5e-12},
+    "moments": {"atol": 5e-14, "rtol": 2e-10}
+  }
+}

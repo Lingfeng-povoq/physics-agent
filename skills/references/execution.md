@@ -19,7 +19,8 @@ contains a runnable example, input contract, output and scientific checks.
 | Member uncertainty, covariance/correlation, quantiles | [pdf_derived and pdf_statistics](../../docs/pdf-derived.md#statistics) | Unweighted replicas and ordinary Hessian; matching ensemble for paired quantities |
 | Already prepared data and prediction arrays | [dataset_comparison.ExperimentalData / MemberPredictions / compare_dataset](../../docs/dataset-comparison.md) | Explicit axes and fixed positive-definite covariance; caller supplies correct data identity, units and provenance |
 | Registered reproduction or older CLI analysis | [case profiles](../cases/README.md) | Exact case contract; do not transfer its pins to a new question |
-| Reweighting, profiling, evolution or fit | [inference methods](inference-methods.md) and installed native workflows | Method references, not an integrated, validated general fit/update backend |
+| One-step Bayesian reweighting of a complete MC prior | [`pdf_reweighting.ReplicaPosterior`](../../docs/pdf-reweighting.md) | Fixed-covariance total member χ², explicit likelihood, verified native parity and synthetic-data update |
+| Profiling, evolution or fit | [inference methods](inference-methods.md) and installed native workflows | Method references and native entry points |
 
 Use native metadata to select uncertainty representations. Grid evaluation and
 luminosity have real replica and symmetric Hessian checks; paired Hessian

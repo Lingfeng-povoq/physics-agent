@@ -4,11 +4,12 @@ No data selection, covariance construction, fitting or grid resampling here.
 The caller must establish that the chosen likelihood represents new information.
 """
 
+from collections.abc import Mapping
 from dataclasses import asdict, dataclass
 import math
 from statistics import fmean, pstdev
 
-from .pdf_derived import MemberValues
+from .pdf_derived import Ensemble, MemberValues
 
 
 @dataclass(frozen=True, init=False)
@@ -56,6 +57,39 @@ class ReplicaPosterior:
         object.__setattr__(self, "likelihood", likelihood)
         object.__setattr__(self, "relative_log_weights", relative)
         object.__setattr__(self, "probabilities", tuple(v / total for v in raw))
+
+    @classmethod
+    def from_dataset_comparison(cls, comparison, *, likelihood, group="all"):
+        """Update from one result of compare_dataset, including its JSON form."""
+        if not isinstance(comparison, Mapping) or comparison.get("schema_version") != 1:
+            raise ValueError("Supply a version 1 fixed-covariance comparison result")
+        try:
+            ensemble = Ensemble(**comparison["ensemble"])
+            axes = tuple(comparison["member_ids"])
+            selected = comparison["groups"][group]
+            point_ids = tuple(selected["point_ids"])
+            retained = set(comparison["point_ids"])
+            npoints = selected["npoints"]
+            raw_chi2 = selected["chi2_members"]
+        except (KeyError, TypeError) as exc:
+            raise ValueError("Incomplete comparison metadata or unknown comparison group") from exc
+        if axes != tuple(range(ensemble.size)) or any(type(i) is not int for i in axes):
+            raise ValueError("Expected the complete canonical comparison member axis")
+        if (type(npoints) is not int or not point_ids or npoints != len(point_ids)
+                or len(set(point_ids)) != npoints or not set(point_ids) <= retained):
+            raise ValueError("Comparison group point count and IDs disagree")
+        if not isinstance(raw_chi2, Mapping):
+            raise ValueError("Supply member-labelled total chi-squared values")
+        values = {}
+        for key, value in raw_chi2.items():
+            try:
+                member = int(key)
+            except (TypeError, ValueError) as exc:
+                raise ValueError("Invalid chi-squared member ID") from exc
+            if (type(key) is not int and key != str(member)) or member in values:
+                raise ValueError("Invalid or duplicate chi-squared member ID")
+            values[member] = value
+        return cls(MemberValues(ensemble, values), n_data=len(point_ids), likelihood=likelihood)
 
     @property
     def ensemble(self):

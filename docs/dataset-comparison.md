@@ -130,6 +130,9 @@ with open("hera-comparison.json", "x") as stream:
   Hessian-only `confidence_level` in percent. For replicas the three χ² quantities
   are stored separately. The spread of member χ² describes sensitivity to
   the PDF members at fixed experimental covariance.
+- For a justified one-step replica update, [the reweighting bridge](pdf-reweighting.md#python-core)
+  binds the total member χ² and point count from one explicitly selected group.
+
 
 ### Verification
 

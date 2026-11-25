@@ -42,6 +42,29 @@ print(post.diagnostics())
 record = post.as_dict()
 ```
 
+For a fixed-covariance result from `compare_nnpdf_dataset`, take the entry
+`result["comparisons"][pdf_name]` for the selected prior. A result from
+`compare_dataset` can be passed directly. Use the bridge to bind the total
+member χ² and retained point count, including after a JSON round trip.
+
+```python
+from physics_agent.tools.lhapdf_derived import LHAPDFEnsemble
+from physics_agent.tools.pdf_reweighting import ReplicaPosterior
+
+# comparison is a fixed-covariance result for the declared new or synthetic data.
+post = ReplicaPosterior.from_dataset_comparison(
+    comparison, group="all", likelihood="gaussian_vector",
+)
+pdf = LHAPDFEnsemble(pdf_name, positivity="native")
+assert pdf.ensemble == post.ensemble
+observable = pdf.point_ratio({3: 1, -3: 1}, {-2: 1, -1: 1}, x=0.02, Q_GeV=2)
+print(post.summarize(observable.ratio.as_observable()))
+```
+
+Choose one jointly evaluated group. Use the same prior identity for
+luminosities or other derived observables. Keep the full member records
+available so weighted statistics can be independently reproduced.
+
 Member 0 is retained as a prior reference but never receives a weight.
 The complete original member axis and ensemble identity are required.
 Apply the weights only to the same verified ensemble, including evaluation
@@ -82,6 +105,41 @@ to maximum absolute differences 1.12e-16 for weights, 9.10e-13 for
 prediction means (in their native units), 3.56e-15 for population spreads
 and 8.53e-14 for entropy effective count. This is a numerical replay only:
 some of these data entered the priors, so it is not evidence of a valid
-new-data posterior or a refit. Actual native validphys cross-check and a
-scientifically justified new-data or explicitly synthetic-data study are
-required on the local environment before release acceptance.
+new-data posterior or a refit. The native comparison and synthetic-data validation below extend that evidence.
+
+## Native and synthetic verification
+
+The local verification used NNPDF/validphys 4.1.6 and LHAPDF 6.5.6.
+A 16-point ATLAS W+jet comparison used NNPDF3.1 NNLO, the legacy variant,
+theory 200 with QCD corrections, and data-centred experimental covariance.
+The full native validphys result was checked against the registered dataset
+interface, preserving point IDs and total χ² for members 0–100. The installed
+`nnpdf_weights` provider and `effective_number_of_replicas` were called on
+native total χ² for members 1–100. The installed weight provider allocates
+from `error_members()` and accumulates `.data`. With a normal MCStats
+object those have different leading dimensions. The verifier passes an
+array view that exposes the original native replica-only values through
+both attributes. The installed formula and provider remain unchanged.
+On this measured-data case, the full weight vector agreed to 3.82×10⁻¹⁷
+maximum absolute difference, with an entropy count of 98.6873 on both paths.
+This case verifies the numerical interface.
+
+The pinned synthetic study uses the same prediction matrix and covariance,
+with member 17 as the generating prediction and a PCG64 seed of 25101.
+Independent SciPy/NumPy calculations cross-check both prescriptions,
+weighted moments, empirical quantiles and derived-observable covariance.
+The two effective counts describe weight concentration in this one
+synthetic draw. This verification makes a synthetic-data claim within the
+chosen prior and fixed noise model.
+
+```bash
+PYTHONPATH=src python examples/check-pdf-reweighting.py \
+  --config examples/pdf-reweighting-validation.json \
+  --profile /path/to/prepared/nnprofile.yaml \
+  --pdf-path /path/to/pdfsets --output runs/reweighting-251-validation-v1
+```
+
+Use a prepared local profile with the matching CommonData, theory 200 and
+correction assets. The verifier saves all original member axes and inputs,
+the random draw, both weight vectors and posterior statistics, independent
+cross-checks and figures.

@@ -11,7 +11,7 @@ Identify the baseline, new data/theory/parametrization and desired inference:
 - Profile eigenvector coordinates under a defined tolerance and justified local response.
 - Refit when the intended change exceeds the chosen update approximation.
 
-Check prior data participation, overlap and correlations. Do not count the same information twice. Select the relevant [inference method](../../../skills/references/inference-methods.md) and inspect the installed upstream workflow. The project does not yet have a scientifically validated general update/fit adapter; use a matching native method or develop the missing integration within authorization. Do not substitute a plot or chi-squared comparison.
+Check prior data participation, overlap and correlations. Do not count the same information twice. Select the relevant [inference method](../../../skills/references/inference-methods.md) and inspect the installed upstream workflow. For a complete unweighted MC prior with fixed-covariance total member χ², use [`ReplicaPosterior.from_dataset_comparison`](../../../docs/pdf-reweighting.md#python-core) and choose `gaussian_vector` or `nnpdf_chi` explicitly. The installed validphys comparison and the synthetic-data update verify this one-step path. For profiling, refits or unsupported update models, select a matching native method within authorization.
 
 Prepare actual data, theory and prior/evolution resources. For a fit, record basis, constraints, preprocessing, pseudodata, split, seeds, optimizer/stopping and selection. For an update, record likelihood, normalized weights or eigenvector coordinates and assumptions. Run a small meaningful diagnostic before production; preserve pilot/final distinction and failed replicas.
 

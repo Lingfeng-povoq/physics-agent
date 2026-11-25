@@ -122,3 +122,41 @@ def test_gaussian_conjugate_limit():
     s = p.summarize(obs([0, *x]))
     assert s['posterior_mean'] == pytest.approx(1.2, abs=1e-4)
     assert s['posterior_std'] == pytest.approx(math.sqrt(.2), abs=1e-4)
+
+
+def _comparison_with_subset():
+    from physics_agent.tools.dataset_comparison import ExperimentalData, MemberPredictions, compare_dataset
+
+    ids = (8, 2, 11)
+    data = ExperimentalData("fixture:v1", ids, [0., 0., 0.], ids, [[1, .3, 0], [.3, 1, 0], [0, 0, 1]],
+                            "fixed experimental covariance")
+    ensemble = Ensemble("fixture:replicas", 4, "replicas")
+    prediction = MemberPredictions(data.identity, ensemble, ids, (0, 1, 2, 3),
+                                   [[1., 1., 2., 3.], [2., 2., 2., 1.], [1., 1., 3., 1.]])
+    return compare_dataset(data, prediction, groups={"subset": (11, 8)}), ensemble
+
+
+@pytest.mark.parametrize("group,n_data", [("all", 3), ("subset", 2)])
+def test_dataset_comparison_binding_and_json(group, n_data):
+    result, ensemble = _comparison_with_subset()
+    chi2 = MemberValues(ensemble, result["groups"][group]["chi2_members"])
+    reference = ReplicaPosterior(chi2, n_data=n_data, likelihood="nnpdf_chi")
+    from_result = ReplicaPosterior.from_dataset_comparison(result, group=group, likelihood="nnpdf_chi")
+    archived = ReplicaPosterior.from_dataset_comparison(json.loads(json.dumps(result)),
+                                                       group=group, likelihood="nnpdf_chi")
+    assert from_result == archived == reference
+
+
+def test_dataset_comparison_rejects_bad_axes_and_group():
+    result, _ = _comparison_with_subset()
+    with pytest.raises(ValueError, match="unknown comparison group"):
+        ReplicaPosterior.from_dataset_comparison(result, group="absent", likelihood="gaussian_vector")
+    result["groups"]["subset"]["npoints"] = 3
+    with pytest.raises(ValueError, match="point count"):
+        ReplicaPosterior.from_dataset_comparison(result, group="subset", likelihood="gaussian_vector")
+    result["groups"]["all"]["chi2_members"]["0"] = 0.0
+    with pytest.raises(ValueError, match="duplicate"):
+        ReplicaPosterior.from_dataset_comparison(result, likelihood="gaussian_vector")
+    result["member_ids"].reverse()
+    with pytest.raises(ValueError, match="member axis"):
+        ReplicaPosterior.from_dataset_comparison(result, likelihood="gaussian_vector")
