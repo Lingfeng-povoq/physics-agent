@@ -53,7 +53,7 @@ print(result["groups"]["all"]["chi2_member0_per_point"])
 - The returned JSON-compatible dictionary contains all aligned inputs,
   prediction summaries and member chi2 values. Preserve the original native
   tables, data/theory/covariance provenance, cuts, kinematics and member
-  mapping separately. Not a multi-dataset correlated likelihood or a fit.
+  mapping separately. The joint adapter below uses this same fixed-matrix core.
 
 ## Initial checks
 
@@ -150,3 +150,92 @@ PYTHONPATH=src python examples/check-dataset-comparison.py \
   --wjet-workflow /path/to/passed/wjet-run --t3-reference /path/to/frozen/t3-results \
   --output runs/dataset-comparison-validation-v1
 ```
+
+## Compare registered datasets jointly
+
+Use [the study example](../examples/joint-dataset-comparison.md) from the
+`pdf-research-integration-v1` worktree. The public Python entry point is
+`physics_agent.tools.nnpdf_joint_comparison.compare_nnpdf_datasets`.
+It calls validphys 4.1.6 for registered CommonData, cuts and FK
+convolutions, then evaluates all of the PDFs against one experimental matrix.
+
+### Inputs
+
+- Pass one or more `RegisteredDataset` descriptions with the registered
+  dataset name, explicit variant (or `None` for the registered default),
+  unit, cut policy, error policy, optional correction factors and one common
+  `theoryid`. The adapter accepts unit dataset weight, native
+  `"internal"` cuts or `"nocuts"`. An explicit list of original zero-based
+  `point_ids` further restricts the chosen cuts. The order of datasets
+  and explicit points determines the result axes. The supplied unit is a
+  declaration of the common native data and theory unit for that dataset.
+- `ExperimentalErrorPolicy` supplies a rationale and explicitly identifies
+  retained named experimental types using `named_types`. Built-in
+  `CORR` and `UNCORR` use their native dataset-local semantics. A shared
+  experimental type with the same label contributes a joint signed
+  systematic vector. Named types must be classified or explicitly excluded.
+  For each exclusion, give the `ErrorExclusion(type_label, reason, prefix=False)`
+  matcher and reason. Known `THEORY*` types require exclusion or another
+  variant. Review the published definitions before classifying custom types.
+  Conflicting rules, unmatched names or exclusions, and duplicate named
+  columns within a dataset fail. Natively skipped sources and the specific
+  policy decisions are recorded. The raw CommonData and its files are preserved.
+- Choose `covariance="experimental"` for data-centred multiplicative
+  errors or `covariance="t0"` with `FixedT0(pdf, member)`. Member 0 follows
+  native `dataset_t0_predictions` with labelled central predictions checked
+  for correspondence. Another valid member uses its native labelled FK
+  prediction as the fixed reference vector. The reference can belong to a
+  third PDF set. For either mode, validphys builds the joint experimental
+  covariance once through `dataset_inputs_covmat_from_systematics` or
+  `dataset_inputs_t0_covmat_from_systematics`. All compared PDFs and
+  members use this matrix. Its SHA-256 over little-endian row-major float64
+  bytes is referenced by each PDF result.
+- Use distinct PDF set names. Each entry carries its own complete native
+  member axis, release fingerprint, error type and uncertainty convention.
+  Set `replica_ddof` explicitly when required by the study. The optional
+  `confidence_level` applies to ordinary Hessian summaries. In a replica set,
+  member 0, the replica mean prediction, the mean of replica χ² and the
+  χ² of the replica mean are separately reported.
+
+### Points, scores and saved data
+
+Each point key is a JSON-encoded triple of canonical dataset name, resolved
+variant and original zero-based ID. Original point 0 may appear in several
+different dataset identities. Each dataset and variant pair must appear
+once. The `point_mapping`, dataset cuts, native FK rows and per-PDF
+prediction axes record the conversion from one-based CommonData coordinates
+to the joint order. Missing or duplicate labels fail. The covariance axes
+use this same point order. A matrix element has the product of its two point
+units, so mixed-unit studies retain units for each axis position.
+
+The `all` group reports the joint χ². Every dataset provides a marginal
+group under its optional `label`, or its canonical dataset name by default.
+For additional marginal groups, supply a mapping from names to sequences of
+`JointPoint(dataset, resolved_variant, point_id)`. Use unique group names
+and point identities present in the selected data. Each marginal calculation
+uses the appropriate covariance principal submatrix. Correlated marginal
+scores generally differ in sum from the full score. Each group records the
+point count, the member scores and the member-0 χ² per point. The scaled
+Cholesky check rejects non-positive-definite inputs.
+
+The result is JSON-compatible and includes one common matrix, its axes and
+reference vector, shared-source vectors, input provenance and one comparison
+per PDF. Each prediction array is point-major with native member IDs as
+columns. The [study runner](../examples/run-joint-dataset-comparison.py)
+saves this result and the effective configuration. It uses a new output
+directory and checks that the Python import resolves to the selected worktree.
+
+### Supported representations and evidence
+
+The joint adapter covers simple native one-file legacy and PineAPPL FK
+operands. Compound FK and additional covariance models fall outside this
+entry point. For a fixed matrix already built elsewhere, the labelled
+array core above can evaluate the comparisons. The joint real-data checks
+cover simple PineAPPL DIS with a shared fixed t0 and both replica and
+symmetric Hessian grids. The data-centred joint provider and a singleton
+reduction have analytic native-provider checks. The older single-dataset
+legacy W+jet path has its own real regression. Paired Hessian propagation
+has analytic checks and remains unverified with actual paired-grid FK
+predictions. The raw-error reconstruction and independent χ² arithmetic
+use the native convolution arrays. See [the upstream tutorial](https://docs.nnpdf.science/tutorials/datthcomp.html)
+and [validphys covariance providers](https://docs.nnpdf.science/_modules/validphys/covmats.html).

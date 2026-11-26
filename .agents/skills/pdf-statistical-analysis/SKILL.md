@@ -13,12 +13,13 @@ Fix the estimand, data/member axes, error representation, centre, interval and c
 | Aligned derived observables | [pdf_derived.ratio, member_covariance, member_correlation, replica_quantiles](../../../docs/pdf-derived.md#statistics) |
 | Data/prediction arrays with fixed covariance | [dataset_comparison.compare_dataset](../../../docs/dataset-comparison.md) |
 | Registered dataset | [nnpdf_comparison.compare_nnpdf_dataset](../../../docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset) |
+| Several registered datasets sharing systematic sources or a fixed reference | [Joint comparison and covariance](../../../docs/dataset-comparison.md#compare-registered-datasets-jointly) |
 | Noisy closure predictions | [`closure_diagnostics`](../../../docs/pdf-closure.md) with the declared reference covariance and measured point/member axes |
 
 Preserve actual member IDs. Distinguish member 0, replica mean, variance normalization (ddof), and quantile intervals. Use the set's ordinary Hessian prescription and CL; weighted or compound error representations need a matching method. Replica quantiles are for unweighted replicas.
 
 Propagate ratios and nonlinear observables member by member within a verified common ensemble. Equal numbers across independent fits do not establish correlations. Keep signed values and denominator diagnostics; undefined members preclude a complete summary. A long-tailed finite ratio need not have a useful Gaussian interpretation.
 
-Use the specified covariance, not a silent sum of error sources. For marginal subsets take principal covariance submatrices; their chi-squared values need not add to the full result. Distinguish member-0 chi-squared, mean replica chi-squared and chi-squared of the mean prediction. Report data count; PDF-member spread is not a goodness-of-fit sampling law.
+Use the declared experimental source policy and common reference. Preserve named cross-dataset systematics using the joint native provider. For marginal subsets take principal covariance submatrices; their chi-squared values need not add to the full result. Distinguish member-0 chi-squared, mean replica chi-squared and chi-squared of the mean prediction. Report data count; PDF-member spread is not a goodness-of-fit sampling law.
 
 Use [physics conventions](../../../skills/references/physics-conventions.md) for exceptional cases and the [native routes](../../../skills/references/execution.md) when the implemented contract does not cover the study. Save statistics and assumptions; assess fit participation before claiming predictive improvement. Correlation alone does not establish the effect of new data.

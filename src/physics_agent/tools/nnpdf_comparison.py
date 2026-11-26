@@ -88,20 +88,24 @@ def _native_pdf(name):
 
 
 def _central_reference(dataset, name, ids):
+    pdf, ensemble, provenance = _native_pdf(name)
+    vector = _central_frame(dataset, pdf, ids).loc[list(ids), 0].to_numpy(dtype=float)
+    return vector, {"name": name, "member": 0, "ensemble_identity": ensemble.identity,
+                    "point_ids": list(ids), "predictions": vector.tolist(), "pdf": provenance}
+
+
+def _central_frame(dataset, pdf, ids):
     from validphys.convolution import central_predictions
 
-    pdf, ensemble, provenance = _native_pdf(name)
     if native_value(pdf.load_t0().central_member, "memberID") != 0:
         raise ValueError("Native fixed covariance reference did not load member 0")
     frame = central_predictions(dataset, pdf)
     _same_ids(_ids(frame.index, "t0 prediction point IDs"), ids, "t0 predictions")
     if _ids(frame.columns, "t0 prediction members") != (0,):
         raise ValueError("Expected exactly native member 0 for the t0 reference")
-    vector = frame.loc[list(ids), 0].to_numpy(dtype=float)
-    if not np.isfinite(vector).all():
+    if not np.isfinite(frame.to_numpy()).all():
         raise ValueError("Nonfinite fixed t0 reference")
-    return vector, {"name": name, "member": 0, "ensemble_identity": ensemble.identity,
-                    "point_ids": list(ids), "predictions": vector.tolist(), "pdf": provenance}
+    return frame
 
 
 def _fk_record(dataset, ids, all_ids):
@@ -120,7 +124,9 @@ def _fk_record(dataset, ids, all_ids):
             if not set(original) <= set(all_ids):
                 raise ValueError("FK rows fall outside the original CommonData coordinates")
             _same_ids(retained, ids, "Cut FK rows")
-        header_theory = (full.metadata.get("TheoryInfo") or {}).get("ID")
+        # Native PineAPPL carries TheoryMeta and binds a theory through its
+        # registered path, while the legacy table may give an explicit ID.
+        header_theory = (full.metadata.get("TheoryInfo") or {}).get("ID") if spec.legacy else None
         if header_theory is not None and int(header_theory) != dataset.thspec.id:
             raise ValueError("FK header theory ID differs from the selected theory")
         tables.append({
@@ -135,20 +141,26 @@ def _fk_record(dataset, ids, all_ids):
     return tables
 
 
-def prepare_nnpdf_dataset(dataset, *, theoryid, unit, variant=None, cfactors=(), cuts="internal",
-                          select=None, selection_label=None, point_ids=None,
-                          covariance="experimental", t0_pdf=None, profile=None):
-    """Bind a local registered dataset, selected points and one fixed covariance.
+@dataclass(frozen=True, eq=False)
+class _BoundDataset:
+    native: object
+    data_input: object
+    commondata: object
+    kinematics: pd.DataFrame
+    provenance: dict
 
-    `select`, when supplied, accepts the original middle kinematics on the
-    native-cut subset and returns a boolean mask. Explicit point IDs further
-    restrict this selection in original zero-based coordinates.
-    """
+    @property
+    def ids(self):
+        return tuple(self.provenance["cuts"]["selected_ids"])
+
+
+def _bind_nnpdf_dataset(dataset, *, theoryid, unit, variant, cfactors, cuts, select,
+                        selection_label, point_ids, loader, preserve_order=False,
+                        simple_fk_only=False):
     from nnpdf_data import __version__ as nnpdf_data_version
     from validphys import __version__ as validphys_version
     from validphys import cuts as cuts_module
     from validphys.core import DataSetInput, DataSetSpec
-    from validphys.covmats import covmat_from_systematics, t0_covmat_from_systematics
 
     if type(theoryid) is not int or theoryid <= 0:
         raise ValueError("Supply a positive integer theory ID")
@@ -156,8 +168,6 @@ def prepare_nnpdf_dataset(dataset, *, theoryid, unit, variant=None, cfactors=(),
         raise ValueError("Declare the shared native data and prediction unit")
     if cuts not in ("internal", "nocuts"):
         raise ValueError("Choose native 'internal' cuts or explicit 'nocuts'")
-    if covariance not in ("experimental", "t0") or (covariance == "t0") != (t0_pdf is not None):
-        raise ValueError("Choose experimental covariance or t0 with one explicit reference PDF")
     if (select is not None) != (isinstance(selection_label, str) and bool(selection_label.strip())):
         raise ValueError("Supply both select and a nonempty selection_label for a kinematic cut")
     if isinstance(cfactors, str):
@@ -166,7 +176,7 @@ def prepare_nnpdf_dataset(dataset, *, theoryid, unit, variant=None, cfactors=(),
     if any(not isinstance(c, str) or not c.strip() for c in corrections) or len(set(corrections)) != len(corrections):
         raise ValueError("Correction names must be unique nonempty strings")
 
-    base = local_loader(profile).check_dataset(dataset, theoryid=theoryid, cfac=corrections, variant=variant, cuts=cuts)
+    base = loader.check_dataset(dataset, theoryid=theoryid, cfac=corrections, variant=variant, cuts=cuts)
     meta = base.commondata.metadata
     if variant is not None:
         declared = variant if isinstance(variant, str) else "_".join(variant)
@@ -212,10 +222,14 @@ def prepare_nnpdf_dataset(dataset, *, theoryid, unit, variant=None, cfactors=(),
         if not set(explicit_ids) <= set(kept.index):
             raise ValueError("A requested point is outside the retained selection")
         kept = kept.loc[list(explicit_ids)]
-    kept = kept.sort_index()
+    if not preserve_order:
+        kept = kept.sort_index()
     ids = _ids(kept.index, "Final cuts")
     spec = DataSetSpec(name=base.name, commondata=base.commondata, fkspecs=base.fkspecs,
                        thspec=base.thspec, cuts=_SelectedCuts(base.name, ids), op=base.op, weight=1)
+    if simple_fk_only:
+        if spec.op != "NULL" or len(spec.fkspecs) != 1 or len(tuple(_paths(spec.fkspecs[0].fkpath))) != 1:
+            raise ValueError("Joint comparisons require one native FK per dataset; compound FK is unsupported")
     cd = spec.load_commondata()
     entries = tuple(i + 1 for i in ids)
     if _ids(cd.central_values.index, "Cut CommonData indices") != entries:
@@ -224,6 +238,60 @@ def prepare_nnpdf_dataset(dataset, *, theoryid, unit, variant=None, cfactors=(),
                           custom_group=None, variant=variant)
     fk_tables = _fk_record(spec, ids, all_ids)
 
+    source = meta._parent
+    dataset_files = [_file(path) for path in (
+        source.metadata_file, meta.path_data_central, meta.path_kinematics,
+        *(source.folder / path for path in (meta.data_uncertainties or ())),
+    )]
+    identity_fields = {
+        "dataset": base.name, "variant": meta.applied_variant, "unit": unit,
+        "point_ids": list(ids), "data_file_hashes": [p["sha256"] for p in dataset_files],
+    }
+    digest = hashlib.sha256(json.dumps(identity_fields, sort_keys=True).encode()).hexdigest()
+    compound = base.thspec.path / "compound"
+    legacy_compounds = [compound / f"FK_{n}-COMPOUND.dat" for n in (base.commondata.legacy_names or ())]
+    cut_file_dir = Path(cuts_module.__file__).parent
+    provenance = {
+        "identity": f"nnpdf:sha256:{digest}", "dataset": base.name, "variant_requested": variant,
+        "variant": meta.applied_variant, "data_unit": unit, "theory_unit": unit,
+        "covariance_units": f"({unit})^2", "units_source": "caller declaration of matching native units",
+        "registered_observable_units": meta.observable.get("units"),
+        "registered_plot_y_label": getattr(meta.plotting, "y_label", None),
+        "legacy_names": base.commondata.legacy_names, "dataset_files": dataset_files,
+        "theoryid": theoryid, "theory": description,
+        "theory_card": _file(base.thspec.dbpath / f"{theoryid}.yaml"),
+        "cfactors": list(corrections), "fk_operation": base.op, "fk_tables": fk_tables,
+        "legacy_compound_files": [_file(path) for path in legacy_compounds if path.is_file()],
+        "cuts": {"native_policy": cuts, "native_ids": list(native_ids), "selected_ids": list(ids),
+                 "selection_label": selection_label, "explicit_subset_ids": explicit_ids,
+                 "original_count": len(all_ids),
+                 "default_rules_files": [_file(cut_file_dir / name) for name in ("defaults.yaml", "filters.yaml")]
+                 if cuts == "internal" else []},
+        "kinematic_variables": list(kine.columns),
+        "validphys_version": validphys_version, "nnpdf_data_version": nnpdf_data_version,
+    }
+    return _BoundDataset(spec, inputs, cd, kept, provenance)
+
+
+def prepare_nnpdf_dataset(dataset, *, theoryid, unit, variant=None, cfactors=(), cuts="internal",
+                          select=None, selection_label=None, point_ids=None,
+                          covariance="experimental", t0_pdf=None, profile=None):
+    """Bind a local registered dataset, selected points and one fixed covariance.
+
+    `select`, when supplied, accepts the original middle kinematics on the
+    native-cut subset and returns a boolean mask. Explicit point IDs further
+    restrict this selection in original zero-based coordinates.
+    """
+    from validphys.covmats import covmat_from_systematics, t0_covmat_from_systematics
+
+    if covariance not in ("experimental", "t0") or (covariance == "t0") != (t0_pdf is not None):
+        raise ValueError("Choose experimental covariance or t0 with one explicit reference PDF")
+    bound = _bind_nnpdf_dataset(dataset, theoryid=theoryid, unit=unit, variant=variant,
+                                cfactors=cfactors, cuts=cuts, select=select,
+                                selection_label=selection_label, point_ids=point_ids,
+                                loader=local_loader(profile))
+    spec, inputs, cd, ids = bound.native, bound.data_input, bound.commondata, bound.ids
+    entries = tuple(i + 1 for i in ids)
     systypes = set(cd.systype_table["name"])
     if systypes.intersection({"THEORYCORR", "THEORYUNCORR"}):
         raise ValueError("Registered systematics include theory uncertainties. An experimental-only covariance needs an explicit supported data variant.")
@@ -243,45 +311,29 @@ def prepare_nnpdf_dataset(dataset, *, theoryid, unit, variant=None, cfactors=(),
         provider = "validphys.covmats.t0_covmat_from_systematics"
         label = f"experimental covariance, fixed t0 from {t0_pdf} member 0"
 
-    source = meta._parent
-    dataset_files = [_file(path) for path in (
-        source.metadata_file, meta.path_data_central, meta.path_kinematics,
-        *(source.folder / path for path in (meta.data_uncertainties or ())),
-    )]
-    identity_fields = {
-        "dataset": base.name, "variant": meta.applied_variant, "unit": unit,
-        "point_ids": list(ids), "data_file_hashes": [p["sha256"] for p in dataset_files],
+    provenance = bound.provenance
+    provenance["covariance"] = {
+        "provider": provider, "point_ids_each_axis": list(ids), "label": label,
+        "multiplicative_reference": "experimental central values" if reference is None else "fixed t0",
+        "t0_reference": reference, "dataset_weight": 1, "regularization": None,
+        "pdf_covariance_included": False, "theory_covariance_included": False,
     }
-    digest = hashlib.sha256(json.dumps(identity_fields, sort_keys=True).encode()).hexdigest()
-    experimental = ExperimentalData(f"nnpdf:sha256:{digest}", ids, cd.central_values.to_numpy(),
+    experimental = ExperimentalData(provenance["identity"], ids, cd.central_values.to_numpy(),
                                     ids, cov, label)
-    compound = base.thspec.path / "compound"
-    legacy_compounds = [compound / f"FK_{n}-COMPOUND.dat" for n in (base.commondata.legacy_names or ())]
-    cut_file_dir = Path(cuts_module.__file__).parent
-    provenance = {
-        "identity": experimental.identity, "dataset": base.name, "variant_requested": variant,
-        "variant": meta.applied_variant, "data_unit": unit, "theory_unit": unit,
-        "covariance_units": f"({unit})^2", "units_source": "caller declaration of matching native units",
-        "registered_observable_units": meta.observable.get("units"),
-        "registered_plot_y_label": getattr(meta.plotting, "y_label", None),
-        "legacy_names": base.commondata.legacy_names, "dataset_files": dataset_files,
-        "theoryid": theoryid, "theory": description,
-        "theory_card": _file(base.thspec.dbpath / f"{theoryid}.yaml"),
-        "cfactors": list(corrections), "fk_operation": base.op, "fk_tables": fk_tables,
-        "legacy_compound_files": [_file(path) for path in legacy_compounds if path.is_file()],
-        "cuts": {"native_policy": cuts, "native_ids": list(native_ids), "selected_ids": list(ids),
-                 "selection_label": selection_label, "explicit_subset_ids": explicit_ids,
-                 "original_count": len(all_ids),
-                 "default_rules_files": [_file(cut_file_dir / name) for name in ("defaults.yaml", "filters.yaml")]
-                 if cuts == "internal" else []},
-        "covariance": {"provider": provider, "point_ids_each_axis": list(ids), "label": label,
-                       "multiplicative_reference": "experimental central values" if reference is None else "fixed t0",
-                       "t0_reference": reference, "dataset_weight": 1, "regularization": None,
-                       "pdf_covariance_included": False, "theory_covariance_included": False},
-        "kinematic_variables": list(kine.columns),
-        "validphys_version": validphys_version, "nnpdf_data_version": nnpdf_data_version,
-    }
-    return PreparedDataset(experimental, kept, spec, provenance)
+    return PreparedDataset(experimental, bound.kinematics, spec, provenance)
+
+
+def _native_member_ids(pdf, ensemble):
+    ids = _ids([native_value(p, "memberID") for p in pdf.load().members], "Loaded PDF member IDs")
+    if ids != tuple(range(ensemble.size)):
+        raise ValueError("Native validphys member load order disagrees with LHAPDF metadata")
+    return ids
+
+
+def _point_mapping(kinematics):
+    return [{"point_id": int(point), "commondata_entry": int(point) + 1,
+             "kinematics": {k: None if pd.isna(v) else float(v) for k, v in row.items()}}
+            for point, row in kinematics.iterrows()]
 
 
 def compare_nnpdf_dataset(prepared, pdfs, *, groups=None, replica_ddof=0, confidence_level=None):
@@ -296,9 +348,7 @@ def compare_nnpdf_dataset(prepared, pdfs, *, groups=None, replica_ddof=0, confid
     comparisons, provenance = {}, {}
     for name in pdfs:
         pdf, ensemble, source = _native_pdf(name)
-        member_ids = _ids([native_value(p, "memberID") for p in pdf.load().members], "Loaded PDF member IDs")
-        if member_ids != tuple(range(ensemble.size)):
-            raise ValueError("Native validphys member load order disagrees with LHAPDF metadata")
+        _native_member_ids(pdf, ensemble)
         frame = predictions(prepared.native_dataset, pdf)
         pred = MemberPredictions(prepared.experimental.identity, ensemble,
                                  _ids(frame.index, "Native FK prediction IDs"),
@@ -309,8 +359,6 @@ def compare_nnpdf_dataset(prepared, pdfs, *, groups=None, replica_ddof=0, confid
         provenance[name] = {**source, "native_prediction_point_ids": [int(i) for i in frame.index],
                             "native_prediction_member_ids": [int(i) for i in frame.columns]}
         comparisons[name] = result
-    mapping = [{"point_id": int(id_), "commondata_entry": int(id_) + 1,
-                "kinematics": {k: None if pd.isna(v) else float(v) for k, v in row.items()}}
-               for id_, row in prepared.kinematics.iterrows()]
-    return {"schema_version": 1, "dataset": prepared.provenance, "point_mapping": mapping,
+    return {"schema_version": 1, "dataset": prepared.provenance,
+            "point_mapping": _point_mapping(prepared.kinematics),
             "pdf_inputs": provenance, "comparisons": comparisons}

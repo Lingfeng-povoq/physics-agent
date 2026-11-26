@@ -8,7 +8,7 @@ description: "Resolve and check published/internal PDFs, data, cuts, covariance,
 Prepare only what the selected calculation consumes:
 
 - PDF: source/release, hadron, evaluator/grid, flavour IDs, native x and Q support, complete member IDs, error type and CL. Do not infer member semantics from a set name.
-- Data: registered identity/version/variant, observable, units, bin/point IDs, selection, error sources and correlations.
+- Data: registered identity/version/variant, observable, units, bin/point IDs, selection, and the experimental source policy for the registered variant. For a joint comparison, identify shared named types and dataset-local types. Record the reference PDF/member when using fixed t0.
 - Theory: kernel/grid identity, order, alpha_s, heavy flavours, masses, scales, corrections and compatibility with data/PDF. Record intentional variations.
 - Fit/update: prior and its fit participation, new information, evolution resources, train/validation/assessment separation.
 

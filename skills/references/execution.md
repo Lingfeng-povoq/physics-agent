@@ -1,8 +1,8 @@
 # Execution routes for PDF research
 
 Start with the physical definition, then choose the smallest matching implementation.
-The table describes the integrated 2.3 baseline, not a restriction on what the
-researcher may ask. Check the actual checkout and installed software.
+The routes below are available in the research integration checkout. Check
+the installed provider and the scope of its scientific evidence.
 
 ## Find the tool
 
@@ -16,23 +16,31 @@ contains a runnable example, input contract, output and scientific checks.
 | Finite-range PDF moment study | [LHAPDFEnsemble.moment or physics-agent moments](../../docs/pdf-moments.md) | Local LHAPDF, Mellin order, convergence and tail evidence; CLI has separate task schema |
 | pp parton luminosity | [LHAPDFEnsemble.luminosity; pdf_luminosity.Luminosity](../../docs/pdf-luminosity.md) | Ordered weighted pairs, independent Q, rapidity cuts, three normalizations; audited equivalent validphys kernel or explicit integration |
 | Registered data and FK comparison | [nnpdf_comparison.prepare_nnpdf_dataset / compare_nnpdf_dataset](../../docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset) | Real legacy/theory 200/replica comparisons, data-centred or fixed t0 experimental covariance, original point IDs and marginal subgroups |
+| Joint comparison of registered datasets and PDF sets | [nnpdf_joint_comparison.compare_nnpdf_datasets](../../docs/dataset-comparison.md#compare-registered-datasets-jointly) | Native joint experimental covariance, explicit source policy, dataset/variant/point keys, common fixed t0, marginal scores |
 | Member uncertainty, covariance/correlation, quantiles | [pdf_derived and pdf_statistics](../../docs/pdf-derived.md#statistics) | Unweighted replicas and ordinary Hessian; matching ensemble for paired quantities |
 | Already prepared data and prediction arrays | [dataset_comparison.ExperimentalData / MemberPredictions / compare_dataset](../../docs/dataset-comparison.md) | Explicit axes and fixed positive-definite covariance; caller supplies correct data identity, units and provenance |
 | Registered reproduction or older CLI analysis | [case profiles](../cases/README.md) | Exact case contract; do not transfer its pins to a new question |
 | One-step Bayesian reweighting of a complete MC prior | [`pdf_reweighting.ReplicaPosterior`](../../docs/pdf-reweighting.md) | Fixed-covariance total member χ², explicit likelihood, verified native parity and synthetic-data update |
 | Fixed-covariance linear Hessian profiling | [`HessianBasis` and `profile_dataset`](../../docs/pdf-profiling.md) | Explicit steps and precision, verified symmetric Hessian convolution and synthetic update; paired response tested analytically |
 | Boundary PDF evolution and matching | [`prepare_operator` and `apply_operator`](../../docs/pdf-evolution.md) | Native EKO for fixed-boundary unpolarized spacelike QCD with explicit flavour schemes |
-| Native PDF fit and closure | [`NativeFit`](../../docs/pdf-fitting.md) | Native runcards, n3fit replicas, EKO export and postfit with an independently checked Level-0 example |
-| Fit | [inference methods](inference-methods.md) and installed native workflows | Method references and native entry points |
+| Native PDF fit | [`NativeFit`](../../docs/pdf-fitting.md#python-entry-point) · [Level-0 example](../../examples/level0-hera) | Native preparation, n3fit replicas, EKO export, postfit and observable recovery within one DIS channel |
+| Noisy closure and statistics | [`closure_diagnostics`](../../docs/pdf-closure.md#array-interface) · [Level-1/2 example](../../examples/closure-hera) | Native pseudodata and fit plus independent arithmetic on stored arrays, conditional on one outer experiment |
+| Method selection for PDF inference | [inference methods](inference-methods.md) and installed native workflows | Likelihood, update validity, fit and coverage design |
 
-Use native metadata to select uncertainty representations. Grid evaluation and
-luminosity have real replica and symmetric Hessian checks; paired Hessian
-propagation has analytic tests, not a real paired-grid demonstration.
-Registered FK comparisons now also have symmetric Hessian evidence for
-legacy W+jet theory 200. Real paired Hessian convolutions, PineAPPL, compound
-FK and other theory IDs or variants remain unverified here. Input unit in the
-registered adapter is an explicit caller declaration. These boundaries do not
-prevent a new authorized native or extended calculation; verify that path.
+Use native metadata to select uncertainty representations. Grid evaluation,
+luminosity and registered FK comparisons have replica and symmetric Hessian
+evidence. Paired Hessian propagation has analytic tests. A true paired-grid
+convolution remains unverified. Joint covariance is validated on simple
+PineAPPL DIS with a fixed t0 reference. Legacy theory 200 remains covered by the
+single-dataset regression. The joint adapter supports simple single-file
+legacy or PineAPPL FK operands, with caller-declared units and explicit
+experimental source selection. Compound FK and additional covariance models
+require a matching native route and case-specific validation.
+
+The release-grid comparison in EKO 2.5.3 retains a TRN charm tolerance
+failure. HERA single-channel fits leave flavour directions degenerate.
+One outer noisy closure experiment gives conditional diagnostics. Coverage
+requires repeated independent outer pseudodata draws.
 
 The high-level LHAPDF interface defaults to signed PDFs; native FK comparisons
 use native positivity. Check the intended prescription rather than mixing
@@ -47,7 +55,9 @@ or reimplement a working native PDF interpolator or FK convolution.
 
 Use the prepared local environment and assets first. See [environment](../../docs/environment.md)
 when setup is needed. Inspect the installed entry point and task schema, not
-only an online example. Example commands for the older registered CLI:
+only an online example. Use Python for the registered comparison, PDF updates, evolution, fit and
+closure interfaces above. The project CLI runs registered tasks and separate
+moment tasks. Inspect the supported task schema before using these commands.
 
 ```bash
 physics-agent doctor
@@ -93,4 +103,8 @@ environment, input, method or output layer. Reuse matching evidence.
 The project's [resume mechanism](../../docs/resumable-workflow.md) applies
 only to its implemented benchmark controller. A native fit/job needs its own
 checkpoint/job support; a script without checkpoints reruns the affected unit.
+When a joint comparison rejects an error type or point axis, inspect the native
+variant definitions, source labels, cuts and FK rows. Resolve the source policy
+or the input mismatch explicitly. Treat a non-positive-definite result as a
+covariance issue and preserve the declared precision and selection.
 Do not change scientific definitions to repair an infrastructure error.

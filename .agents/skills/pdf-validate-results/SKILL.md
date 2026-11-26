@@ -14,6 +14,6 @@ State the claim being checked and distinguish execution success, numerical accur
 
 Check existing tool diagnostics and reuse verified evidence when dependencies match. Read [tool routes](../../../skills/references/execution.md) and [physics conventions](../../../skills/references/physics-conventions.md) only as needed. A frozen registered benchmark retains its original complete checker/controller. A second command sharing the same convolution is not an independent perturbative calculation.
 
-On failure, identify the responsible input/method and repair/recompute the affected part within authorization. Preserve previous attempts. Never loosen a frozen criterion merely to pass; a changed physical question is a new study.
+On failure, identify the responsible input/method and repair/recompute the affected part within authorization. Check joint point IDs and native error labels when a registered comparison rejects inputs. Preserve previous attempts. Never loosen a frozen criterion merely to pass; a changed physical question is a new study.
 
 Deliver the relevant check, outcome, evidence and limitations. Stop once the requested claim is adequately supported. Do not count an unrun check or a successful script exit as a scientific pass.

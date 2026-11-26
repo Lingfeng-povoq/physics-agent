@@ -1,0 +1,40 @@
+{
+  "theoryid": 40000001,
+  "pdfs": ["NNPDF40_nlo_as_01180"],
+  "covariance": "t0",
+  "t0": {"pdf": "NNPDF40_nlo_as_01180", "member": 0},
+  "replica_ddof": 0,
+  "datasets": [
+    {
+      "label": "P",
+      "dataset": "SLAC_NC_NOTFIXED_P_EM-F2",
+      "variant": "legacy_dw",
+      "unit": "1",
+      "cfactors": [],
+      "weight": 1,
+      "cuts": "nocuts",
+      "point_ids": [41, 59, 77, 96, 101, 122, 144, 166],
+      "errors": {
+        "reason": "P03 experimental policy retains registered statistical and experimental systematics, including both published cross-target normalization types.",
+        "named_types": ["SLACNORM1", "SLACRELNORM1"]
+      }
+    },
+    {
+      "label": "D",
+      "dataset": "SLAC_NC_NOTFIXED_D_EM-F2",
+      "variant": "legacy_dw",
+      "unit": "1",
+      "cfactors": [],
+      "weight": 1,
+      "cuts": "nocuts",
+      "point_ids": [41, 58, 76, 94, 98, 119, 143, 165],
+      "errors": {
+        "reason": "P03 experimental policy retains registered statistical and experimental systematics, including both published cross-target normalization types.",
+        "named_types": ["SLACNORM1", "SLACRELNORM1"],
+        "exclusions": [
+          {"type_label": "DEUTERON", "prefix": true, "reason": "Deuteron nuclear-theory uncertainty is outside the P03 experimental covariance."}
+        ]
+      }
+    }
+  ]
+}

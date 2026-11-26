@@ -25,13 +25,15 @@
 
 ## 3. 为每步选择执行方式
 
-对照定义选择已有工具。现有入口可直接计算点值和味道组合、矩或比值、pp 部分子亮度，以及带固定实验或 `t0` 协方差的注册数据比较。已验收的实现与范围见 [工具路线](../skills/references/execution.md#find-the-tool)。
+对照定义选择已有工具。点值、派生量、矩和亮度走 LHAPDF/Python 接口。数据比较按数据集数量和相关结构选择单数据集接口或联合接口。需要推断时，按似然和先验选择重加权、profiling 或原生拟合，拟合与演化可使用已集成的 n3fit 和 EKO 入口。需要闭合检验时，原生训练和统计诊断各有入口。[工具路线及验证范围](../skills/references/execution.md#find-the-tool)
+
+注册数据可能有跨数据集命名系统源。按各变体查明共享类型、单位和 cuts，明确实验源政策与共同的 `t0` 参考 PDF/成员。用原始点号组成联合点身份，为每个 PDF 单独取成员统计。关联数据的边缘 χ² 取协方差主子矩阵。[联合比较契约](dataset-comparison.md#compare-registered-datasets-jointly) · [研究示例](../examples/joint-dataset-comparison.md)
 
 如果定义超出接口范围，找匹配的 NNPDF／LHAPDF 原生 API、provider 或 runcard。确实缺少实现时，扩展最小所需操作并先验证一个代表点。
 
 项目 `plan` 命令只检查所支持任务的 schema。科学问题、验证目标和方法由宿主与研究者给定。
 
-分别记录上游方法、仓库接口和实际科学证据。点值、矩和亮度已有 replica 与对称 Hessian 真网格证据。注册数据比较的真数据证据覆盖 legacy FK、theory 200 和 replica。既有两类 CLI 和冻结控制器各有适用任务。
+分别记录上游方法、仓库接口和实际科学证据。项目 CLI 处理已注册任务、矩任务和冻结 benchmark。独立研究可直接调用 Python、复用可运行示例或执行对应的原生命令。用当前科学工作树的 `PYTHONPATH` 核对导入位置。
 
 ## 4. 执行、验证与接续
 

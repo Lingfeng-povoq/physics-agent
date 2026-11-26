@@ -99,5 +99,9 @@ Then pass both record paths and the installed ekomark
 `LHA.yaml` to `check-pdf-evolution.py`. A fixed PDF member is
 queried at target scales only for reference. The published
 grid's evolution conventions and numerical differences are part
-of the validation evidence. EKO 0.15.8 is the tested dependency
+of the validation evidence. The 2.5.3 release-grid comparison retained a TRN tolerance failure for
+charm at (Q=3) GeV and (x=10^{-4}) for all 101 members after grid
+refinement. An iterate-exact diagnostic passed for the tested 3 GeV
+points under its separate settings. The original TRN result remains
+`release_comparison_failed`. EKO 0.15.8 is the tested dependency
 for NNPDF 4.1.6. [NNPDF evolution workflow](https://docs.nnpdf.science/tutorials/run-fit.html) · [Native PDF application](https://eko.readthedocs.io/en/latest/overview/tutorials/pdf.html)

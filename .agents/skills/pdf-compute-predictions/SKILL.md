@@ -13,6 +13,7 @@ Fix the quantity, units, x/Q or observable domain, member prescription and varyi
 | Finite-range moments, ratios of moments | [LHAPDFEnsemble.moment / moment_ratio](../../../docs/pdf-derived.md#direct-lhapdf-evaluation), or [physics-agent moments](../../../docs/pdf-moments.md) for a saved task |
 | pp parton luminosity | [LHAPDFEnsemble.luminosity(Luminosity(...))](../../../docs/pdf-luminosity.md) |
 | Registered dataset, FK predictions and fixed covariance | [nnpdf_comparison.prepare_nnpdf_dataset / compare_nnpdf_dataset](../../../docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset) |
+| Joint predictions for registered datasets | [nnpdf_joint_comparison.compare_nnpdf_datasets](../../../docs/dataset-comparison.md#compare-registered-datasets-jointly) |
 | Other quantities or sources | [native provider or minimal extension](../../../skills/references/execution.md) |
 
 All Python tool modules are under `physics_agent.tools`. For ratios of aligned observables use `lhapdf_derived.divide`; statistics are in pdf-statistical-analysis.

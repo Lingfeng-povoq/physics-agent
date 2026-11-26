@@ -71,4 +71,5 @@ Shared or combined data covariance, diagonalized mode splitting and model
 architectures with a learned (x) transformation require a matching analysis.
 The native fit adapter leaves those choices in the runcard. With two
 initializations of a small single-channel closure, variation between models
-is an optimization diagnostic.
+is an optimization diagnostic. Agreement in this single DIS channel constrains
+the measured flavour combinations. Individual flavours can remain degenerate.
