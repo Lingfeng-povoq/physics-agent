@@ -21,6 +21,7 @@ A reproducible NNPDF research executor for an external agent harness.
 | 固定边界 QCD 演化与阈值匹配 | [`prepare_operator`、`apply_operator`](docs/pdf-evolution.md#calculate-and-apply) · [验证入口](docs/pdf-evolution.md#verification-routes) | EKO 0.15.8 的 Les Houches 对照、阈值往返诊断、发布网格 101 成员传播 |
 | 原生 PDF 拟合 | [`NativeFit`](docs/pdf-fitting.md#python-entry-point) · [HERA Level-0](docs/pdf-fitting.md#level-0-evidence) | 已运行 NNPDF 原生准备、n3fit、EKO 导出、postfit 及 Level-0 数值核验 |
 | Noisy closure 统计 | [`closure_diagnostics`](docs/pdf-closure.md#array-interface) · [HERA Level-1/2 示例](examples/closure-hera) | 共同固定协方差下的偏差、方差、`Δχ²`，并复核生成抽样、划分和通过原生 veto 的成员 |
+| 原生 PDF 分析与报告 | [validphys runcard 与数值验收](docs/native-pdf-analysis.md) | 两套完整 NNLO replica 网格。分布、比值、误差、replicas、两种距离、\(R_s\)、log-x 导数及 13 TeV \(gg\) 一维／二维亮度，含 HTML 与成员数据 |
 | 已注册的 PDF 曲线比较 | [`configs/nnpdf40-vs31.json`](configs/nnpdf40-vs31.json) | NNLO、Q=100 GeV、8 个味道及两套公开 100-replica 网格，覆盖原论文 §5.2.1 的部分分析。[论文](https://arxiv.org/abs/2109.02653v4) |
 
 真实成对 Hessian 网格的卷积仍缺少实测，成对传播有解析验证。EKO 2.5.3 的 NNPDF4.0 网格对照保留 TRN 在小 (x)、低 (Q) 的 charm 超差记录。单通道 HERA 拟合可验证可观测量的恢复，味道方向仍存在退化。单次外层 noisy closure 的成员抽样结果仅描述该次实验，统计覆盖率需要独立的外层伪实验集合。参见[数据比较边界](docs/dataset-comparison.md)、[演化实测范围](docs/pdf-evolution.md#verification-routes)、[原生拟合](docs/pdf-fitting.md#level-0-evidence)和 [closure 统计](docs/pdf-closure.md#array-interface)。
@@ -37,7 +38,7 @@ PDF 研究的物理问题、典型文章结构以及 Han、Ma、Xie / CT18 的�
 
 ## 安装与运行
 
-本页对应本地交付分支 `pdf-research-integration-v1`。用 `git worktree list` 找到该分支已检出的工作树并进入其根目录。持有补丁时，从科学基线 `33b5144d81aeec98bb1f9c6dbbf12f0995da9f5e` 创建新分支后用 `git am` 应用补丁。已有科学环境可通过 `PYTHONPATH="$PWD/src"` 绑定这个工作树。
+用 `git worktree list` 找到当前交付分支已检出的工作树并进入其根目录。应用阶段补丁时，按随附报告给出的父提交创建分支后用 `git am`。已有科学环境可通过 `PYTHONPATH="$PWD/src"` 绑定这个工作树。
 
 本轮真实计算使用 Linux x86_64、Python 3.12.16、NNPDF 4.1.6、LHAPDF 6.5.6。新环境可从当前工作树使用下列入口，LHAPDF 安装及互操作范围见 [环境说明](docs/environment.md)。
 

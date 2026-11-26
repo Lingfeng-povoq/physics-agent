@@ -9,6 +9,7 @@ Fix the estimand, data/member axes, error representation, centre, interval and c
 
 | Available input | Use |
 | --- | --- |
+| Native PDF curves or distances | [validphys statistics and distance definitions](../../../docs/native-pdf-analysis.md#定义和替换参数). Preserve member 0, replica variance and the native denominator count. |
 | Complete ordered member values | [pdf_statistics.summarize_members / MemberValues.summary](../../../docs/pdf-moments.md#statistical-conventions) |
 | Aligned derived observables | [pdf_derived.ratio, member_covariance, member_correlation, replica_quantiles](../../../docs/pdf-derived.md#statistics) |
 | Data/prediction arrays with fixed covariance | [dataset_comparison.compare_dataset](../../../docs/dataset-comparison.md) |

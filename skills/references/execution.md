@@ -11,6 +11,7 @@ contains a runnable example, input contract, output and scientific checks.
 
 | Operation | First matching route | Verified scope / boundary |
 | --- | --- | --- |
+| Native PDF curves, distances, log-x slope, pp luminosity and HTML | [validphys report runcard and checks](../../docs/native-pdf-analysis.md) | Two complete replica grids, native statistics and provider tables, matched gg mass/rapidity and local resource discovery |
 | Local PDF point, linear flavour combination | [lhapdf_derived.LHAPDFEnsemble.point](../../docs/pdf-derived.md#direct-lhapdf-evaluation) | f/xf, explicit PDG coefficients, full members, signed/native positivity |
 | Aligned point ratio or ratio of moments | [LHAPDFEnsemble.point_ratio / moment_ratio; lhapdf_derived.divide](../../docs/pdf-derived.md#direct-lhapdf-evaluation) | Same-ensemble members, finite domains, diagnostics; integrate operands separately |
 | Finite-range PDF moment study | [LHAPDFEnsemble.moment or physics-agent moments](../../docs/pdf-moments.md) | Local LHAPDF, Mellin order, convergence and tail evidence; CLI has separate task schema |
@@ -78,11 +79,12 @@ YAML resources and actions. Inspect `validphys --help <action>` and the
 See [PDF/luminosity](https://docs.nnpdf.science/tutorials/plot_pdfs.html),
 [data-theory](https://docs.nnpdf.science/tutorials/datthcomp.html) and
 [provider](https://docs.nnpdf.science/tutorials/newplottingfn.html) tutorials.
-For a differential mass–rapidity surface, inspect
-`validphys --help lumigrid2d` and `validphys.pdfgrids.lumigrid2d`.
-Check its native channel, Q=M and nonnegative rapidity-grid convention
-against the requested definition. Use the study's definitions and verify a
-small case before extending or running it at scale.
+For a PDF analysis and report, use the [tested runcard](../../examples/native-analysis/report.yml).
+It runs the native graph, preserves complete member grids and generates HTML with
+local figures/tables. Inspect `validphys --help <action>` for the available
+definitions, and `vp-list --local-only <resource>` for local availability.
+The [report guide](../../docs/native-pdf-analysis.md) explains the two distance
+definitions, the Rs denominator guard and reproducing the matched 1D/2D gg test.
 
 ## Result entry points
 

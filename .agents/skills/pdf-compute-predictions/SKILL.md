@@ -9,6 +9,7 @@ Fix the quantity, units, x/Q or observable domain, member prescription and varyi
 
 | Scientific operation | Entry point and contract |
 | --- | --- |
+| Native PDF curves, non-linear basis, log-x derivative or differential luminosity | [validphys runcard and native grids](../../../docs/native-pdf-analysis.md) |
 | PDF points, combinations, ratios | [lhapdf_derived.LHAPDFEnsemble.point / point_ratio](../../../docs/pdf-derived.md#direct-lhapdf-evaluation) |
 | Finite-range moments, ratios of moments | [LHAPDFEnsemble.moment / moment_ratio](../../../docs/pdf-derived.md#direct-lhapdf-evaluation), or [physics-agent moments](../../../docs/pdf-moments.md) for a saved task |
 | pp parton luminosity | [LHAPDFEnsemble.luminosity(Luminosity(...))](../../../docs/pdf-luminosity.md) |

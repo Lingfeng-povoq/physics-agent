@@ -1,0 +1,125 @@
+meta:
+  title: Native PDF analysis and pp parton luminosity
+  keywords: [PDF, replicas, luminosity]
+pdfs:
+  - {id: NNPDF31_nnlo_as_0118, label: NNPDF3.1 NNLO}
+  - {id: NNPDF40_nnlo_as_01180, label: NNPDF4.0 NNLO}
+Q: 100
+basis: pdg
+flavours: ['g/10', 'u_{v}']
+xmin: 0.0001
+xmax: 0.8
+npoints: 180
+
+gluon_view:
+  flavours: ['g/10']
+  ymax: 9
+valence_view:
+  flavours: ['u_{v}']
+sea:
+  basis: total_sea
+  flavours: [S]
+normalized:
+  normalize_to: 1
+replica_view:
+  flavours: ['g/10']
+  ymax: 9
+strangeness:
+  rs_xmin: 0.001
+  rs_xmax: 0.2
+  rs_npoints: 120
+  rs_denominator_atol: 1.0e-8
+  rs_denominator_rtol: 1.0e-3
+slope:
+  derivative: 1
+  flavours: ['g/10']
+  xmin: 0.001
+  xmax: 0.2
+  npoints: 240
+
+mass:
+  sqrts: 13000
+  lumi_channel: gg
+  # Surface mass nodes 6 through 35, so report values can be compared at the same masses.
+  mxmin: 29.315108292604087
+  mxmax: 5305.183781456876
+  nbins_m: 30
+  y_cut: 2.5
+  lumi_yscale: log
+surface:
+  sqrts: 13000
+  lumi_channel: gg
+  y_lim: 2.5
+  nbins_m: 41
+  nbins_y: 51
+
+template_text: |
+  # Fixed-scale PDF curves
+
+  The bands show member 0, the 15.87–84.13 percentile interval, and one
+  population standard deviation around member 0. The gluon is scaled by
+  1/10 in the selected PDG basis.
+
+  {@gluon_view plot_pdfs@}
+  {@valence_view plot_pdfs@}
+  {@sea plot_pdfs@}
+  {@pdf_summary@}
+  {@sea pdf_summary@}
+
+  ## Ratios, uncertainties and replicas
+
+  The denominator for the comparison ratio is the reference set's member 0
+  at the same x and Q. Each PDF's uncertainty uses its own members.
+
+  {@normalized plot_pdfs@}
+  {@plot_pdf_uncertainties@}
+  {@replica_view plot_pdfreplicas@}
+
+  ## Central-value and variance distances
+
+  {@normalized plot_pdfdistances@}
+  {@normalized plot_pdfvardistances@}
+
+  ## Strange-sea fraction
+
+  The curve is the dimensionless memberwise ratio (s + sbar)/(ubar + dbar).
+  A point is masked if any denominator is nonpositive, nonfinite or below
+  the configured threshold, or any ratio is nonfinite.
+
+  {@strangeness plot_strange_fraction@}
+  {@strangeness strange_fraction_summary@}
+
+  ## Log-x derivative at fixed Q
+
+  The derivative is taken with respect to the natural logarithm of x.
+
+  {@slope plot_pdfs@}
+  {@slope pdf_summary@}
+
+  # Proton-proton luminosity
+
+  Q = M in both providers. The mass curve integrates over the intersection
+  of the stated rapidity cut and the physical support. The surface reflects
+  the nonnegative rapidity grid for display. Surface and mass-curve values
+  have units GeV⁻² (and rapidity is dimensionless).
+
+  {@mass plot_mass_luminosity@}
+  {@mass luminosity_summary@}
+  {@with surface@}
+  {@pdfs plot_mass_rapidity_luminosity@}
+  {@endwith@}
+
+  The [tables folder](tables/) contains the full native arrays. Member
+  indices retain LHAPDF ordering; missing surface cells are outside the
+  native rapidity mask.
+
+actions_:
+  - report(out_filename="index.md")
+  - pdf_members
+  - sea pdf_members
+  - normalized normalized_pdf_members
+  - normalized pdf_distance_values
+  - strangeness strange_fraction_members
+  - slope pdf_members
+  - mass luminosity_members
+  - surface::pdfs luminosity_surface_members

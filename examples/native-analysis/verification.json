@@ -1,0 +1,27 @@
+{
+  "curve_coefficients": {
+    "g/10": {"21": 0.1},
+    "u_{v}": {"2": 1, "-2": -1},
+    "S": {"-2": 2, "-1": 2, "3": 1, "-3": 1}
+  },
+  "curve_indices": [0, 45, 90, 134, 179],
+  "derivative_indices": [50, 79, 109, 142, 186],
+  "derivative_log_steps": [0.01, 0.005, 0.0025],
+  "surface_mass_indices": [12, 24, 28, 34],
+  "strict_native_mass_indices": [12, 24],
+  "surface_resolution_factors": [1, 2, 4],
+  "tolerances": {
+    "pdf_rtol": 2e-12,
+    "pdf_atol": 3e-13,
+    "distance_rtol": 5e-11,
+    "distance_atol": 1e-11,
+    "derivative_report_scaled_atol": 0.002,
+    "derivative_fine_scaled_atol": 0.0004,
+    "derivative_step_scaled_atol": 0.0002,
+    "luminosity_rtol": 0.0005,
+    "luminosity_refined_rtol": 0.0002,
+    "luminosity_scale_floor": 0.001,
+    "native_kernel_quad_epsabs": 1e-15,
+    "native_kernel_quad_epsrel": 2e-6
+  }
+}

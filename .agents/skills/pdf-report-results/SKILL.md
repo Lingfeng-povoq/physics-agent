@@ -6,6 +6,7 @@ description: "Interpret existing PDF predictions, data comparisons or fit/update
 # Interpret and report PDF results
 
 Locate the intended study and read compact results before large arrays. Read only settings and checks needed to support the claim. See [execution outputs](../../../skills/references/execution.md#result-entry-points) if unfamiliar.
+For a native PDF HTML report, use the [tested validphys runcard](../../../docs/native-pdf-analysis.md) and keep its local figures, tables and stylesheet together.
 
 Lead with the physical answer, then quantify it from actual evidence:
 

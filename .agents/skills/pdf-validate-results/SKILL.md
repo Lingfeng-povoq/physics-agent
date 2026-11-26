@@ -8,7 +8,7 @@ description: "Validate a PDF research claim, numerical implementation or supplie
 State the claim being checked and distinguish execution success, numerical accuracy, physical/statistical validity, reference reproduction and host autonomy.
 
 1. Match the actual inputs, definitions, units, axes, cuts, theory and statistical choices to the claim.
-2. For a new/changed method, compare representative values, convergence and a suitable independent identity or calculation. Retain signs, tails and declared domain.
+2. For a new/changed method, compare representative values, convergence and a suitable independent identity or calculation. Retain signs, tails and declared domain. For [native PDF reports](../../../docs/native-pdf-analysis.md), check member-level statistics, shared luminosity support and local HTML references.
 3. For a physical or statistical claim, use the applicable limits, constraints, likelihood, fit/update diagnostics or predictive checks; do not impose irrelevant tests.
 4. For a reproduction, use the supplied paper/contract and its precision; set tolerances independently of the result. Digitized curves carry digitization uncertainty.
 
