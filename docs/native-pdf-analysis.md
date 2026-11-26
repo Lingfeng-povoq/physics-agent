@@ -23,7 +23,7 @@ python examples/native-analysis/check.py runs/native-analysis-v1 \
   --output runs/native-analysis-checks-v1
 ```
 
-打开 `index.html`。保留同目录下的 `figures/`、`tables/` 和 `report.css`。表格文件使用 TSV 分隔及 `.csv` 扩展名，由 reportengine 写出。原生运行另保存有效 runcard 与解析锁文件。验收输出 `checks.json`、`reference-arrays.npz` 和 `ensemble-inputs.json`。原生报告与核验分别使用新目录。示例核验固定为两套完整 replica、配置给定的味道定义及质量节点、相同 `y_cut`／`y_lim` 下的 \(gg\)。
+打开 `index.html`。保留同目录下的 `figures/`、`tables/` 和 `report.css`。适配层提供本地样式，核验 HTML 路径、锚点和 CSS 资源。表格文件使用 TSV 分隔及 `.csv` 扩展名，由 reportengine 写出。原生运行另保存有效 runcard 与解析锁文件。验收输出 `checks.json`、`reference-arrays.npz` 和 `ensemble-inputs.json`。原生报告与核验分别使用新目录。示例核验固定为两套完整 replica、配置给定的味道定义及质量节点、相同 `y_cut`／`y_lim` 下的 \(gg\)。
 
 ## 定义和替换参数
 

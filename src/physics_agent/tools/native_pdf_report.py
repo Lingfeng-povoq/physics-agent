@@ -197,3 +197,32 @@ def plot_mass_luminosity(pdfs, pdfs_lumis, lumi_channel, sqrts: (float, int),
         ax.set_yscale("log")
         ax.set_ylim(values.min() / 1.2, values.max() * 1.2)
     return fig
+
+
+def report_style(output_path):
+    """Provide a local stylesheet without legacy reportengine site assets."""
+    name = "report.css"
+    (output_path / name).write_text(
+        """
+body {
+    margin: 0;
+    color: #182630;
+    background: #fff;
+    font: 1rem/1.55 system-ui, sans-serif;
+}
+.container { max-width: 76rem; margin: auto; padding: 0.8rem 1rem; }
+.masthead { border-bottom: 1px solid #ccd6dc; font-size: 1.25rem; font-weight: 650; }
+.docs-layout { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 1.5rem; }
+.menu ul { padding-left: 1.1rem; }
+a { color: #154a72; }
+figure { margin: 0.75rem 0 1rem; }
+figure img { display: block; max-width: 100%; height: auto; }
+figcaption, .site-footer { font-size: 0.9rem; }
+.figiterwrapper { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin-bottom: 1rem; }
+td, th { padding: 0.3rem 0.5rem; border-bottom: 1px solid #ccd6dc; }
+@media (max-width: 56rem) { .docs-layout, .figiterwrapper { display: block; } }
+""",
+        encoding="utf-8",
+    )
+    return name

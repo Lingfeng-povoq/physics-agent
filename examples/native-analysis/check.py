@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from inspect import signature
 import json
 from pathlib import Path
+import re
 from urllib.parse import unquote, urlsplit
 
 import numpy as np
@@ -48,11 +49,19 @@ class ReportLinks(HTMLParser):
 def check_report(root):
     parser = ReportLinks()
     parser.feed((root / "index.html").read_text())
-    broken = sorted(path for path in parser.paths if not (root / path).exists())
+    references = set(parser.paths)
+    for path in parser.paths:
+        sheet = root / path
+        if sheet.suffix == ".css" and sheet.is_file():
+            for match in re.findall(r"url\(([^)]*)\)", sheet.read_text(encoding="utf-8")):
+                parsed = urlsplit(match.strip().strip("\"'"))
+                if parsed.path and not parsed.scheme and not parsed.netloc:
+                    references.add(str(Path(path).parent / unquote(parsed.path)))
+    broken = sorted(path for path in references if not (root / path).exists())
     broken_fragments = sorted(parser.fragments - parser.anchors)
     if broken or broken_fragments or not (parser.tables and parser.images):
         raise ValueError(f"Broken or empty report: {broken=}, {broken_fragments=}")
-    return {"local_paths": sorted(parser.paths), "anchors": len(parser.fragments),
+    return {"local_paths": sorted(references), "anchors": len(parser.fragments),
             "html_tables": parser.tables, "html_images": parser.images}
 
 
