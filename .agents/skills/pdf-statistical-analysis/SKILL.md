@@ -11,6 +11,7 @@ Fix the estimand, data/member axes, error representation, centre, interval and c
 | --- | --- |
 | Native PDF curves or distances | [validphys statistics and distance definitions](../../../docs/native-pdf-analysis.md#定义和替换参数). Preserve member 0, replica variance and the native denominator count. |
 | Ordinary MC or Hessian representation conversion | [Native runcards and validation](../../../docs/pdf-representation.md). Check the paired versus symmetric member axis, CL, effective rank or finite sampling, and a downstream observable. |
+| Replica PDF with one alpha_s pair | [replicas+as native route](../../../docs/pdf-alpha-s.md). Keep the appended centres outside ordinary replica statistics and record the one-sided envelope and quadrature rule. |
 | Complete ordered member values | [pdf_statistics.summarize_members / MemberValues.summary](../../../docs/pdf-moments.md#statistical-conventions) |
 | Aligned derived observables | [pdf_derived.ratio, member_covariance, member_correlation, replica_quantiles](../../../docs/pdf-derived.md#statistics) |
 | Data/prediction arrays with fixed covariance | [dataset_comparison.compare_dataset](../../../docs/dataset-comparison.md) |

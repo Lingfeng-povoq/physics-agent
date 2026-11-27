@@ -16,4 +16,6 @@ Use local assets first; fetch from official or authorized sources only within th
 
 For conversions, verify units, axes and representative source values. For [PDF representation conversions](../../../docs/pdf-representation.md), also verify CL and member 0 before registering a distinct output identity. Do not invent missing correlations, flavours or uncertainty members. A central-value evaluator is not an uncertainty ensemble or a fitting backend.
 
+For an [alpha_s bundle](../../../docs/pdf-alpha-s.md), confirm the variation releases, member-level alpha_s tables and effective running at the relevant scales.
+
 Return usable input locations/identities, relevant settings, transformation and selection mapping, and specific missing dependencies. Read only the relevant [physics conventions](../../../skills/references/physics-conventions.md). Do not copy a previous case's physics settings to repair availability.

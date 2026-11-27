@@ -15,6 +15,7 @@ A reproducible NNPDF research executor for an external agent harness.
 | 质子–质子部分子亮度 | [`LHAPDFEnsemble.luminosity`](docs/pdf-luminosity.md) | 真实 gg、五味 qqbar、带权和非对称用例。含等价 validphys 原生核、独立积分、三种归一化及同集能量比 |
 | 单数据集数据—理论比较 | [`prepare_nnpdf_dataset`、`compare_nnpdf_dataset`](docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset) | theory 200、legacy FK，含 W+jet、HERA 的数据中心比较及 BCDMS 的固定 `t0` 子集 |
 | 多注册数据集联合比较 | [`compare_nnpdf_datasets`](docs/dataset-comparison.md#compare-registered-datasets-jointly) · [研究示例](examples/joint-dataset-comparison.md) | 原生联合实验协方差。双靶简单 PineAPPL DIS、固定 `t0`、replica 与对称 Hessian 真实调用 |
+| PDF + alpha_s 复合误差 | [原生 bundle 与分量核验](docs/pdf-alpha-s.md) | NNPDF3.1 NNLO 的 replicas+as，成员级运行 alpha_s、逐点 PDF／亮度分量和合成误差 |
 | MC／Hessian 表示转换 | [原生 runcard 与回读核验](docs/pdf-representation.md) | 真实 MC 压缩、对称与成对 Hessian 转 MC，固定种子，逐成员点值及 SLAC DIS FK |
 | 成员统计 | [`MemberValues.summary`、`member_covariance`、`member_correlation`](docs/pdf-derived.md#statistics) | 真实 replica 与对称 Hessian 网格用于派生量和亮度。成对 Hessian 在公开 MSHT20 和 SLAC DIS 上实测 |
 | 一步 Bayesian replica 重加权 | [`ReplicaPosterior.from_dataset_comparison`](docs/pdf-reweighting.md#python-core) | 与 validphys 的全部 replica 权重对照通过。固定伪数据更新验证预测、点值比和亮度的加权统计 |

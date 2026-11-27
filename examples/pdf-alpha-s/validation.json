@@ -1,0 +1,27 @@
+{
+  "points": [
+    {"label": "g-small-x", "coefficients": {"21": 1}, "x": 0.001, "Q_GeV": 10},
+    {"label": "g-mid-x", "coefficients": {"21": 1}, "x": 0.1, "Q_GeV": 100},
+    {"label": "ubar-mid-x", "coefficients": {"-2": 1}, "x": 0.03, "Q_GeV": 100},
+    {"label": "u-valence", "coefficients": {"2": 1, "-2": -1}, "x": 0.2, "Q_GeV": 100},
+    {"label": "strange-sea", "coefficients": {"3": 1, "-3": 1}, "x": 0.04, "Q_GeV": 20}
+  ],
+  "luminosity": {
+    "sqrts_GeV": 13000,
+    "masses_GeV": [125, 750],
+    "absolute_y_max": 2,
+    "pairs": [[21, 21, 1]],
+    "Q_prescription": "M",
+    "normalization": "dL_dM2"
+  },
+  "nominal_alpha_s_MZ": 0.118,
+  "variation_alpha_s_MZ": [0.117, 0.119],
+  "alpha_s_check_Q_GeV": [2, 5, 10, 20, 91.2, 100, 125, 750, 1000],
+  "alpha_s_atol": 5e-14,
+  "point_rtol": 5e-13,
+  "point_atol": 1e-14,
+  "luminosity_rtol": 3e-6,
+  "luminosity_atol_GeV_minus2": 1e-14,
+  "native_stats_rtol": 2e-10,
+  "native_stats_atol_in_observable_units": 2e-14
+}
