@@ -1,0 +1,6 @@
+pdf: NNPDF31_nlo_as_0118_hessian
+mc_pdf_name: PA42a_NNPDF31sym_mc_native
+num_members: 256
+watt_thorne_rnd_seed: 4825713
+actions_:
+  - write_symmetric_hessian_to_mc

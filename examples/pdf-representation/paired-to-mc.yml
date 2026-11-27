@@ -1,0 +1,6 @@
+pdf: MSHT20nlo_as118
+mc_pdf_name: PA42a_MSHT20NLO_mc_native
+num_members: 256
+watt_thorne_rnd_seed: 5678321
+actions_:
+  - write_hessian_to_mc_watt_thorne

@@ -15,7 +15,8 @@ A reproducible NNPDF research executor for an external agent harness.
 | 质子–质子部分子亮度 | [`LHAPDFEnsemble.luminosity`](docs/pdf-luminosity.md) | 真实 gg、五味 qqbar、带权和非对称用例。含等价 validphys 原生核、独立积分、三种归一化及同集能量比 |
 | 单数据集数据—理论比较 | [`prepare_nnpdf_dataset`、`compare_nnpdf_dataset`](docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset) | theory 200、legacy FK，含 W+jet、HERA 的数据中心比较及 BCDMS 的固定 `t0` 子集 |
 | 多注册数据集联合比较 | [`compare_nnpdf_datasets`](docs/dataset-comparison.md#compare-registered-datasets-jointly) · [研究示例](examples/joint-dataset-comparison.md) | 原生联合实验协方差。双靶简单 PineAPPL DIS、固定 `t0`、replica 与对称 Hessian 真实调用 |
-| 成员统计 | [`MemberValues.summary`、`member_covariance`、`member_correlation`](docs/pdf-derived.md#statistics) | 真实 replica 与对称 Hessian 网格用于派生量和亮度。成对 Hessian 传播有解析测试 |
+| MC／Hessian 表示转换 | [原生 runcard 与回读核验](docs/pdf-representation.md) | 真实 MC 压缩、对称与成对 Hessian 转 MC，固定种子，逐成员点值及 SLAC DIS FK |
+| 成员统计 | [`MemberValues.summary`、`member_covariance`、`member_correlation`](docs/pdf-derived.md#statistics) | 真实 replica 与对称 Hessian 网格用于派生量和亮度。成对 Hessian 在公开 MSHT20 和 SLAC DIS 上实测 |
 | 一步 Bayesian replica 重加权 | [`ReplicaPosterior.from_dataset_comparison`](docs/pdf-reweighting.md#python-core) | 与 validphys 的全部 replica 权重对照通过。固定伪数据更新验证预测、点值比和亮度的加权统计 |
 | 固定协方差的线性 Hessian profiling | [`profile_dataset`](docs/pdf-profiling.md) | 已验证对称 Hessian 真网格卷积、单位高斯合成更新和推导量传播，成对响应有解析测试 |
 | 固定边界 QCD 演化与阈值匹配 | [`prepare_operator`、`apply_operator`](docs/pdf-evolution.md#calculate-and-apply) · [验证入口](docs/pdf-evolution.md#verification-routes) | EKO 0.15.8 的 Les Houches 对照、阈值往返诊断、发布网格 101 成员传播 |
@@ -24,7 +25,7 @@ A reproducible NNPDF research executor for an external agent harness.
 | 原生 PDF 分析与报告 | [validphys runcard 与数值验收](docs/native-pdf-analysis.md) | 两套完整 NNLO replica 网格。分布、比值、误差、replicas、两种距离、\(R_s\)、log-x 导数及 13 TeV \(gg\) 一维／二维亮度，含 HTML 与成员数据 |
 | 已注册的 PDF 曲线比较 | [`configs/nnpdf40-vs31.json`](configs/nnpdf40-vs31.json) | NNLO、Q=100 GeV、8 个味道及两套公开 100-replica 网格，覆盖原论文 §5.2.1 的部分分析。[论文](https://arxiv.org/abs/2109.02653v4) |
 
-真实成对 Hessian 网格的卷积仍缺少实测，成对传播有解析验证。EKO 2.5.3 的 NNPDF4.0 网格对照保留 TRN 在小 (x)、低 (Q) 的 charm 超差记录。单通道 HERA 拟合可验证可观测量的恢复，味道方向仍存在退化。单次外层 noisy closure 的成员抽样结果仅描述该次实验，统计覆盖率需要独立的外层伪实验集合。参见[数据比较边界](docs/dataset-comparison.md)、[演化实测范围](docs/pdf-evolution.md#verification-routes)、[原生拟合](docs/pdf-fitting.md#level-0-evidence)和 [closure 统计](docs/pdf-closure.md#array-interface)。
+表示转换的科学核验覆盖预选点值和单张线性 SLAC DIS FK。EKO 2.5.3 的 NNPDF4.0 网格对照保留 TRN 在小 (x)、低 (Q) 的 charm 超差记录。单通道 HERA 拟合可验证可观测量的恢复，味道方向仍存在退化。单次外层 noisy closure 的成员抽样结果仅描述该次实验，统计覆盖率需要独立的外层伪实验集合。参见[数据比较边界](docs/dataset-comparison.md)、[演化实测范围](docs/pdf-evolution.md#verification-routes)、[原生拟合](docs/pdf-fitting.md#level-0-evidence)和 [closure 统计](docs/pdf-closure.md#array-interface)。
 
 上述工具以 Python 接口为主，并调用安装的 validphys、LHAPDF、EKO 或 n3fit。项目 CLI 覆盖注册任务和独立矩任务，有冻结合同的 W+jet 复现使用 benchmark 控制器。联合比较从 Python 或示例脚本进入。原生命令、Python API 与 CLI 的路由见[执行说明](skills/references/execution.md)。
 

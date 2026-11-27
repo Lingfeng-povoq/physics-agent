@@ -19,7 +19,7 @@
 
 ## 选择工具及参考
 
-先在 [执行路线](references/execution.md#find-the-tool) 找匹配的项目工具。确认其物理、输入和统计约定。已有定义覆盖不足时，选用原生 NNPDF 或 LHAPDF provider，必要时扩展缺少的操作。入口涵盖[原生 PDF 分析与报告](../docs/native-pdf-analysis.md)、派生量和亮度、单数据集与联合比较、重加权、profiling、EKO 演化、原生拟合和 closure 统计。各接口的实测条件和限制见 [项目能力](../README.md#已实际运行的任务)。
+先在 [执行路线](references/execution.md#find-the-tool) 找匹配的项目工具。确认其物理、输入和统计约定。已有定义覆盖不足时，选用原生 NNPDF 或 LHAPDF provider，必要时扩展缺少的操作。入口涵盖[原生 PDF 分析与报告](../docs/native-pdf-analysis.md)、派生量和亮度、[误差表示转换](../docs/pdf-representation.md)、单数据集与联合比较、重加权、profiling、EKO 演化、原生拟合和 closure 统计。各接口的实测条件和限制见 [项目能力](../README.md#已实际运行的任务)。
 
 - 对约定有疑问时查 [物理约定](references/physics-conventions.md)。
 - 有跨步骤或跨会话依赖时使用 [研究记录](references/study-record.md)。

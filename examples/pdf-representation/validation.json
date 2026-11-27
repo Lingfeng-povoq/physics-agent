@@ -1,0 +1,25 @@
+{
+  "pdf_points": [
+    {"pid": 21, "x": 0.001, "Q": 10},
+    {"pid": 2, "x": 0.015, "Q": 20},
+    {"pid": -2, "x": 0.035, "Q": 20},
+    {"pid": 3, "x": 0.08, "Q": 10},
+    {"pid": 21, "x": 0.23, "Q": 60},
+    {"pid": 1, "x": 0.36, "Q": 100}
+  ],
+  "fk": {
+    "theoryid": 40000001,
+    "dataset": "SLAC_NC_NOTFIXED_P_EM-F2",
+    "variant": "legacy_dw",
+    "cuts": "nocuts",
+    "unit": "1",
+    "point_ids": [41, 77, 122, 166]
+  },
+  "rank_relative_threshold": 1e-7,
+  "member0_max_abs_in_sigma": 0.0005,
+  "member_max_abs_in_sigma": 0.015,
+  "covariance_max_abs_in_product_of_sigma": 0.004,
+  "paired_statistics_rtol": 2e-12,
+  "fk_provider_rtol": 2e-12,
+  "sampling_familywise_alpha": 0.001
+}

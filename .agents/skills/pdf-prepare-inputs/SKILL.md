@@ -14,6 +14,6 @@ Prepare only what the selected calculation consumes:
 
 Use local assets first; fetch from official or authorized sources only within the task's policy. Use native metadata/loaders and the existing [tool routes](../../../skills/references/execution.md) for provenance and range/axis checks. A local installed library is not proof that the required grids or FK tables exist.
 
-For conversions, verify units, axes and representative source values. Do not invent missing correlations, flavours or uncertainty members. A central-value evaluator is not an uncertainty ensemble or a fitting backend.
+For conversions, verify units, axes and representative source values. For [PDF representation conversions](../../../docs/pdf-representation.md), also verify CL and member 0 before registering a distinct output identity. Do not invent missing correlations, flavours or uncertainty members. A central-value evaluator is not an uncertainty ensemble or a fitting backend.
 
 Return usable input locations/identities, relevant settings, transformation and selection mapping, and specific missing dependencies. Read only the relevant [physics conventions](../../../skills/references/physics-conventions.md). Do not copy a previous case's physics settings to repair availability.

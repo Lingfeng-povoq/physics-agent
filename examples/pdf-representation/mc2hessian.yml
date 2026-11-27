@@ -1,0 +1,12 @@
+pdf: NNPDF40_nlo_as_01180
+Q: 20
+Neig: 16
+xmin: 0.0001
+xminlin: 0.1
+xmax: 0.85
+nplog: 32
+nplin: 24
+mc2hname: PA42a_NNPDF40NLO_sym16_native
+installgrid: false
+actions_:
+  - mc2hessian

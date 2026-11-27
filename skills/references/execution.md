@@ -18,6 +18,7 @@ contains a runnable example, input contract, output and scientific checks.
 | pp parton luminosity | [LHAPDFEnsemble.luminosity; pdf_luminosity.Luminosity](../../docs/pdf-luminosity.md) | Ordered weighted pairs, independent Q, rapidity cuts, three normalizations; audited equivalent validphys kernel or explicit integration |
 | Registered data and FK comparison | [nnpdf_comparison.prepare_nnpdf_dataset / compare_nnpdf_dataset](../../docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset) | Real legacy/theory 200/replica comparisons, data-centred or fixed t0 experimental covariance, original point IDs and marginal subgroups |
 | Joint comparison of registered datasets and PDF sets | [nnpdf_joint_comparison.compare_nnpdf_datasets](../../docs/dataset-comparison.md#compare-registered-datasets-jointly) | Native joint experimental covariance, explicit source policy, dataset/variant/point keys, common fixed t0, marginal scores |
+| Convert ordinary MC or Hessian representations | [Native conversion runcards and readback](../../docs/pdf-representation.md) | Rank-limited MC compression, paired and symmetric Hessian sampling, real point and linear DIS checks |
 | Member uncertainty, covariance/correlation, quantiles | [pdf_derived and pdf_statistics](../../docs/pdf-derived.md#statistics) | Unweighted replicas and ordinary Hessian; matching ensemble for paired quantities |
 | Already prepared data and prediction arrays | [dataset_comparison.ExperimentalData / MemberPredictions / compare_dataset](../../docs/dataset-comparison.md) | Explicit axes and fixed positive-definite covariance; caller supplies correct data identity, units and provenance |
 | Registered reproduction or older CLI analysis | [case profiles](../cases/README.md) | Exact case contract; do not transfer its pins to a new question |
@@ -30,8 +31,8 @@ contains a runnable example, input contract, output and scientific checks.
 
 Use native metadata to select uncertainty representations. Grid evaluation,
 luminosity and registered FK comparisons have replica and symmetric Hessian
-evidence. Paired Hessian propagation has analytic tests. A true paired-grid
-convolution remains unverified. Joint covariance is validated on simple
+evidence. Paired Hessian member propagation and a single linear SLAC DIS FK
+are verified with a public MSHT20 grid. Joint covariance is validated on simple
 PineAPPL DIS with a fixed t0 reference. Legacy theory 200 remains covered by the
 single-dataset regression. The joint adapter supports simple single-file
 legacy or PineAPPL FK operands, with caller-declared units and explicit

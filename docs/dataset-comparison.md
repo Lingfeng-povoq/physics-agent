@@ -234,8 +234,10 @@ array core above can evaluate the comparisons. The joint real-data checks
 cover simple PineAPPL DIS with a shared fixed t0 and both replica and
 symmetric Hessian grids. The data-centred joint provider and a singleton
 reduction have analytic native-provider checks. The older single-dataset
-legacy W+jet path has its own real regression. Paired Hessian propagation
-has analytic checks and remains unverified with actual paired-grid FK
-predictions. The raw-error reconstruction and independent χ² arithmetic
+legacy W+jet path has its own real regression. The single-dataset adapter
+also has real paired Hessian evidence for the MSHT20 SLAC proton DIS FK,
+including member-resolved predictions and both Hessian error conventions.
+See [PDF representation validation](pdf-representation.md#实际验收入口).
+The raw-error reconstruction and independent χ² arithmetic
 use the native convolution arrays. See [the upstream tutorial](https://docs.nnpdf.science/tutorials/datthcomp.html)
 and [validphys covariance providers](https://docs.nnpdf.science/_modules/validphys/covmats.html).
