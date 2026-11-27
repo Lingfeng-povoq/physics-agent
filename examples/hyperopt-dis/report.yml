@@ -1,0 +1,36 @@
+meta:
+  title: HERA DIS native hyperopt and overfitting diagnostic
+  author: PDF Agent
+  keywords: [HERA, DIS, hyperopt, overfitting]
+fit: pa44_hera318_selected
+template_text: |
+  # Dataset-level fold selection
+
+  The two HERA beam-charge datasets share experimental systematic sources.
+  The native training and validation folds retain the full-matrix precision
+  blocks under their masks. The active validation point count and the
+  installed validation divisor are both shown.
+
+  {@hyperscan_trials@}
+  {@hyperscan_folds@}
+
+  # Selected real-data fit
+
+  The fit uses fresh MC pseudodata. The fixed experimental comparison
+  evaluates the same data as those used in method selection. Historical
+  fits use different training budgets and seeds.
+
+  {@fits_replica_selection@}
+  {@shared_covariance_scores@}
+
+  # Native overfit metric
+
+  Each PDF row uses its own validation mask for every pseudodata column.
+  Postfit member 0 is excluded. Negative values correspond to a lower
+  validation score on the fit's own pseudodata than the resampled cross-scores.
+
+  {@plot_overfit_cross_matrix@}
+  {@checked_overfit_summary@}
+  {@plot_overfitting_histogram@}
+actions_:
+- report(out_filename="index.md")

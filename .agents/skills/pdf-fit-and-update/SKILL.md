@@ -19,4 +19,6 @@ For reweighting, check weight concentration and the defined effective ensemble s
 
 For [native fit iteration](../../../docs/pdf-fit-iteration.md), preserve both cards and original member identities, check the changed t0, preprocessing and seeds, and compare on the same experimental data and one fixed covariance.
 
+For [native hyperopt and R_O](../../../docs/pdf-hyperopt.md), keep dataset folds and early-stopping masks explicit, verify the native ranking terms and postfit-to-training replica mapping, and replay the validation diagonal before interpreting the cross scores.
+
 Deliver the actual updated representation and before/after observables, uncertainty and validation evidence. Distinguish in-sample improvement from independent prediction; make no claim of a completed fit/update until it has run.

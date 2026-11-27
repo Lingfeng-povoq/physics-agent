@@ -18,4 +18,6 @@
 
 使用 `vp-comparefits --lite --no-net --no-parallel` 查看原生训练／验证、PDF、约束和拟合记录。通过 `--title`、`--author`、`--keywords` 提供非交互参数。此例用无权重实验协方差，未开启 `--thcovmat_if_present`。给 `vp-comparefits` 加载例子中的 `report_tables` 适配器，保留安装版在数据变体相同条件下返回的文本，并按原生表格输出。 [补充原生报告卡](../examples/fit-iteration-dis/report.yml) 读取共同评价、逐成员 veto、t0 和有效预处理边界。同目录的 `check_html.py` 核对两份报告。补充报告由 validphys/reportengine 生成，须配置 `comparison_dir` 和 `iteration_dir` 并加载例子中的 `report_tables`。形成整套本地 HTML 后检查图片、样式和锚点。[原生 comparefits 教程](https://docs.nnpdf.science/tutorials/compare-fits.html)
 
+后续的 [原生超参数扫描与过拟合诊断](pdf-hyperopt.md) 复用此案例输入和首轮固定评价矩阵。
+
 因为新旧拟合使用不同的 t0、预处理和原生随机种子，观察到的变化是整个更新流程的共同结果。该小样本和同一组实验数据仅支持流程与拟合诊断，PDF 离散带和共用数据的拟合优度不能用作全局精度或独立预测的依据。

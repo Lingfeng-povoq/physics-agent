@@ -1,0 +1,18 @@
+{
+  "fit_name": "pa44_hera318_selected",
+  "scan_fit_name": "pa44_hera318_scan",
+  "scan_trials": 6,
+  "scan_replica": 1,
+  "hyperopt_seed": 440401,
+  "replicas": [1, 2, 3, 4, 5, 6, 7, 8],
+  "final_seeds": {"trvlseed": 440421, "nnseed": 440422, "mcseed": 440423},
+  "postfit": {"minimum": 4, "chi2_nsigma": 4.0, "arclength_nsigma": 4.0, "integrability": 0.5},
+  "bootstrap": {"seed": 440431, "number_of_resamples": 1000, "resampling_fraction": 0.95},
+  "selection_rule": "minimum native loss among finite successful trials with both folds completed, with lowest tid as exact-tie rule",
+  "tolerances": {
+    "native_chi2_abs": 0.00005, "native_chi2_rel": 0.0002,
+    "grid_readback_abs": 0.000003, "grid_readback_rel": 0.000003,
+    "fold_reconstruction_abs": 0.0001, "fold_reconstruction_rel": 0.0003,
+    "lhapdf_diagonal_abs": 0.0002, "lhapdf_diagonal_rel": 0.0003
+  }
+}
