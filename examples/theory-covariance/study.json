@@ -1,0 +1,27 @@
+{
+  "names": ["pa45a_slac_exp", "pa45a_slac_theory"],
+  "datasets": ["SLAC_NC_NOTFIXED_P_EM-F2", "SLAC_NC_NOTFIXED_D_EM-F2"],
+  "variant": "legacy_dw",
+  "source_prefix": "DEUTERON",
+  "deuteron_factors": 100,
+  "process": "DIS NC",
+  "theoryid": 40000001,
+  "unit": "1",
+  "t0": "NNPDF40_nlo_as_01180",
+  "cuts": {"q2min": 3.49, "w2min": 12.5},
+  "replicas": [1, 2, 3, 4],
+  "seeds": {"trvlseed": 450511, "nnseed": 450512, "mcseed": 450513},
+  "epochs": 2600,
+  "postfit": {"minimum": 2, "chi2_nsigma": 4.0, "arclength_nsigma": 4.0, "integrability": 0.5},
+  "tolerances": {
+    "matrix_abs": 2e-15,
+    "matrix_rel": 2e-11,
+    "native_chi2_abs": 0.00005,
+    "native_chi2_rel": 0.0002,
+    "grid_readback_abs": 0.000003,
+    "grid_readback_rel": 0.000003
+  },
+  "evaluation_covariance": "fixed experimental t0 matrix with separate published deuteron component; compare both denominators",
+  "center_prescription": "deweighted legacy_dw variant; retain its published data center and unshifted theory FK in both arms",
+  "independence_assumption": "experimental and published deuteron theory components treated as independent"
+}

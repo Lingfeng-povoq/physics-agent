@@ -23,6 +23,8 @@ Preserve actual member IDs. Distinguish member 0, replica mean, variance normali
 
 Propagate ratios and nonlinear observables member by member within a verified common ensemble. Equal numbers across independent fits do not establish correlations. Keep signed values and denominator diagnostics; undefined members preclude a complete summary. A long-tailed finite ratio need not have a useful Gaussian interpretation.
 
+For [external theory covariance](../../../docs/pdf-theory-covariance.md), keep the experimental and theory terms separate and check point axes, independence assumptions and the fitting/sampling routes. Compare identical residuals before interpreting changes in fitted predictions.
+
 Use the declared experimental source policy and common reference. Preserve named cross-dataset systematics using the joint native provider. For marginal subsets take principal covariance submatrices; their chi-squared values need not add to the full result. Distinguish member-0 chi-squared, mean replica chi-squared and chi-squared of the mean prediction. Report data count; PDF-member spread is not a goodness-of-fit sampling law.
 
 Use [physics conventions](../../../skills/references/physics-conventions.md) for exceptional cases and the [native routes](../../../skills/references/execution.md) when the implemented contract does not cover the study. Save statistics and assumptions; assess fit participation before claiming predictive improvement. Correlation alone does not establish the effect of new data.

@@ -21,4 +21,6 @@ For [native fit iteration](../../../docs/pdf-fit-iteration.md), preserve both ca
 
 For [native hyperopt and R_O](../../../docs/pdf-hyperopt.md), keep dataset folds and early-stopping masks explicit, verify the native ranking terms and postfit-to-training replica mapping, and replay the validation diagonal before interpreting the cross scores.
 
+With [a theory covariance](../../../docs/pdf-theory-covariance.md), declare the fitting and sampling switches, protect the centre prescription and data axis, and compare on fixed evaluation matrices. Verify the actual draws and avoid reusing the same error in both inputs.
+
 Deliver the actual updated representation and before/after observables, uncertainty and validation evidence. Distinguish in-sample improvement from independent prediction; make no claim of a completed fit/update until it has run.

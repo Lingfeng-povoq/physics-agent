@@ -51,6 +51,10 @@ training checkpoint is used by this adapter.
 
 The [two-round HERA DIS example](pdf-fit-iteration.md) uses this runner for real experimental data, records the native next-fit runcard, and separates each round's fitting covariance from one common evaluation covariance.
 
+## External theory covariance
+
+The [matched SLAC study](pdf-theory-covariance.md) uses a local user matrix and records the actual fitting and sampling covariances separately. Use its audit path for the enabled theory-covariance arm.
+
 ## Level-0 evidence
 
 The [HERA case](../examples/level0-hera) uses one combined HERA (e^-p)
