@@ -1,0 +1,49 @@
+meta:
+  title: HERA real-data fit iteration at fixed evaluation covariance
+  author: PDF Agent
+  keywords: [DIS, n3fit, t0, iteration]
+pdfs:
+- {id: pa43_hera318_round1, label: Round 1}
+- {id: pa43_hera318_round2, label: Round 2}
+Q: 10
+basis: evolution
+flavours: [g, singlet, V3]
+xmin: 0.0001
+xmax: 0.65
+npoints: 120
+show_mc_errors: false
+use_t0: false
+use_thcovmat_if_present: false
+template_text: |
+  # Fixed experimental evaluation
+
+  The same HERA experimental centres, point order and round-1 experimental
+  t0 covariance are used for both rounds. No theory covariance is used.
+  Per-dataset rows take marginal covariance submatrices. The plotted
+  residuals use marginal standard deviations for visualization.
+
+  {@common_fit_scores@}
+  {@plot_common_dis_residuals@}
+  {@fit_iteration_stability@}
+
+  # Training and postfit
+
+  Train and validation scores use each replica's own pseudodata and
+  each round's fitting covariance. The real-data scores compare to
+  experimental centres. Selected member IDs are the postfit LHAPDF IDs.
+
+  {@fit_replica_checks@}
+
+  # Iteration of t0 and preprocessing
+
+  {@fit_t0_changes@}
+  {@iterated_exponent_bounds@}
+
+  # PDF diagnostics
+
+  Bands describe the finite postfit samples. The underlying HERA data do
+  not separately determine all flavour combinations.
+
+  {@plot_pdfs@}
+actions_:
+- report(out_filename="index.md")

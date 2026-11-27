@@ -21,6 +21,7 @@ A reproducible NNPDF research executor for an external agent harness.
 | 一步 Bayesian replica 重加权 | [`ReplicaPosterior.from_dataset_comparison`](docs/pdf-reweighting.md#python-core) | 与 validphys 的全部 replica 权重对照通过。固定伪数据更新验证预测、点值比和亮度的加权统计 |
 | 固定协方差的线性 Hessian profiling | [`profile_dataset`](docs/pdf-profiling.md) | 已验证对称 Hessian 真网格卷积、单位高斯合成更新和推导量传播，成对响应有解析测试 |
 | 固定边界 QCD 演化与阈值匹配 | [`prepare_operator`、`apply_operator`](docs/pdf-evolution.md#calculate-and-apply) · [验证入口](docs/pdf-evolution.md#verification-routes) | EKO 0.15.8 的 Les Houches 对照、阈值往返诊断、发布网格 101 成员传播 |
+| 小型真实数据两轮拟合 | [NativeFit、原生迭代与共同评价](docs/pdf-fit-iteration.md) | HERA 318 GeV 两种束电荷的中性流 DIS。保留种子、权重、原生 veto、协方差、预测和比较报告 |
 | 原生 PDF 拟合 | [`NativeFit`](docs/pdf-fitting.md#python-entry-point) · [HERA Level-0](docs/pdf-fitting.md#level-0-evidence) | 已运行 NNPDF 原生准备、n3fit、EKO 导出、postfit 及 Level-0 数值核验 |
 | Noisy closure 统计 | [`closure_diagnostics`](docs/pdf-closure.md#array-interface) · [HERA Level-1/2 示例](examples/closure-hera) | 共同固定协方差下的偏差、方差、`Δχ²`，并复核生成抽样、划分和通过原生 veto 的成员 |
 | 原生 PDF 分析与报告 | [validphys runcard 与数值验收](docs/native-pdf-analysis.md) | 两套完整 NNLO replica 网格。分布、比值、误差、replicas、两种距离、\(R_s\)、log-x 导数及 13 TeV \(gg\) 一维／二维亮度，含 HTML 与成员数据 |

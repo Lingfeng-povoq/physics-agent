@@ -17,4 +17,6 @@ Prepare actual data, theory and prior/evolution resources. For [fixed-boundary Q
 
 For reweighting, check weight concentration and the defined effective ensemble size; resampling cannot restore lost prior support. For profiling, check pulls and response validity. For a fit, check training/validation, constraints, accepted replicas, evolution and postselection. Use the native checkpoint mechanism only when it exists.
 
+For [native fit iteration](../../../docs/pdf-fit-iteration.md), preserve both cards and original member identities, check the changed t0, preprocessing and seeds, and compare on the same experimental data and one fixed covariance.
+
 Deliver the actual updated representation and before/after observables, uncertainty and validation evidence. Distinguish in-sample improvement from independent prediction; make no claim of a completed fit/update until it has run.

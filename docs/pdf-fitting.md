@@ -47,6 +47,10 @@ This is a new native optimization invocation. The stage record does not
 restore optimizer, callback, stopping or replica-generation state. No native
 training checkpoint is used by this adapter.
 
+## Real-data fit iteration
+
+The [two-round HERA DIS example](pdf-fit-iteration.md) uses this runner for real experimental data, records the native next-fit runcard, and separates each round's fitting covariance from one common evaluation covariance.
+
 ## Level-0 evidence
 
 The [HERA case](../examples/level0-hera) uses one combined HERA (e^-p)

@@ -1,0 +1,12 @@
+{
+  "names": ["pa43_hera318_round1", "pa43_hera318_round2"],
+  "replicas": [1, 2, 3, 4, 5, 6],
+  "postfit": {"minimum": 3, "chi2_nsigma": 4.0, "arclength_nsigma": 4.0, "integrability": 0.5},
+  "iteration_rng_seed": 430601,
+  "evaluation_covariance": "round1 fitting t0 experimental covariance (published NNPDF40_nlo_as_01180 member 0); unweighted and fixed",
+  "stability_limits": {"paired_round_central_whitened_rms_max": 1.0, "validation_median_ratio_max": 2.0},
+  "tolerances": {
+    "native_chi2_abs": 0.00005, "native_chi2_rel": 0.0002,
+    "grid_readback_abs": 0.000003, "grid_readback_rel": 0.000003
+  }
+}
