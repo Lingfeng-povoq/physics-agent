@@ -1,0 +1,107 @@
+{
+  "source": {
+    "table": "HERA1+2_NCep_920.dat",
+    "sha256": "7263948b9a6cbf1653c278d095c0bd8fafc34ceb74b8b97c1107a775c69e7169",
+    "publication": "H1 and ZEUS, EPJ C75 (2015) 580, DESY-15-039",
+    "doi": "10.1140/epjc/s10052-015-3710-4",
+    "arxiv": "1506.06042v3",
+    "supplement": "https://www.desy.de/h1zeus/herapdf20/",
+    "rows": 485,
+    "xfitter_index": 105,
+    "xfitter_commit": "aead2b830305623b73709f748a4db918a0bf136c",
+    "url": "https://gitlab.cern.ch/fitters/xfitter/-/raw/aead2b830305623b73709f748a4db918a0bf136c/datafiles/hera/h1zeusCombined/inclusiveDis/1506.06042/HERA1%2B2_NCep_920.dat",
+    "data_marker": "*        Q2",
+    "publication_table": 10
+  },
+  "observable": {
+    "dataset": "HERA_NC_318GEV_EP-SIGMARED",
+    "description": "Inclusive neutral-current e+p DIS reduced cross section",
+    "label": "HERA I+II inclusive NC $e^+p$, $E_p=920$ GeV",
+    "unit": "1",
+    "process_type": "DIS_NC",
+    "proton_energy_GeV": 920.0,
+    "lepton_energy_GeV": 27.5,
+    "beam_polarisation": 0.0,
+    "bin_convention": "Published points at x, Q2 and y; no bin edges or bin-width conversion",
+    "central_column": "Sigma",
+    "kinematic_variables": {
+      "x": {
+        "description": "Bjorken x",
+        "label": "$x$",
+        "units": ""
+      },
+      "Q2": {
+        "description": "Squared momentum transfer",
+        "label": "$Q^2$",
+        "units": "$GeV^2$"
+      },
+      "y": {
+        "description": "Inelasticity",
+        "label": "$y$",
+        "units": ""
+      }
+    },
+    "published_sqrt_s_GeV": 318.1195
+  },
+  "errors": {
+    "statistical": "stat",
+    "uncorrelated_systematic": "uncor",
+    "correlated_prefix": "sysHZComb",
+    "correlated_count": 162,
+    "procedural": {
+      "proc_nrl": "delta_rel",
+      "proc_tb21": "delta_1",
+      "proc_tb22": "delta_2",
+      "proc_tb23": "delta_3",
+      "proc_tb24": "delta_4",
+      "proc_gp": "delta_gp",
+      "proc_had": "delta_had"
+    },
+    "excluded_totals": [
+      "ignore"
+    ],
+    "shared_type_prefix": "HC_",
+    "correlated_first_index": 1001,
+    "registered_correlated_prefix": "sys"
+  },
+  "native": {
+    "variant": null,
+    "theoryid": 40000001,
+    "operation": "null",
+    "conversion_factor": 1.0,
+    "fk": "HERA_NC_318GEV_EP_SIGMARED",
+    "cfactors": [],
+    "cuts": "internal",
+    "q2_min_GeV2": 3.49,
+    "w2_massless_min_GeV2": 12.5,
+    "expected_cut_count": 377,
+    "covariance": "t0",
+    "t0_pdf": "NNPDF40_nlo_as_01180",
+    "t0_member": 0,
+    "pdf": "NNPDF40_nlo_as_01180",
+    "member_count": 101,
+    "replica_ddof": 0,
+    "fk_embedded_id": "HERACOMBNCEP920",
+    "fk_observable": "XSHERANC",
+    "fk_expected_theory": {
+      "ID": 405,
+      "PTO": 1,
+      "FNS": "FONLL-B",
+      "alphas": 0.118,
+      "XIF": 1.0,
+      "XIR": 1.0
+    },
+    "fk_sha256": "9b3a7af1d398a52b881eaffeb2082c9d606bcda70171072044203695fa60a032"
+  },
+  "validation": {
+    "permutation_seed": 4502,
+    "plot_q2_GeV2": [
+      3.5,
+      12,
+      35,
+      90,
+      250,
+      1000
+    ]
+  }
+}

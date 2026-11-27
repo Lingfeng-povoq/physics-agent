@@ -14,6 +14,7 @@ Fix the quantity, units, x/Q or observable domain, member prescription and varyi
 | Finite-range moments, ratios of moments | [LHAPDFEnsemble.moment / moment_ratio](../../../docs/pdf-derived.md#direct-lhapdf-evaluation), or [physics-agent moments](../../../docs/pdf-moments.md) for a saved task |
 | pp parton luminosity | [LHAPDFEnsemble.luminosity(Luminosity(...))](../../../docs/pdf-luminosity.md) |
 | Registered dataset, FK predictions and fixed covariance | [nnpdf_comparison.prepare_nnpdf_dataset / compare_nnpdf_dataset](../../../docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset) |
+| Converted publication table with matching FK | [Local CommonData with native cuts and fixed t0](../../../docs/commondata-ingestion.md) |
 | Joint predictions for registered datasets | [nnpdf_joint_comparison.compare_nnpdf_datasets](../../../docs/dataset-comparison.md#compare-registered-datasets-jointly) |
 | Other quantities or sources | [native provider or minimal extension](../../../skills/references/execution.md) |
 

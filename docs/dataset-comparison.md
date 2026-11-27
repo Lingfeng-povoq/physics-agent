@@ -151,6 +151,11 @@ PYTHONPATH=src python examples/check-dataset-comparison.py \
   --output runs/dataset-comparison-validation-v1
 ```
 
+For a user-provided release table with a compatible FK, first follow the
+[publication ingestion and local CommonData route](commondata-ingestion.md).
+The resulting overlay uses the same single-dataset comparison API with an
+explicit profile.
+
 ## Compare registered datasets jointly
 
 Use [the study example](../examples/joint-dataset-comparison.md) from the

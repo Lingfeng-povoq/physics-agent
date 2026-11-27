@@ -14,6 +14,7 @@ A reproducible NNPDF research executor for an external agent harness.
 | 单独运行有限区间矩任务 | [`physics-agent moments`](docs/pdf-moments.md) | LHAPDF 光子矩和总动量回归。独立任务配置可指定收敛、截断和尾部检查 |
 | 质子–质子部分子亮度 | [`LHAPDFEnsemble.luminosity`](docs/pdf-luminosity.md) | 真实 gg、五味 qqbar、带权和非对称用例。含等价 validphys 原生核、独立积分、三种归一化及同集能量比 |
 | 单数据集数据—理论比较 | [`prepare_nnpdf_dataset`、`compare_nnpdf_dataset`](docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset) | theory 200、legacy FK，含 W+jet、HERA 的数据中心比较及 BCDMS 的固定 `t0` 子集 |
+| 原始实验数据接入 | [发布表转换与局部 CommonData](docs/commondata-ingestion.md) | H1+ZEUS 920 GeV 质子束的 NC e⁺p 约化截面，逐行绑定 PineAPPL FK，验证固定 t0 协方差和完整成员 χ² |
 | 多注册数据集联合比较 | [`compare_nnpdf_datasets`](docs/dataset-comparison.md#compare-registered-datasets-jointly) · [研究示例](examples/joint-dataset-comparison.md) | 原生联合实验协方差。双靶简单 PineAPPL DIS、固定 `t0`、replica 与对称 Hessian 真实调用 |
 | PDF + alpha_s 复合误差 | [原生 bundle 与分量核验](docs/pdf-alpha-s.md) | NNPDF3.1 NNLO 的 replicas+as，成员级运行 alpha_s、逐点 PDF／亮度分量和合成误差 |
 | MC／Hessian 表示转换 | [原生 runcard 与回读核验](docs/pdf-representation.md) | 真实 MC 压缩、对称与成对 Hessian 转 MC，固定种子，逐成员点值及 SLAC DIS FK |

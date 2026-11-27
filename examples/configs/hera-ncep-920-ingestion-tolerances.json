@@ -1,0 +1,12 @@
+{
+  "source_values_exact_decimal": true,
+  "commondata_abs_error_rtol": 1e-7,
+  "commondata_abs_error_atol": 1e-13,
+  "native_prediction_rtol": 2e-13,
+  "native_prediction_atol": 2e-14,
+  "covariance_rtol": 2e-7,
+  "covariance_atol": 5e-13,
+  "chi2_rtol": 2e-7,
+  "chi2_atol": 2e-8,
+  "rationale": "Require exact PDF-independent decimal central and kinematic values. The installed CommonData formatter can write 8 significant digits for small absolute errors. Relative error tolerances accommodate their products and SPD solves, with absolute tolerances for near cancellations. Identical native FK, cuts and member grids should agree to binary64 roundoff."
+}
