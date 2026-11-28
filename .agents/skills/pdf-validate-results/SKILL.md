@@ -20,6 +20,8 @@ For [Future Tests](../../../docs/pdf-future-tests.md), match fit runcards to act
 
 For [inconsistent closure](../../../docs/pdf-inconsistent-closure.md), replay export and pseudodata from source uncertainties. Check a common outer draw, paired split axes and the actual fitting/sampling matrices before interpreting estimates. One outer experiment supports conditional diagnostics.
 
+For [LUX/QED](../../../docs/pdf-qed-fitting.md), use a full flavor contraction to check backward photon evolution. Check constrained momentum, continuous grid moments and extrapolated tail probes separately. Inspect FK channels and node/off-node results before interpreting photon sensitivity.
+
 On failure, identify the responsible input/method and repair/recompute the affected part within authorization. Check joint point IDs and native error labels when a registered comparison rejects inputs. Preserve previous attempts. Never loosen a frozen criterion merely to pass; a changed physical question is a new study.
 
 Deliver the relevant check, outcome, evidence and limitations. Stop once the requested claim is adequately supported. Do not count an unrun check or a successful script exit as a scientific pass.

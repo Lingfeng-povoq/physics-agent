@@ -27,6 +27,8 @@ For a [Future Test](../../../docs/pdf-future-tests.md), use the same experimenta
 
 For [inconsistent closure](../../../docs/pdf-inconsistent-closure.md), distinguish the generation, replica sampling, fitting and common evaluation matrices. Apply the scale to selected signed modes. Compute bias and closure variance from weight-based predictions in the same metric, and report the sample spread separately.
 
+For [QED fits](../../../docs/pdf-qed-fitting.md), include the photon and all explicit evolved flavors in total momentum. Keep training-member and released-member identities explicit when computing spreads. The photon error from one iteration with additional errors disabled gives a conditional finite-member diagnostic.
+
 For [external theory covariance](../../../docs/pdf-theory-covariance.md), keep the experimental and theory terms separate and check point axes, independence assumptions and the fitting/sampling routes. Compare identical residuals before interpreting changes in fitted predictions.
 
 For a [converted publication table](../../../docs/commondata-ingestion.md), replay the experimental matrix from the original errors with the declared treatment and fixed reference. Signed percent modes become absolute source shifts. Preserve the published source identity when a named mode may correlate with another measurement.

@@ -26,6 +26,7 @@ A reproducible NNPDF research executor for an external agent harness.
 | 外部理论协方差 | [原生 fitting/sampling、共同评价](docs/pdf-theory-covariance.md) | SLAC 质子和氘核数据，加／不加发布氘核误差的配对实验，以及独立矩阵、伪数据和权重复算 |
 | 原生超参数扫描与过拟合诊断 | [两折 hyperopt、选定训练和 R_O](docs/pdf-hyperopt.md) | HERA DIS 的原生目标复算、postfit 成员验证交叉矩阵及固定种子的重采样 |
 | 小型真实数据两轮拟合 | [NativeFit、原生迭代与共同评价](docs/pdf-fit-iteration.md) | HERA 318 GeV 两种束电荷的中性流 DIS。保留种子、权重、原生 veto、协方差、预测和比较报告 |
+| 原生 QED 拟合与一次 LUX 迭代 | [FiatLux、EKO 与回读](docs/pdf-qed-fitting.md) | 成员级光子输入、含光子动量归一化、真实数据拟合和 QCD+QED 网格 |
 | 原生 PDF 拟合 | [`NativeFit`](docs/pdf-fitting.md#python-entry-point) · [HERA Level-0](docs/pdf-fitting.md#level-0-evidence) | 已运行 NNPDF 原生准备、n3fit、EKO 导出、postfit 及 Level-0 数值核验 |
 | 不一致 closure 与误差模型诊断 | [原生误差缩放和配对 Level-2](docs/pdf-inconsistent-closure.md) | 双通道 HERA、同一个外层伪实验、两侧原生拟合及共同协方差评价 |
 | Noisy closure 统计 | [`closure_diagnostics`](docs/pdf-closure.md#array-interface) · [HERA Level-1/2 示例](examples/closure-hera) | 共同固定协方差下的偏差、方差、`Δχ²`，并复核生成抽样、划分和通过原生 veto 的成员 |

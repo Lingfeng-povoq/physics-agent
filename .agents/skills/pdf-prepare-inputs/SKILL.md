@@ -18,6 +18,8 @@ For a publication table, use the [CommonData ingestion route](../../../docs/comm
 
 For [inconsistent closure](../../../docs/pdf-inconsistent-closure.md), resolve selection by uncertainty treatment and label. Preserve signed modes and shared names across measurements, then verify the exported files and actual native readback against the requested scaling.
 
+For [LUX/QED resources](../../../docs/pdf-qed-fitting.md), verify selected cache filenames and source-PDF identities by member. Bind F2, FL, couplings, precision and each EKO to its actual scale and flavor axes, then record gamma versus xgamma at each interface.
+
 For conversions, verify units, axes and representative source values. For [PDF representation conversions](../../../docs/pdf-representation.md), also verify CL and member 0 before registering a distinct output identity. Do not invent missing correlations, flavours or uncertainty members. A central-value evaluator is not an uncertainty ensemble or a fitting backend.
 
 For an [alpha_s bundle](../../../docs/pdf-alpha-s.md), confirm the variation releases, member-level alpha_s tables and effective running at the relevant scales.

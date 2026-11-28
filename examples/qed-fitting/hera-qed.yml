@@ -1,0 +1,144 @@
+added_filter_rules:
+- process_type: POS_XPDF
+  rule: x > 0.1
+datacuts:
+  q2min: 3.49
+  t0pdfset: NNPDF40_nnlo_as_01180_qed
+  w2min: 12.5
+  use_t0: true
+dataset_inputs:
+- dataset: HERA_NC_318GEV_EM-SIGMARED
+  frac: 0.75
+- dataset: HERA_NC_318GEV_EP-SIGMARED
+  frac: 0.75
+debug: true
+debug_options:
+  log_level: info
+  print_logs: false
+  printeach: 100
+  timer: false
+description: Single-iteration NNLO QCD+QED HERA NC fit with a frozen native FiatLux
+  photon
+diagonal_basis: false
+fitting:
+  basis:
+  - fl: sng
+    largex:
+    - 1.47
+    - 2.7
+    smallx:
+    - 1.05
+    - 1.19
+    trainable: false
+  - fl: g
+    largex:
+    - 0.11
+    - 5.87
+    smallx:
+    - 0.94
+    - 1.25
+    trainable: false
+  - fl: v
+    largex:
+    - 1.15
+    - 2.76
+    smallx:
+    - 0.54
+    - 0.75
+    trainable: false
+  - fl: v3
+    largex:
+    - 1.35
+    - 3.08
+    smallx:
+    - 0.21
+    - 0.57
+  - fl: v8
+    largex:
+    - 0.77
+    - 3.56
+    smallx:
+    - 0.52
+    - 0.76
+    trainable: true
+  - fl: t3
+    largex:
+    - 1.74
+    - 3.39
+    smallx:
+    - -0.37
+    - 1.0
+  - fl: t8
+    largex:
+    - 1.45
+    - 3.03
+    smallx:
+    - 0.56
+    - 1.0
+  - fl: cp
+    largex:
+    - 1.83
+    - 6.7
+    smallx:
+    - 0.12
+    - 1.19
+  fitbasis: NN31IC
+  savepseudodata: true
+genrep: true
+impose_sumrule: ALL
+integrability:
+  integdatasets:
+  - dataset: NNPDF_INTEG_3GEV_XT3
+    maxlambda: 100.0
+  - dataset: NNPDF_INTEG_3GEV_XT8
+    maxlambda: 100.0
+maxcores: 1
+mcseed: 440423
+nnseed: 440422
+parameters:
+  activation_per_layer:
+  - sigmoid
+  - sigmoid
+  - linear
+  dropout: 0.0
+  epochs: 2000
+  initializer: glorot_normal
+  layer_type: dense
+  nodes_per_layer:
+  - 20
+  - 12
+  - 8
+  optimizer:
+    clipnorm: 1.0
+    learning_rate: 0.015
+    optimizer_name: RMSprop
+  positivity:
+    initial: null
+    multiplier: 1.05
+    threshold: 1.0e-05
+  stopping_patience: 0.3
+  threshold_chi2: 5.0
+positivity:
+  posdatasets:
+  - dataset: NNPDF_POS_2P24GEV_F2U
+    maxlambda: 1000000.0
+  - dataset: NNPDF_POS_2P24GEV_FLL
+    maxlambda: 1000000.0
+  - dataset: NNPDF_POS_2P24GEV_XGL
+    maxlambda: 1000000.0
+same_trvl_per_replica: false
+save: weights.weights.h5
+theory:
+  theoryid: 40000100
+  t0theoryid: 40000100
+trvlseed: 440421
+use_t0_sampling: true
+separate_multiplicative: false
+resample_negative_pseudodata: false
+use_t0: true
+fiatlux:
+  luxset: NNPDF40_nnlo_as_01180_qcd
+  additional_errors: false
+  eps_base: 1.0e-05
+  luxseed: 470101
+  compute_in_setupfit: false

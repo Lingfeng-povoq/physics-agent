@@ -19,6 +19,8 @@ For reweighting, check weight concentration and the defined effective ensemble s
 
 For a [controlled inconsistent closure](../../../docs/pdf-inconsistent-closure.md), validate native filtering and the actual training and sampling routes before the paired batch. Preserve original replica IDs, stop records and vetoes.
 
+For a [native QED fit](../../../docs/pdf-qed-fitting.md), pass the verified photon into n3fit and saved-weight recovery. Check photon-aware momentum normalization and preserve the chain from postfit member through training member to the LUX source and cache.
+
 For [native fit iteration](../../../docs/pdf-fit-iteration.md), preserve both cards and original member identities, check the changed t0, preprocessing and seeds, and compare on the same experimental data and one fixed covariance.
 
 For [native hyperopt and R_O](../../../docs/pdf-hyperopt.md), keep dataset folds and early-stopping masks explicit, verify the native ranking terms and postfit-to-training replica mapping, and replay the validation diagonal before interpreting the cross scores.
