@@ -17,6 +17,8 @@ Prepare actual data, theory and prior/evolution resources. For [fixed-boundary Q
 
 For reweighting, check weight concentration and the defined effective ensemble size; resampling cannot restore lost prior support. For profiling, check pulls and response validity. For a fit, check training/validation, constraints, accepted replicas, evolution and postselection. Use the native checkpoint mechanism only when it exists.
 
+For a [controlled inconsistent closure](../../../docs/pdf-inconsistent-closure.md), validate native filtering and the actual training and sampling routes before the paired batch. Preserve original replica IDs, stop records and vetoes.
+
 For [native fit iteration](../../../docs/pdf-fit-iteration.md), preserve both cards and original member identities, check the changed t0, preprocessing and seeds, and compare on the same experimental data and one fixed covariance.
 
 For [native hyperopt and R_O](../../../docs/pdf-hyperopt.md), keep dataset folds and early-stopping masks explicit, verify the native ranking terms and postfit-to-training replica mapping, and replay the validation diagonal before interpreting the cross scores.

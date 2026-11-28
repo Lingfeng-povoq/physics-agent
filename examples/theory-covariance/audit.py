@@ -155,7 +155,8 @@ def saved_group(run, replica, axis, legacy, study, real, target_cov):
         np.testing.assert_allclose(precision @ c,np.eye(len(c)),rtol=1e-11,atol=1e-11)
     seed = int(np.random.RandomState(study["seeds"]["mcseed"]).randint(2**31,size=replica)[-1])
     seed += int(hashlib.sha256("-".join(legacy).encode()).hexdigest(),16)%10**8
-    trseed = int(np.random.RandomState(study["seeds"]["trvlseed"]).randint(2**31))
+    trvl_draws = 1 if study.get("same_trvl_per_replica", True) else replica
+    trseed = int(np.random.RandomState(study["seeds"]["trvlseed"]).randint(2**31,size=trvl_draws)[-1])
     trseed += int(hashlib.sha256(group.encode()).hexdigest(),16)%10**8
     rng = np.random.default_rng(trseed)
     planned = []

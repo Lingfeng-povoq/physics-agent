@@ -32,6 +32,7 @@ contains a runnable example, input contract, output and scientific checks.
 | Native hyperopt and overfit diagnostic | [Dataset folds, selected run and R_O](../../docs/pdf-hyperopt.md) | Verified native objective and postfit cross-score replay on a small HERA ensemble |
 | Real-data fit and native t0/preprocessing iteration | [Two-round DIS example](../../docs/pdf-fit-iteration.md) | Prepared experimental data, independent saved-weight scores, a fixed comparison covariance and native report |
 | Native PDF fit | [`NativeFit`](../../docs/pdf-fitting.md#python-entry-point) · [Level-0 example](../../examples/level0-hera) | Native preparation, n3fit replicas, EKO export, postfit and observable recovery within one DIS channel |
+| Controlled inconsistent closure | [Native scaled uncertainties and paired Level-2 fits](../../docs/pdf-inconsistent-closure.md) | One fixed outer draw, native export/readback, distinct generation, sampling and fitting matrices |
 | Noisy closure and statistics | [`closure_diagnostics`](../../docs/pdf-closure.md#array-interface) · [Level-1/2 example](../../examples/closure-hera) | Native pseudodata and fit plus independent arithmetic on stored arrays, conditional on one outer experiment |
 | Method selection for PDF inference | [inference methods](inference-methods.md) and installed native workflows | Likelihood, update validity, fit and coverage design |
 

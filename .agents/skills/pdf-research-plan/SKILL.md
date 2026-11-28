@@ -22,6 +22,8 @@ description: "Choose the scientific method and necessary steps for a new parton-
 
 For a [Future Test](../../../docs/pdf-future-tests.md), resolve and check released fit archives before proposing new training. Prove experimental holdout by normalized dataset and actual cut identities. Fix the held-out units, evaluation point axis, common covariance, ensemble members and numerical checks before scoring.
 
+For a [controlled inconsistent closure](../../../docs/pdf-inconsistent-closure.md), fix the generating law, outer draw, uncertainty sources and amplitude scales before training. Use a matched consistent fit and one evaluation covariance for both arms.
+
 A data-impact question may need predictions before and after an update. A fit feeds later predictions. Reuse matching evidence and revisit dependent work when assumptions change.
 
 If execution is requested, continue through the necessary steps within existing authorization. Do not stop at a plan or substitute a familiar benchmark. Finish with the requested result or a concrete unresolved dependency.

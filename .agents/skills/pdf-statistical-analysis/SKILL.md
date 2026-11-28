@@ -25,6 +25,8 @@ Propagate ratios and nonlinear observables member by member within a verified co
 
 For a [Future Test](../../../docs/pdf-future-tests.md), use the same experimental matrix for both fits. In validphys 4.1.6, the MC PDF contribution is the full sample covariance across the error replicas (`ddof=1`), with member 0 as the native score centre. Save the replica-mean score separately and keep finite-member diagnostics outside the primary ensemble.
 
+For [inconsistent closure](../../../docs/pdf-inconsistent-closure.md), distinguish the generation, replica sampling, fitting and common evaluation matrices. Apply the scale to selected signed modes. Compute bias and closure variance from weight-based predictions in the same metric, and report the sample spread separately.
+
 For [external theory covariance](../../../docs/pdf-theory-covariance.md), keep the experimental and theory terms separate and check point axes, independence assumptions and the fitting/sampling routes. Compare identical residuals before interpreting changes in fitted predictions.
 
 For a [converted publication table](../../../docs/commondata-ingestion.md), replay the experimental matrix from the original errors with the declared treatment and fixed reference. Signed percent modes become absolute source shifts. Preserve the published source identity when a named mode may correlate with another measurement.

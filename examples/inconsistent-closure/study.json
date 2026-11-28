@@ -1,0 +1,85 @@
+{
+  "names": {
+    "control": "pa46b_hera_control",
+    "underestimated": "pa46b_hera_underestimated"
+  },
+  "replicas": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "postfit": {
+    "minimum": 2,
+    "chi2_nsigma": 4.0,
+    "arclength_nsigma": 4.0,
+    "integrability": 0.5
+  },
+  "lambda": {
+    "control": 1.0,
+    "underestimated": 0.5
+  },
+  "selector": {
+    "treatment_names": [
+      "MULT"
+    ],
+    "names_uncertainties": [
+      "CORR",
+      "SPECIAL"
+    ],
+    "inconsistent_datasets": [
+      "HERA_NC_318GEV_EP-SIGMARED"
+    ]
+  },
+  "filterseed": 25401,
+  "seeds": {
+    "trvlseed": 440421,
+    "nnseed": 440422,
+    "mcseed": 440423
+  },
+  "theoryid": 40000001,
+  "fakepdf": "NNPDF40_nlo_as_01180",
+  "datasets": [
+    "HERA_NC_318GEV_EM-SIGMARED",
+    "HERA_NC_318GEV_EP-SIGMARED"
+  ],
+  "expected_counts": [
+    159,
+    377
+  ],
+  "matrix_reference": "C_gen at common T0",
+  "tolerances": {
+    "matrix_atol": 5e-13,
+    "matrix_rtol": 1e-10,
+    "pseudodata_atol": 2e-12,
+    "loss_atol": 5e-05,
+    "loss_rtol": 0.0002,
+    "grid_atol": 3e-06,
+    "grid_rtol": 3e-06,
+    "diagnostics_atol": 1e-09
+  },
+  "permutation_seed": 4602,
+  "base_runcard_sha256": "aeace838c45f6317419302c57ea06079ac1c0d35c5478c2300366821ccfc5ff1",
+  "resources": {
+    "rss_KiB": 2097152,
+    "as_KiB": 4194304,
+    "workers": 1,
+    "threads": 1
+  }
+}

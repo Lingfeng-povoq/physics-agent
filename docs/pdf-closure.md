@@ -9,6 +9,9 @@ independent MC draws conditional on that same central vector. The case
 keeps every native veto pass. Its requested statistical sample has at
 least 20 accepted replicas.
 
+For a paired analysis of misestimated experimental uncertainties, use the
+[controlled inconsistent closure example](pdf-inconsistent-closure.md).
+
 ## Pseudodata and covariance
 
 The case reads actual NNPDF 4.1.6 providers. For vectors of full data,
