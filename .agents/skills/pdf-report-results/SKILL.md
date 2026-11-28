@@ -15,6 +15,8 @@ Lead with the physical answer, then quantify it from actual evidence:
 - For comparisons, covariance and fit participation; for updates/fits, prior/method, diagnostics and supported inference.
 - Physical mechanism where supported, completed checks, important limitations and reproducible paths/references.
 
+For a [Future Test](../../../docs/pdf-future-tests.md), report training membership, any shared prior methodological choices and the exact evaluation point count. Quantify the centre shift at fixed experimental covariance and the effect of adding PDF covariance at fixed centre. Report the replica spread and finite-member sensitivity in the declared units.
+
 Do not convert a chi-squared difference into significance without a justified sampling model. A narrower PDF band alone does not establish a better global fit. Separate measured numerical results, physical interpretation and proposed research.
 
 Use the user's language and requested detail. Include useful figures/tables only, with consistent axes, units and captions. Preserve original output files; write a distinct report if needed.

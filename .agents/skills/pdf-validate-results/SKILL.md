@@ -16,6 +16,8 @@ Check existing tool diagnostics and reuse verified evidence when dependencies ma
 
 For [publication ingestion](../../../docs/commondata-ingestion.md), compare all source rows and error roles, then check the resolved data files, retained IDs, FK point coordinates and normalization. Exercise a simultaneous permutation and an incorrect point identity. Fix tolerances before inspecting the comparison and report any material mismatch between releases.
 
+For [Future Tests](../../../docs/pdf-future-tests.md), match fit runcards to actual selection artifacts and check dataset aliases, published member IDs and theory settings. Rebuild the PDF covariance explicitly from centred errors, verify ranks and both experimental and total scores independently, and test point permutations.
+
 On failure, identify the responsible input/method and repair/recompute the affected part within authorization. Check joint point IDs and native error labels when a registered comparison rejects inputs. Preserve previous attempts. Never loosen a frozen criterion merely to pass; a changed physical question is a new study.
 
 Deliver the relevant check, outcome, evidence and limitations. Stop once the requested claim is adequately supported. Do not count an unrun check or a successful script exit as a scientific pass.

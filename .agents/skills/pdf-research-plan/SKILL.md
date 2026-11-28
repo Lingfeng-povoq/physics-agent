@@ -20,6 +20,8 @@ description: "Choose the scientific method and necessary steps for a new parton-
 | Physical interpretation | pdf-report-results |
 | Interrupted execution only | pdf-recover-run |
 
+For a [Future Test](../../../docs/pdf-future-tests.md), resolve and check released fit archives before proposing new training. Prove experimental holdout by normalized dataset and actual cut identities. Fix the held-out units, evaluation point axis, common covariance, ensemble members and numerical checks before scoring.
+
 A data-impact question may need predictions before and after an update. A fit feeds later predictions. Reuse matching evidence and revisit dependent work when assumptions change.
 
 If execution is requested, continue through the necessary steps within existing authorization. Do not stop at a plan or substitute a familiar benchmark. Finish with the requested result or a concrete unresolved dependency.

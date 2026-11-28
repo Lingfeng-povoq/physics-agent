@@ -23,6 +23,8 @@ Preserve actual member IDs. Distinguish member 0, replica mean, variance normali
 
 Propagate ratios and nonlinear observables member by member within a verified common ensemble. Equal numbers across independent fits do not establish correlations. Keep signed values and denominator diagnostics; undefined members preclude a complete summary. A long-tailed finite ratio need not have a useful Gaussian interpretation.
 
+For a [Future Test](../../../docs/pdf-future-tests.md), use the same experimental matrix for both fits. In validphys 4.1.6, the MC PDF contribution is the full sample covariance across the error replicas (`ddof=1`), with member 0 as the native score centre. Save the replica-mean score separately and keep finite-member diagnostics outside the primary ensemble.
+
 For [external theory covariance](../../../docs/pdf-theory-covariance.md), keep the experimental and theory terms separate and check point axes, independence assumptions and the fitting/sampling routes. Compare identical residuals before interpreting changes in fitted predictions.
 
 For a [converted publication table](../../../docs/commondata-ingestion.md), replay the experimental matrix from the original errors with the declared treatment and fixed reference. Signed percent modes become absolute source shifts. Preserve the published source identity when a named mode may correlate with another measurement.

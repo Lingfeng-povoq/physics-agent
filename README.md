@@ -22,6 +22,7 @@ A reproducible NNPDF research executor for an external agent harness.
 | 一步 Bayesian replica 重加权 | [`ReplicaPosterior.from_dataset_comparison`](docs/pdf-reweighting.md#python-core) | 与 validphys 的全部 replica 权重对照通过。固定伪数据更新验证预测、点值比和亮度的加权统计 |
 | 固定协方差的线性 Hessian profiling | [`profile_dataset`](docs/pdf-profiling.md) | 已验证对称 Hessian 真网格卷积、单位高斯合成更新和推导量传播，成对响应有解析测试 |
 | 固定边界 QCD 演化与阈值匹配 | [`prepare_operator`、`apply_operator`](docs/pdf-evolution.md#calculate-and-apply) · [验证入口](docs/pdf-evolution.md#verification-routes) | EKO 0.15.8 的 Les Houches 对照、阈值往返诊断、发布网格 101 成员传播 |
+| 回溯性 Future Test | [官方子集拟合与原生 PDF 协方差](docs/pdf-future-tests.md) | PreHera 与 PreLHC 在同一 HERA NC 点轴上的实验和总协方差比较，完整成员及独立复算 |
 | 外部理论协方差 | [原生 fitting/sampling、共同评价](docs/pdf-theory-covariance.md) | SLAC 质子和氘核数据，加／不加发布氘核误差的配对实验，以及独立矩阵、伪数据和权重复算 |
 | 原生超参数扫描与过拟合诊断 | [两折 hyperopt、选定训练和 R_O](docs/pdf-hyperopt.md) | HERA DIS 的原生目标复算、postfit 成员验证交叉矩阵及固定种子的重采样 |
 | 小型真实数据两轮拟合 | [NativeFit、原生迭代与共同评价](docs/pdf-fit-iteration.md) | HERA 318 GeV 两种束电荷的中性流 DIS。保留种子、权重、原生 veto、协方差、预测和比较报告 |

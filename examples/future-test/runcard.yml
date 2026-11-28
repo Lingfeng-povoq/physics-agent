@@ -1,0 +1,64 @@
+meta:
+  title: NNPDF PreHera vs PreLHC on HERA NC positron–proton DIS
+  author: PDF Agent
+  keywords: [Future Test, HERA, retained DIS points]
+
+theoryid: 200
+dataset_input:
+  dataset: HERA_NC_318GEV_EP-SIGMARED
+  variant: legacy
+  cfac: []
+  frac: 1.0
+  weight: 1.0
+fit: 210219-n3fit-FD04
+use_cuts: fromfit
+use_t0: false
+use_pdferr: true
+
+fits:
+  past: {id: 210219-n3fit-FD17, label: PreHera}
+  future: {id: 210219-n3fit-FD04, label: PreLHC}
+
+template_text: |
+  # One-channel retrospective Future Test
+
+  The archived PreHera fit excluded HERA. PreLHC included this channel and also
+  other HERA and Tevatron measurements. The common selection is the exact
+  PreLHC archived mask. The prefit tuning and preprocessing were shared across
+  the two releases. See the accompanying training-membership record.
+
+  ## Native comparison
+
+  {@ future_scores @}
+
+  Both scores use the released member-0 prediction. The former uses the
+  data-centred experimental covariance. The latter also includes the full
+  sample covariance of observable predictions over all released error
+  members (N−1), excluding member 0. The increase in covariance changes
+  the metric, while the Past–Future comparison at fixed experimental
+  covariance changes the prediction.
+
+  {@ future_spectra @}
+
+  ## Data and PDF predictions
+
+  {@ future_predictions_plot @}
+
+  The lines show member 0. The bands use the square root of the diagonal of
+  the sample covariance, and experiment bars use the marginal experimental
+  errors. The chi-squared calculation uses the full matrices.
+
+  ## Kinematic coverage
+
+  {@ future_coverage_plot @}
+
+  ## Finite member diagnostic
+
+  {@ future_finite_members @}
+
+  The two ordered disjoint halves of each ensemble are used only here.
+  Sample covariance is estimated independently in each half while the main
+  member-0 prediction and the experimental matrix are held fixed.
+
+actions_:
+  - report(main=True)
