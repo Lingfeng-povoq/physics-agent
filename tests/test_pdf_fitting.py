@@ -74,3 +74,23 @@ def test_fit_records_failed_attempt_and_guards_runcard(tmp_path):
     run.card.write_text("theory: {theoryid: 8}\n")
     with pytest.raises(RuntimeError, match="frozen runcard changed"):
         run.prepare()
+
+
+def test_fit_explicit_operator_and_offline_preparation(tmp_path):
+    commands = []
+
+    def capture(argv, **kwargs):
+        commands.append(argv)
+        return native_check(argv, **kwargs)
+
+    run = make_fit(tmp_path, launcher=capture)
+    run.prepare(download_eko=False)
+    run.train(1)
+    run.train(2)
+    with pytest.raises(ValueError, match="require an explicit EKO"):
+        run.evolve([1, 2], polarized=True)
+    operator = tmp_path / "verified-operator.tar"
+    operator.touch()
+    run.evolve([1, 2], operator=operator)
+    assert "--no-eko-download" in commands[0]
+    assert commands[-1][-2:] == ["--load", str(operator)]

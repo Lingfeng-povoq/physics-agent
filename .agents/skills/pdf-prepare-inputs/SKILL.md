@@ -14,6 +14,8 @@ Prepare only what the selected calculation consumes:
 
 Use local assets first; fetch from official or authorized sources only within the task's policy. Use native metadata/loaders and the existing [tool routes](../../../skills/references/execution.md) for provenance and range/axis checks. A local installed library is not proof that the required grids or FK tables exist.
 
+For [polarized fits](../../../docs/pdf-polarized-fitting.md), match each FK operand, target and correction to its cut data. Resolve the polarized t0 and both unpolarized boundary roles explicitly. Verify the published EKO polarization flag and axes.
+
 For a publication table, use the [CommonData ingestion route](../../../docs/commondata-ingestion.md). Pin original bytes and source version, declare every error column's role and preserve publication row IDs through cuts. Write a project-local overlay, verify the provider's actual paths and hashes, and bind the published observable and kinematics to the FK rather than relying on a row count.
 
 For [inconsistent closure](../../../docs/pdf-inconsistent-closure.md), resolve selection by uncertainty treatment and label. Preserve signed modes and shared names across measurements, then verify the exported files and actual native readback against the requested scaling.

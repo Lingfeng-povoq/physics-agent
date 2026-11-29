@@ -15,6 +15,8 @@ Check prior data participation, overlap and correlations. Do not count the same 
 
 Prepare actual data, theory and prior/evolution resources. For [fixed-boundary QCD evolution](../../../docs/pdf-evolution.md), use native EKO cards with explicit (Q, nf), matching and member identity. For a native fit or [closure](../../../docs/pdf-closure.md), use [`NativeFit`](../../../docs/pdf-fitting.md) and retain the native preparation, training, evolution and postfit records. Record basis, constraints, preprocessing, pseudodata, split, seeds, optimizer/stopping and selection. For an update, record likelihood, normalized weights or eigenvector coordinates and assumptions. Run a small meaningful diagnostic before production; preserve pilot/final distinction and failed replicas.
 
+For a [polarized fit](../../../docs/pdf-polarized-fitting.md), use the native polarized basis, TSR and signed data. Recover the original member seed with saved weights and register the fixed unpolarized boundary before prediction.
+
 For reweighting, check weight concentration and the defined effective ensemble size; resampling cannot restore lost prior support. For profiling, check pulls and response validity. For a fit, check training/validation, constraints, accepted replicas, evolution and postselection. Use the native checkpoint mechanism only when it exists.
 
 For a [controlled inconsistent closure](../../../docs/pdf-inconsistent-closure.md), validate native filtering and the actual training and sampling routes before the paired batch. Preserve original replica IDs, stop records and vetoes.

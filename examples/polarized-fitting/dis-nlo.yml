@@ -1,0 +1,137 @@
+description: 4.7b compact polarized DIS NLO diagnostic
+dataset_inputs:
+- dataset: HERMES_NC_7GEV_EP_G1
+  frac: 0.6
+  cfac:
+  - NRM
+- dataset: HERMES_NC_7GEV_ED_G1
+  frac: 0.6
+  cfac:
+  - NRM
+- dataset: E155_NC_9GEV_EP_G1F1RATIO
+  frac: 0.6
+  cfac: []
+- dataset: E155_NC_9GEV_EN_G1F1RATIO
+  frac: 0.6
+  cfac: []
+datacuts:
+  t0pdfset: NNPDFpol11_100
+  unpolarized_bc: NNPDF40_nlo_pch_as_01180
+  q2min: 1.0
+  w2min: 4.0
+positivity_bound:
+  unpolarized_bc: NNPDF40_nlo_pch_as_01180
+  n_std: 1.0
+theory:
+  theoryid: 41100010
+trvlseed: 14613416
+nnseed: 1865683875
+mcseed: 746898422
+save: weights.weights.h5
+genrep: true
+diagonal_basis: false
+parameters:
+  nodes_per_layer:
+  - 25
+  - 20
+  - 6
+  activation_per_layer:
+  - tanh
+  - tanh
+  - linear
+  initializer: glorot_normal
+  optimizer:
+    clipnorm: 6.073e-06
+    learning_rate: 0.002621
+    optimizer_name: Nadam
+  epochs: 6000
+  positivity:
+    initial: 1
+    multiplier: null
+    threshold: 1e-7
+  integrability:
+    initial: 1
+    multiplier: null
+    threshold: 1e-2
+  stopping_patience: 0.1
+  layer_type: dense
+  dropout: 0.0
+  threshold_chi2: 3.5
+fitting:
+  fitbasis: POLARIZED_EVOL_CMP
+  sum_rules: TSR
+  basis:
+  - fl: sng
+    trainable: false
+    smallx:
+    - 1.094
+    - 1.118
+    largex:
+    - 1.46
+    - 3.003
+  - fl: g
+    trainable: false
+    smallx:
+    - 0.8189
+    - 1.844
+    largex:
+    - 2.591
+    - 5.697
+  - fl: t3
+    trainable: false
+    smallx:
+    - -0.4401
+    - 0.9163
+    largex:
+    - 1.773
+    - 3.333
+  - fl: t8
+    trainable: false
+    smallx:
+    - 0.5852
+    - 0.8537
+    largex:
+    - 1.533
+    - 3.436
+  - fl: v
+    trainable: false
+    smallx:
+    - 0.472
+    - 0.9576
+    largex:
+    - 1.571
+    - 3.559
+  - fl: v3
+    trainable: false
+    smallx:
+    - 0.07483
+    - 0.9501
+    largex:
+    - 1.514
+    - 3.467
+positivity:
+  posdatasets:
+  - dataset: NNPDF_POS_2P24GEV_XGL-POLARIZED
+    maxlambda: 1e8
+  - dataset: NNPDF_POS_2P24GEV_XDQ-POLARIZED
+    maxlambda: 1e8
+  - dataset: NNPDF_POS_2P24GEV_XDB-POLARIZED
+    maxlambda: 1e8
+  - dataset: NNPDF_POS_2P24GEV_XUQ-POLARIZED
+    maxlambda: 1e8
+  - dataset: NNPDF_POS_2P24GEV_XUB-POLARIZED
+    maxlambda: 1e8
+  - dataset: NNPDF_POS_2P24GEV_XSQSUM-POLARIZED
+    maxlambda: 1e8
+integrability:
+  integdatasets:
+  - dataset: NNPDF_INTEG_1GEV_XGL-POLARIZED
+    maxlambda: 1e2
+  - dataset: NNPDF_INTEG_1GEV_XSIGMA-POLARIZED
+    maxlambda: 1e2
+  - dataset: NNPDF_INTEG_1GEV_XV-POLARIZED
+    maxlambda: 1e2
+  - dataset: NNPDF_INTEG_1GEV_XV3-POLARIZED
+    maxlambda: 1e2
+debug: false
+maxcores: 1

@@ -104,11 +104,13 @@ class NativeFit:
                                     outputs=[str(path.relative_to(self.root)) for path in resolved]))
         return record
 
-    def prepare(self):
+    def prepare(self, *, download_eko=True):
         """Freeze native filtered commondata, FK hashes and the fitting covariance."""
-        return self._run("prepare", [
-            "vp-setupfit", "--no-net", "--no-parallel", "-o", self.output, self.card,
-        ], [self.output / "md5", self.output / "tables/*fitting_covmat_table.csv"],
+        command = ["vp-setupfit", "--no-net", "--no-parallel"]
+        if not download_eko:
+            command.append("--no-eko-download")
+        return self._run("prepare", [*command, "-o", self.output, self.card],
+            [self.output / "md5", self.output / "tables/*fitting_covmat_table.csv"],
             verify_absent=[self.output])
 
     def replica_path(self, replica):
@@ -125,7 +127,7 @@ class NativeFit:
         ], [directory / f"{name}.json", directory / f"{name}.exportgrid"],
             requires=["prepare"], verify_absent=[directory])
 
-    def evolve(self, replicas):
+    def evolve(self, replicas, *, operator=None, polarized=None):
         """Apply the native theory's EKO operator and write the LHAPDF files."""
         replicas = tuple(replicas)
         if not replicas or len(set(replicas)) != len(replicas):
@@ -134,7 +136,19 @@ class NativeFit:
         directories = [self.replica_path(replica) for replica in replicas]
         grids = [directory / f"{name}.dat" for directory in directories]
         exports = [directory / f"{name}.exportgrid" for directory in directories]
-        return self._run("evolve", ["evolven3fit", "--no-net", "evolve", self.output],
+        command = ["evolven3fit", "--no-net", "evolve", self.output]
+        if operator is not None:
+            operator = Path(operator).resolve(strict=True)
+            if polarized is not None:
+                from eko.io import EKO
+
+                with EKO.read(operator) as eko:
+                    if eko.operator_card.configs.polarized != polarized:
+                        raise ValueError("EKO polarization differs from the requested evolution")
+            command.extend(["--load", operator])
+        elif polarized is not None:
+            raise ValueError("Polarization checks require an explicit EKO operator")
+        return self._run("evolve", command,
                          [self.output / "nnfit" / f"{name}.info", *grids],
                          requires=[f"train-{replica}" for replica in replicas],
                          verify_absent=grids, exportgrids=exports)

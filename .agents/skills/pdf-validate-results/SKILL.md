@@ -14,6 +14,8 @@ State the claim being checked and distinguish execution success, numerical accur
 
 Check existing tool diagnostics and reuse verified evidence when dependencies match. Read [tool routes](../../../skills/references/execution.md) and [physics conventions](../../../skills/references/physics-conventions.md) only as needed. A frozen registered benchmark retains its original complete checker/controller. A second command sharing the same convolution is not an independent perturbative calculation.
 
+For [polarized fitting](../../../docs/pdf-polarized-fitting.md), verify member TSR draws and first moments in dx, replay the shifted FK-basis positivity tensors and compare all-flavour EKO contractions and off-node predictions with LHAPDF.
+
 For [publication ingestion](../../../docs/commondata-ingestion.md), compare all source rows and error roles, then check the resolved data files, retained IDs, FK point coordinates and normalization. Exercise a simultaneous permutation and an incorrect point identity. Fix tolerances before inspecting the comparison and report any material mismatch between releases.
 
 For [Future Tests](../../../docs/pdf-future-tests.md), match fit runcards to actual selection artifacts and check dataset aliases, published member IDs and theory settings. Rebuild the PDF covariance explicitly from centred errors, verify ranks and both experimental and total scores independently, and test point permutations.

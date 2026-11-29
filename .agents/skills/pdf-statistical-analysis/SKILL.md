@@ -23,6 +23,8 @@ Preserve actual member IDs. Distinguish member 0, replica mean, variance normali
 
 Propagate ratios and nonlinear observables member by member within a verified common ensemble. Equal numbers across independent fits do not establish correlations. Keep signed values and denominator diagnostics; undefined members preclude a complete summary. A long-tailed finite ratio need not have a useful Gaussian interpretation.
 
+For [polarized DIS fits](../../../docs/pdf-polarized-fitting.md), use the polarized t0 prediction with its explicit boundary and preserve signed draws. Keep the fixed unshifted ratio denominator separate from the positivity tensor and compare chi-squared on the appropriate point masks.
+
 For a [Future Test](../../../docs/pdf-future-tests.md), use the same experimental matrix for both fits. In validphys 4.1.6, the MC PDF contribution is the full sample covariance across the error replicas (`ddof=1`), with member 0 as the native score centre. Save the replica-mean score separately and keep finite-member diagnostics outside the primary ensemble.
 
 For [inconsistent closure](../../../docs/pdf-inconsistent-closure.md), distinguish the generation, replica sampling, fitting and common evaluation matrices. Apply the scale to selected signed modes. Compute bias and closure variance from weight-based predictions in the same metric, and report the sample spread separately.
