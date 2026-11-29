@@ -1,4 +1,4 @@
-"""Run the polarized comparefits template without the small-ensemble spin ellipse."""
+"""Run the applicable 4.1.6 polarized comparefits actions for compact DIS fits."""
 
 from pathlib import Path
 import shutil
@@ -26,10 +26,21 @@ class SmallEnsembleCompareFit(CompareFitApp):
         template = self.templates / "report_pol.md"
         content = template.read_text()
         spin = "{@with SpinMoments@}\n{@pdfs plot_polarized_momentum@}\n{@endwith@}"
-        if content.count(spin) != 1:
-            raise ValueError("unexpected polarized comparefits template")
-        note = "The correlated-spin ellipse is omitted for this small-ensemble diagnostic."
-        template.write_text(content.replace(spin, note))
+        plots = (
+            "{@with matched_datasets_from_dataspecs@}\n"
+            "[Plots for {@dataset_name@}]({@dataset_report report@})\n"
+            "{@endwith@}"
+        )
+        replacements = {
+            spin: "The correlated-spin ellipse is omitted for this small-ensemble diagnostic.",
+            plots: ("The compact DIS plot metadata cannot render the native dataset subreports. "
+                    "See the [saved data comparison](../figures/dis-data-comparison.png)."),
+        }
+        for original, note in replacements.items():
+            if content.count(original) != 1:
+                raise ValueError("unexpected polarized comparefits template")
+            content = content.replace(original, note)
+        template.write_text(content)
         args["config_yml"] = self.templates / official.name
         return args
 
