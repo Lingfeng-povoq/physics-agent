@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
 import numpy as np
 
 
@@ -60,6 +61,9 @@ def make(analysis, publication, out):
             ax.axhline(0, color="0.65", linewidth=.75)
             ax.set(xscale="log", xlabel="$x$",
                    ylabel="$g_1/F_1$" if "RATIO" in name else "$g_1$", title=name)
+            ax.xaxis.set_major_locator(LogLocator(subs=(1, 2, 5), numticks=8))
+            ax.xaxis.set_major_formatter(FuncFormatter(lambda tick, _: f"{tick:g}"))
+            ax.xaxis.set_minor_formatter(NullFormatter())
         axes[0, 0].legend(fontsize=8)
         fig.savefig(out / "dis-data-comparison.png", dpi=180)
         plt.close(fig)
