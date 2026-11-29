@@ -1,0 +1,14 @@
+{
+  "target": {
+    "HERMES_NC_7GEV_EP_G1": "Proton",
+    "HERMES_NC_7GEV_ED_G1": "Deuteron or neutron",
+    "E155_NC_9GEV_EP_G1F1RATIO": "Proton",
+    "E155_NC_9GEV_EN_G1F1RATIO": "Deuteron or neutron"
+  },
+  "observable": {
+    "HERMES_NC_7GEV_EP_G1": "g1",
+    "HERMES_NC_7GEV_ED_G1": "g1",
+    "E155_NC_9GEV_EP_G1F1RATIO": "g1/F1",
+    "E155_NC_9GEV_EN_G1F1RATIO": "g1/F1"
+  }
+}

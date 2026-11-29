@@ -1,0 +1,21 @@
+meta:
+  title: Retained data for two polarized DIS observables
+  author: PDF Agent
+  keywords: [DIS, CommonData, grouping]
+theoryid: 41100010
+use_cuts: internal
+filter_defaults: {q2min: 1.0, w2min: 4.0}
+dataset_inputs:
+  - dataset: E155_NC_9GEV_EN_G1F1RATIO
+  - dataset: HERMES_NC_7GEV_EP_G1
+    cfac: [NRM]
+template_text: |
+  # Retained points by observable
+
+  {@grouped_point_counts@}
+  {@plot_grouped_point_counts@}
+  {@grouped_point_axis@}
+
+  [Counts CSV](tables/grouped_point_counts.csv) · [Point axis CSV](tables/grouped_point_axis.csv)
+actions_:
+  - report(out_filename="index.md")

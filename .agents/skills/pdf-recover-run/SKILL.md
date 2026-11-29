@@ -5,6 +5,8 @@ description: "Continue interrupted or failed parton-distribution calculations, n
 
 # Recover unfinished PDF work
 
+Use [native recovery](../../../docs/native-recovery.md) to distinguish rerunning a failed stage, reconstructing predictions or exports, initializing a new fit, and restoring full training state.
+
 Identify the actual study, run/attempt, failed stage, command, inputs, outputs and relevant bounded log excerpt. Check the supported controller/job status before touching active work.
 
 Classify the first relevant failure: environment/assets, interface, scientific definition, numerical calculation, validation or reporting. Repair that layer without silently changing physics, statistical assumptions or frozen targets. Determine which downstream dependencies are invalidated; reuse verified unchanged evidence.

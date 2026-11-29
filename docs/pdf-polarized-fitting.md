@@ -15,6 +15,8 @@
 
 4.1.6 的训练模型在保存时调用拆分模型生成器，该生成器将种子设为 0。4.7b 的真实 n3fit 记录显示，训练和拆分后的 TSR 目标确实不同。 `restore.py` 使用原生单成员模型结构、原 HDF5 权重以及原训练种子，重建供演化的 exportgrid，同时保留原始导出。脚本先使用种子 0 回读原始导出，随后验证校正导出的训练目标，并重算依赖导出的 arclength 与 integrability 元数据。后选择使用重建后的网格和元数据以及原生训练的其他记录。
 
+4.8 的[单成员回放](native-recovery.md#极化-tsr-的适用入口)在新进程从既有资产校验修复、导出元数据和实际 FK 预测。
+
 `NativeFit.evolve(replicas, operator=archive, polarized=True)` 检查算符卡并以
 `evolven3fit --no-net evolve FIT_DIR --load ARCHIVE` 调用安装版命令。 `--use_polarized` 是生产算符时的参数。应用已发布算符时应核对 QCD 阶数、QED、时空标志、初始尺度、阈值、质量、alpha_s、x 与味道轴和算符的来源。示例将原生演化与独立的全味道张量收缩对照，再读回 LHAPDF 节点，并通过本轮 FK 检查离节点预测。此对照共用已发布的硬过程输入。
 

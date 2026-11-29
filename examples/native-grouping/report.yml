@@ -1,0 +1,31 @@
+meta:
+  title: Retained polarized DIS data
+  author: PDF Agent
+  keywords: [DIS, CommonData, grouping]
+theoryid: 41100010
+use_cuts: internal
+filter_defaults: {q2min: 1.0, w2min: 4.0}
+metadata_group: experiment
+dataset_inputs:
+  - dataset: HERMES_NC_7GEV_EP_G1
+    cfac: [NRM]
+  - dataset: HERMES_NC_7GEV_ED_G1
+    cfac: [NRM]
+  - dataset: E155_NC_9GEV_EP_G1F1RATIO
+  - dataset: E155_NC_9GEV_EN_G1F1RATIO
+template_text: |
+  # Retained points by group
+
+  Counts and the point axis describe the selected CommonData rows. Grouping
+  changes the display order. The experimental covariance download uses the full
+  matrix in that order and retains its cross-group entries.
+
+  {@grouped_point_counts@}
+  {@plot_grouped_point_counts@}
+  {@grouped_point_axis@}
+
+  [Counts CSV](tables/grouped_point_counts.csv) · [Point axis CSV](tables/grouped_point_axis.csv)
+  · [Experimental covariance CSV](tables/grouped_experimental_covariance.csv)
+actions_:
+  - report(out_filename="index.md")
+  - grouped_experimental_covariance

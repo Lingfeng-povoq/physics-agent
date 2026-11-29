@@ -5,6 +5,8 @@ description: "Interpret existing PDF predictions, data comparisons or fit/update
 
 # Interpret and report PDF results
 
+For presentation groups or a custom table/figure, use the [native provider route](../../../docs/native-execution.md#元数据分组与-provider). Keep original point IDs and all cross-group terms of the joint covariance.
+
 Locate the intended study and read compact results before large arrays. Read only settings and checks needed to support the claim. See [execution outputs](../../../skills/references/execution.md#result-entry-points) if unfamiliar.
 For a native PDF HTML report, use the [tested validphys runcard](../../../docs/native-pdf-analysis.md) and keep its local figures, tables and stylesheet together.
 

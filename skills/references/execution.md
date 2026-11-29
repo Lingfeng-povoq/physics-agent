@@ -6,12 +6,15 @@ the installed provider and the scope of its scientific evidence.
 
 ## Find the tool
 
+Use [native discovery](../../docs/native-execution.md) for the installed CLI and minimum assets. Check the [tutorial coverage](../../docs/nnpdf-tutorial-coverage.md) for verified inputs and limits.
+
 Python modules below are under `physics_agent.tools`. Each linked document
 contains a runnable example, input contract, output and scientific checks.
 
 | Operation | First matching route | Verified scope / boundary |
 | --- | --- | --- |
 | Native PDF curves, distances, log-x slope, pp luminosity and HTML | [validphys report runcard and checks](../../docs/native-pdf-analysis.md) | Two complete replica grids, native statistics and provider tables, matched gg mass/rapidity and local resource discovery |
+| Native CommonData grouping and custom figures | [validphys grouping and provider](../../docs/native-execution.md#元数据分组与-provider) | Retained point identity, full cross-group covariance and native HTML table and figure |
 | Local PDF point, linear flavour combination | [lhapdf_derived.LHAPDFEnsemble.point](../../docs/pdf-derived.md#direct-lhapdf-evaluation) | f/xf, explicit PDG coefficients, full members, signed/native positivity |
 | Aligned point ratio or ratio of moments | [LHAPDFEnsemble.point_ratio / moment_ratio; lhapdf_derived.divide](../../docs/pdf-derived.md#direct-lhapdf-evaluation) | Same-ensemble members, finite domains, diagnostics; integrate operands separately |
 | Finite-range PDF moment study | [LHAPDFEnsemble.moment or physics-agent moments](../../docs/pdf-moments.md) | Local LHAPDF, Mellin order, convergence and tail evidence; CLI has separate task schema |
@@ -32,6 +35,7 @@ contains a runnable example, input contract, output and scientific checks.
 | Native hyperopt and overfit diagnostic | [Dataset folds, selected run and R_O](../../docs/pdf-hyperopt.md) | Verified native objective and postfit cross-score replay on a small HERA ensemble |
 | Real-data fit and native t0/preprocessing iteration | [Two-round DIS example](../../docs/pdf-fit-iteration.md) | Prepared experimental data, independent saved-weight scores, a fixed comparison covariance and native report |
 | Native QED fit with one LUX iteration | [FiatLux, EKO and LHAPDF chain](../../docs/pdf-qed-fitting.md) | Scoped real photon members, photon-aware normalization and saved-weight fit checks |
+| Polarized DIS fit and saved-weight recovery | [Native polarized route](../../docs/pdf-polarized-fitting.md) · [TSR replay](../../docs/native-recovery.md#极化-tsr-的适用入口) | Check the exact architecture, original seed, T3/T8 and dependent export metadata |
 | Native PDF fit | [`NativeFit`](../../docs/pdf-fitting.md#python-entry-point) · [Level-0 example](../../examples/level0-hera) | Native preparation, n3fit replicas, EKO export, postfit and observable recovery within one DIS channel |
 | Controlled inconsistent closure | [Native scaled uncertainties and paired Level-2 fits](../../docs/pdf-inconsistent-closure.md) | One fixed outer draw, native export/readback, distinct generation, sampling and fitting matrices |
 | Noisy closure and statistics | [`closure_diagnostics`](../../docs/pdf-closure.md#array-interface) · [Level-1/2 example](../../examples/closure-hera) | Native pseudodata and fit plus independent arithmetic on stored arrays, conditional on one outer experiment |
@@ -113,7 +117,7 @@ Locate the first relevant error and a bounded log excerpt. Fix the responsible
 environment, input, method or output layer. Reuse matching evidence.
 The project's [resume mechanism](../../docs/resumable-workflow.md) applies
 only to its implemented benchmark controller. A native fit/job needs its own
-checkpoint/job support; a script without checkpoints reruns the affected unit.
+checkpoint/job support. See [native recovery](../../docs/native-recovery.md) for stage retries, prediction/export from saved weights and training state. A script without checkpoints reruns the affected unit.
 When a joint comparison rejects an error type or point axis, inspect the native
 variant definitions, source labels, cuts and FK rows. Resolve the source policy
 or the input mismatch explicitly. Treat a non-positive-definite result as a

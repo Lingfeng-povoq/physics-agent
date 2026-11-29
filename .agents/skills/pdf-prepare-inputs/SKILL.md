@@ -5,6 +5,8 @@ description: "Resolve and check published/internal PDFs, data, cuts, covariance,
 
 # Prepare PDF inputs
 
+Use [native resource discovery](../../../docs/native-execution.md) for installed commands and minimum route assets. Verify loadable data and the task's actual files independently of dependency imports.
+
 Prepare only what the selected calculation consumes:
 
 - PDF: source/release, hadron, evaluator/grid, flavour IDs, native x and Q support, complete member IDs, error type and CL. Do not infer member semantics from a set name.

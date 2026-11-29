@@ -6,6 +6,8 @@
 
 本次使用 Python venv，从官方 PyPI 安装 NNPDF 和依赖，再从 [LHAPDF 官方源码](https://www.lhapdf.org/install.html)编译 6.5.6。仅执行 CPU 分析，没有训练 GPU 模型。NNPDF 依赖包含 TensorFlow 等组件，安装体积明显大于本项目代码。
 
+4.8 复用既有 WSL venv，以本工作树 `src` 绑定项目代码。包的版本和实际模块路径、独立 Pandoc、上游源码及隔离适配的指纹在 4.8 证据的 `discovery/`。此轮没有重建 `environment.yml` 或执行 conda-build。通过[原生发现入口](native-execution.md)核查现成环境及具体资产。
+
 ## 本地安装入口
 
 Linux / WSL 下可使用仓库的 `environment.yml` 建立 Python + LHAPDF 环境，再安装 Python 包快照：

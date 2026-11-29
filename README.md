@@ -8,6 +8,8 @@ A reproducible NNPDF research executor for an external agent harness.
 
 ## 已实际运行的任务
 
+从[原生执行入口](docs/native-execution.md)准备本地环境与资产，并查看 [NNPDF 27 项教程覆盖表](docs/nnpdf-tutorial-coverage.md)和[恢复入口](docs/native-recovery.md)。
+
 | 能力 | 入口 | 已验证范围 |
 | --- | --- | --- |
 | PDF 点值、组合、比值和有限区间矩 | [`LHAPDFEnsemble.point`、`point_ratio`、`moment`、`moment_ratio`](docs/pdf-derived.md#direct-lhapdf-evaluation) | 真实 LHAPDF 网格上的点值比和矩比，逐成员核验。保存输入指纹、分母诊断与积分收敛 |
@@ -31,6 +33,7 @@ A reproducible NNPDF research executor for an external agent harness.
 | 原生 PDF 拟合 | [`NativeFit`](docs/pdf-fitting.md#python-entry-point) · [HERA Level-0](docs/pdf-fitting.md#level-0-evidence) | 已运行 NNPDF 原生准备、n3fit、EKO 导出、postfit 及 Level-0 数值核验 |
 | 不一致 closure 与误差模型诊断 | [原生误差缩放和配对 Level-2](docs/pdf-inconsistent-closure.md) | 双通道 HERA、同一个外层伪实验、两侧原生拟合及共同协方差评价 |
 | Noisy closure 统计 | [`closure_diagnostics`](docs/pdf-closure.md#array-interface) · [HERA Level-1/2 示例](examples/closure-hera) | 共同固定协方差下的偏差、方差、`Δχ²`，并复核生成抽样、划分和通过原生 veto 的成员 |
+| 原生数据分组与自定义图表 | [validphys 注册与小型回放](docs/native-execution.md#元数据分组与-provider) | 真实点号、替换数据和分组、跨组实验协方差完整重排 |
 | 原生 PDF 分析与报告 | [validphys runcard 与数值验收](docs/native-pdf-analysis.md) | 两套完整 NNLO replica 网格。分布、比值、误差、replicas、两种距离、\(R_s\)、log-x 导数及 13 TeV \(gg\) 一维／二维亮度，含 HTML 与成员数据 |
 | 已注册的 PDF 曲线比较 | [`configs/nnpdf40-vs31.json`](configs/nnpdf40-vs31.json) | NNLO、Q=100 GeV、8 个味道及两套公开 100-replica 网格，覆盖原论文 §5.2.1 的部分分析。[论文](https://arxiv.org/abs/2109.02653v4) |
 
