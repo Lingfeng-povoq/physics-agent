@@ -1,0 +1,17 @@
+{
+  "fits": {"past": "210219-n3fit-FD17", "future": "210219-n3fit-FD04"},
+  "labels": {"past": "PreHera", "future": "PreLHC"},
+  "data_version": 1,
+  "positivity": "native",
+  "hera": {"dataset": "HERA_NC_318GEV_EP-SIGMARED", "theory": 200, "point_range": [108, 484], "q2_slice": 12, "probe_x": [0.0005, 0.002, 0.02]},
+  "pdf_q_GeV": [1.65, 125, 1000, 3000],
+  "x_scan": [0.00001, 0.8, 201],
+  "x_probes": [0.0001, 0.001, 0.002, 0.005, 0.01, 0.03, 0.1, 0.2, 0.4, 0.6],
+  "sqrts_GeV": 13000,
+  "mass_scan_GeV": [100, 3500, 36],
+  "mass_probes_GeV": [125, 250, 500, 1000, 2000, 3000],
+  "abs_y_edges": [0, 1, 2.5],
+  "low_leg_x_threshold": 0.002,
+  "quadrature": {"epsabs": 1e-10, "epsrel": 1e-7},
+  "validation": {"independent_mass_GeV": [125, 1000, 3000], "log_x_panels": 256, "gauss_order": 8, "independent_scaled_atol": 2e-6, "partition_scaled_atol": 1e-8}
+}

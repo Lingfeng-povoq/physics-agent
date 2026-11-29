@@ -46,6 +46,10 @@ Configure `LHAPDF_DATA_PATH` before the first LHAPDF call in the process. Point
 it at local PDF directories containing set folders. The Python API loads the
 complete set and does no downloading. Use a fresh process after changing the
 search roots or replacing a named set because LHAPDF caches native metadata.
+The direct interface checks the native member type at each ID. For the two
+verified historical NNPDF postfit releases with a replica header on member 0,
+the [PreHera / PreLHC study](../examples/prehera-prelhc/README.md) uses a
+release-pinned local header copy and checks that the central evaluation is unchanged.
 
 ```python
 import json
