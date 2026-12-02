@@ -4,7 +4,7 @@ A reproducible NNPDF research executor for an external agent harness.
 
 本项目面向 **PDF（parton distribution functions，部分子分布函数）研究**。技术参考为 [NNPDF 开源代码](https://nnpdf.mi.infn.it/nnpdf-open-source-code/)及其[技术文档](https://docs.nnpdf.science/index.html)，并为以后接入特定 PDF、分析工具或拟合程序预留接口。
 
-目标是让研究者提供物理问题、数据和验收目标，由 Agent 理解指定文献，组织计算、验证和报告。**当前已实现两个可运行的分析后端，以及支持阶段接续、原生执行、独立验收和报告的 W+jet benchmark 工作流；自然语言理解与研究决策由外部 ChatGPT / Codex 等宿主承担。** 本包尚未内置 LLM 循环、全局重拟合或 HPC 调度。
+目标是让研究者提供物理问题、数据和验收目标，由 Agent 理解指定文献，组织计算、验证和报告。**当前已实现两个可运行的分析后端，以及支持阶段接续、原生执行、独立验收和报告的 W+jet benchmark 工作流；自然语言理解与研究决策由外部 ChatGPT / Codex 等宿主承担。**  
 
 ## 已实际运行的任务
 
@@ -13,7 +13,7 @@ A reproducible NNPDF research executor for an external agent harness.
 | ATLAS W+jet 数据与理论的 χ² | 16 个数据点、NNPDF3.1 NNLO、theory 200、validphys / LHAPDF | [NNPDF 软件论文](https://arxiv.org/abs/2109.02671v1)图 3.3 的五项数值全部在公布精度内一致 |
 | NNPDF4.0 与 NNPDF3.1 比较 | NNLO、Q = 100 GeV、8 个味道、公开 100-replica PDF 网格 | 数值接口检查通过；属于[原论文](https://arxiv.org/abs/2109.02653v4)§5.2.1 分析的部分复现，没有对原图进行逐点验收 |
 
-首项实际结果：中心 χ² = **21.33043960**，N = **16**，χ²/N = **1.33315248**，replica χ² 均值 = **21.39802802**，标准差 = **1.11699832**。独立的协方差二次型计算还交叉检查了中心值与全部 100 个 replicas。范围、约定、参考值和兼容处理见 [复现记录](docs/reproduction.md)。这些计算使用已发布 PDF，没有重新训练 PDF。
+首项实际结果：中心 χ² = **21.33043960**，N = **16**，χ²/N = **1.33315248**，replica χ² 均值 = **21.39802802**，标准差 = **1.11699832**。独立的协方差二次型计算还交叉检查了中心值与全部 100 个 replicas。范围、约定、参考值和兼容处理见 [复现记录](docs/reproduction.md)。这些计算使用已发布 PDF。
 
 ## 首个冻结 benchmark
 
@@ -95,4 +95,4 @@ python -m pytest -q
 
 44 项测试已通过；真实科学任务另行运行并记录，不在普通单元测试中自动下载大型资产。接续后的真实原生执行和独立验收仍通过 104/104。完整设计见 [架构说明](docs/architecture.md)。当前支持这两个后端及 Monte Carlo replicas，并为 W+jet 提供阶段接续；Hessian 误差、任意数据导入、拟合与训练断点续训需要各自实现和验证。MCP、Plugin、hooks 或正式 skill 可以在工具接口稳定后增加，当前未安装这些集成。
 
-仓库名 `physics-agent` 和包名 `physics_agent` 沿用初始项目。大型资产、内部资料和常规运行输出保存在仓库外；仓库目前未选择开源许可证，也未发布软件包。
+大型资产、内部资料和常规运行输出保存在库外；库目前未开源。
