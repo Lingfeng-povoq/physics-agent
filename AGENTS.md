@@ -37,3 +37,10 @@ host supplies scientific reasoning, task decomposition and tool use.
 - A native cross-check sharing the calculation's implementation is not an independent perturbative calculation. A new process is not a fresh LLM-session evaluation.
 - Keep private assets, secrets, large datasets and ordinary run outputs out of version control. Apply group sharing rules to internal inputs and derived outputs.
 - Report measured results, inferences and missing evidence distinctly. Do not claim an unexecuted fit, update or generalized workflow has passed scientific validation.
+
+## Continuous learning
+
+After a complete research case satisfies its scientific acceptance criteria,
+automatically invoke [pdf-absorb-completed-case](.agents/skills/pdf-absorb-completed-case/SKILL.md)
+once per accepted case revision. Check the study record for prior absorption.
+Intermediate milestones belong to their parent research case.

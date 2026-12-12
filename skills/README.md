@@ -14,6 +14,7 @@
 | `pdf-validate-results` | 按研究声明选择数值、物理与文献复现检查 | [SKILL.md](../.agents/skills/pdf-validate-results/SKILL.md) |
 | `pdf-report-results` | 从证据形成物理解释和所需报告 | [SKILL.md](../.agents/skills/pdf-report-results/SKILL.md) |
 | `pdf-recover-run` | 诊断未完成工作，按实际机制接续或局部重算 | [SKILL.md](../.agents/skills/pdf-recover-run/SKILL.md) |
+| `pdf-absorb-completed-case` | 完整案例通过科学验收后，自动提炼可复用的方法和验证经验，每个验收版本处理一次 | [SKILL.md](../.agents/skills/pdf-absorb-completed-case/SKILL.md) |
 
 拟合或更新取决于用户的科学目标，恢复取决于实际运行状态。一个宿主可以按依赖组合所需步骤。
 
