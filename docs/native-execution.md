@@ -1,6 +1,6 @@
 # 发现与运行原生 PDF 能力
 
-宿主从仓库根打开[执行路线](../skills/references/execution.md#find-the-tool)。[教程覆盖表](nnpdf-tutorial-coverage.md)给出实际入口、原生资产和已验证范围。已安装的科学环境可直接使用。将工作树的 `src` 放在 `PYTHONPATH` 首位后核对 `physics_agent.__file__`，再开始行动。
+宿主从仓库根打开[执行路线](references/execution.md#find-the-tool)。[教程覆盖表](nnpdf-tutorial-coverage.md)给出实际入口、原生资产和已验证范围。已安装的科学环境可直接使用。将工作树的 `src` 放在 `PYTHONPATH` 首位后核对 `physics_agent.__file__`，再开始行动。
 
 ## 本地发现与准备
 

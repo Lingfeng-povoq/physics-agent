@@ -14,7 +14,7 @@ Prepare only what the selected calculation consumes:
 - Theory: kernel/grid identity, order, alpha_s, heavy flavours, masses, scales, corrections and compatibility with data/PDF. Record intentional variations.
 - Fit/update: prior and its fit participation, new information, evolution resources, train/validation/assessment separation.
 
-Use local assets first; fetch from official or authorized sources only within the task's policy. Use native metadata/loaders and the existing [tool routes](../../../skills/references/execution.md) for provenance and range/axis checks. A local installed library is not proof that the required grids or FK tables exist.
+Use local assets first; fetch from official or authorized sources only within the task's policy. Use native metadata/loaders and the existing [tool routes](../../../docs/references/execution.md) for provenance and range/axis checks. A local installed library is not proof that the required grids or FK tables exist.
 
 For [polarized fits](../../../docs/pdf-polarized-fitting.md), match each FK operand, target and correction to its cut data. Resolve the polarized t0 and both unpolarized boundary roles explicitly. Verify the published EKO polarization flag and axes.
 
@@ -28,4 +28,4 @@ For conversions, verify units, axes and representative source values. For [PDF r
 
 For an [alpha_s bundle](../../../docs/pdf-alpha-s.md), confirm the variation releases, member-level alpha_s tables and effective running at the relevant scales.
 
-Return usable input locations/identities, relevant settings, transformation and selection mapping, and specific missing dependencies. Read only the relevant [physics conventions](../../../skills/references/physics-conventions.md). Do not copy a previous case's physics settings to repair availability.
+Return usable input locations/identities, relevant settings, transformation and selection mapping, and specific missing dependencies. Read only the relevant [physics conventions](../../../docs/references/physics-conventions.md). Do not copy a previous case's physics settings to repair availability.

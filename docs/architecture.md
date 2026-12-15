@@ -4,7 +4,7 @@
 
 研究方向已确定为 PDF（parton distribution functions，部分子分布函数）。当前以 NNPDF 的公开软件和文档为技术参考，未来允许接入特定 PDF 或软件。首个可执行任务为公开 PDF 比较，以及 NNPDF 软件论文的 ATLAS W+jet χ² 分析复现。已在 Linux / Python 3.12 环境运行；LLM 宿主保持可替换。
 
-本文件同时记录当前边界与后续设计。`pdf_compare`、`dataset_chi2`、输入准备、数值验证、运行记录及 W+jet 完整 benchmark 工作流已实现；拟合、HPC 调度、自定义 PDF 格式和 MCP 服务尚未实现。当前执行器通过可选依赖调用 NNPDF 4.1.6 / LHAPDF 6.5.6，详细验收见 [复现记录](reproduction.md) 和 [工作流实测](benchmark-workflow-validation.md)。
+通用 CLI 的 `plan / prepare / run` 支持 `pdf_compare` 和 `dataset_chi2`。矩计算和 W+jet 复现各有专用命令，详见[复现记录](reproduction.md)和[工作流实测](benchmark-workflow-validation.md)。拟合从 Python 接口 [`NativeFit`](pdf-fitting.md) 或[具体案例](../examples/README.md#拟合与验证)进入。对应文档记录了 NNPDF 4.1.6 下验证过的范围。HPC 调度、自定义 PDF 格式和 MCP 服务仍属后续设计。
 
 ## 从 NNPDF 复用什么
 
@@ -39,14 +39,16 @@
 
 回答“是否以及怎样产生新 PDF”：例如准备输入、提交拟合、查询状态、演化、后处理和收集诊断。
 
-NNPDF 的候选路径为 `vp-setupfit → n3fit → evolven3fit → postfit`，实际命令与参数以固定版本文档为准。上游的配置一致性检查应保留；配置变更后重新准备相关资源。组内拟合程序通过另一适配器接入，而不要求改写上层任务定义。
+[`NativeFit`](../src/physics_agent/tools/pdf_fitting.py) 调用 `vp-setupfit → n3fit → evolven3fit → postfit`，实际命令与参数以固定版本文档为准。上游的配置一致性检查应保留；配置变更后重新准备相关资源。组内拟合程序通过另一适配器接入，而不要求改写上层任务定义。
 
 ## 现有模块的职责
 
 | 模块 | 职责 |
 | --- | --- |
 | `configs/` | 研究目标、PDF 引用、数据/理论资产引用、原生 runcard 引用和验收条件 |
-| `.agents/skills/` 与 `skills/` | 通用科学步骤的入口、按需共享参考与独立案例说明 |
+| [`.agents/skills/`](../.agents/skills/) | [正式技能入口](skills.md)，说明适用问题、方法选择和交付要求 |
+| [`docs/references/`](references/) | 多个技能共用的物理约定、推断方法、工具说明和研究记录格式 |
+| [`examples/`](../examples/README.md) | 具体研究的配置、脚本和验收方法 |
 | `physics_agent.tools` | PDF 数据接口、分析后端和拟合后端的薄适配 |
 | `physics_agent.workflows` | 当前：有界分析、七阶段 benchmark、原生执行与独立验收；未来：长作业、依赖失效与恢复 |
 | `physics_agent.state` | 配置、软件/数据版本、种子、成员清单、日志和产物引用 |
@@ -54,7 +56,7 @@ NNPDF 的候选路径为 `vp-setupfit → n3fit → evolven3fit → postfit`，�
 
 宿主先把用户问题分解为科学操作及依赖，再选择对应 skills 和执行工具。一个步骤可以使用现有适配器、NNPDF 原生 API/runcard，或需要开发的计算。研究配置与案例定义实例化这些步骤；当前示例不能限定领域工作流的范围。产物与验证证据关联，失败时修复负责的层并重新判断依赖。详见 [通用研究流程](agent-workflow.md)。
 
-优先使用 Python API 或 CLI；NNPDF 内部的分析配置保持原生 YAML runcard。两个已实现后端使用外层 JSON 任务配置，并生成可检阅的原生 runcard；`study.example.json` 仍是长期设计草案。MCP 可在需要跨宿主调用时暴露稳定工具；Plugin 用于封装交付，hooks 用于确定性的前后检查。这些机制均按需求再实现。
+优先使用 Python API 或 CLI；NNPDF 内部的分析配置保持原生 YAML runcard。通用 CLI 的两个分析后端使用外层 JSON 任务配置，并生成可检阅的原生 runcard。`study.example.json` 仍是长期设计草案。MCP 可在需要跨宿主调用时暴露稳定工具；Plugin 用于封装交付，hooks 用于确定性的前后检查。这些机制均按需求再实现。
 
 ## PDF 特有的验证边界
 

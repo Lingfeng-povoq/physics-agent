@@ -8,14 +8,14 @@ host supplies scientific reasoning, task decomposition and tool use.
 
 - Preserve the researcher's question, selected paper or benchmark, and intended claim. Identify the observable, units, physical domain and statistical choices before selecting a tool.
 - Open the matching skill directly for a specified single operation. Use `pdf-research-plan` when the study needs method selection or spans dependent operations. Conceptual and report-only requests can start from theory or existing evidence.
-- Project skills live under `.agents/skills/`. Use the [index](skills/README.md) if the host needs it. Read only the selected skill, tool contract and relevant reference sections.
+- Project skills live under `.agents/skills/`. Use the [index](docs/skills.md) if the host needs it. Read only the selected skill, tool contract and relevant reference sections.
 - Preserve the user's delegation preferences and authorization. One host can compose the necessary steps.
 
 ## Choose the calculation
 
-- Use the [tool routes](skills/references/execution.md#find-the-tool) to find a matching implemented operation. Read that tool's scientific contract and use the prepared environment and assets.
+- Use the [tool routes](docs/references/execution.md#find-the-tool) to find a matching implemented operation. Read that tool's scientific contract and use the prepared environment and assets.
 - When the contract does not cover the physical definition, use a matching native NNPDF or LHAPDF provider. Extend only the missing operation and validate it on a representative case.
-- Use [case profiles](skills/cases/README.md) when the researcher requests that case. Keep its datasets, scales, theory and acceptance settings in the case configuration.
+- Use the [examples index](examples/README.md) to locate a requested case and its documentation. Keep its datasets, scales, theory and acceptance settings in the case configuration.
 - Keep PDF sources, analysis backends and fitting backends separate. Follow [the architecture](docs/architecture.md). Record which interface exists, which path ran and what was independently verified.
 - Keep numerical calculations and enforceable checks in code. Use skills for method choices, execution decisions and interpretation.
 - Preserve the project's licensing, publication and dependency scope unless the task calls for a change.

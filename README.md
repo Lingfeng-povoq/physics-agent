@@ -4,7 +4,7 @@ A reproducible NNPDF research executor for an external agent harness.
 
 本项目面向 **PDF（parton distribution functions，部分子分布函数）研究**。技术参考为 [NNPDF 开源代码](https://nnpdf.mi.infn.it/nnpdf-open-source-code/)及其[技术文档](https://docs.nnpdf.science/index.html)，并为以后接入特定 PDF、分析工具或拟合程序预留接口。
 
-研究者提供物理问题、输入和验收目标。外部宿主理解文献、确定定义并调用已有工具，科学代码负责计算并保存可复核的成员和输入。先从 [工具路线](skills/references/execution.md#find-the-tool)选择匹配的入口。定义超出既有接口时，查阅原生 NNPDF／LHAPDF provider，再按需扩展缺少的操作。
+研究者提供物理问题、输入和验收目标。外部宿主理解文献、确定定义并调用已有工具，科学代码负责计算并保存可复核的成员和输入。先从 [工具路线](docs/references/execution.md#find-the-tool)选择匹配的入口。定义超出既有接口时，查阅原生 NNPDF／LHAPDF provider，再按需扩展缺少的操作。
 
 ## 已实际运行的任务
 
@@ -39,7 +39,7 @@ A reproducible NNPDF research executor for an external agent harness.
 
 表示转换的科学核验覆盖预选点值和单张线性 SLAC DIS FK。EKO 2.5.3 的 NNPDF4.0 网格对照保留 TRN 在小 (x)、低 (Q) 的 charm 超差记录。单通道 HERA 拟合可验证可观测量的恢复，味道方向仍存在退化。单次外层 noisy closure 的成员抽样结果仅描述该次实验，统计覆盖率需要独立的外层伪实验集合。参见[数据比较边界](docs/dataset-comparison.md)、[演化实测范围](docs/pdf-evolution.md#verification-routes)、[原生拟合](docs/pdf-fitting.md#level-0-evidence)和 [closure 统计](docs/pdf-closure.md#array-interface)。
 
-上述工具以 Python 接口为主，并调用安装的 validphys、LHAPDF、EKO 或 n3fit。项目 CLI 覆盖注册任务和独立矩任务，有冻结合同的 W+jet 复现使用 benchmark 控制器。联合比较从 Python 或示例脚本进入。原生命令、Python API 与 CLI 的路由见[执行说明](skills/references/execution.md)。
+上述工具以 Python 接口为主，并调用安装的 validphys、LHAPDF、EKO 或 n3fit。项目 CLI 覆盖注册任务和独立矩任务，有冻结合同的 W+jet 复现使用 benchmark 控制器。联合比较从 Python 或示例脚本进入。原生命令、Python API 与 CLI 的路由见[执行说明](docs/references/execution.md)。
 
 ## 首个冻结 benchmark
 
@@ -96,7 +96,7 @@ PDF 比较的两个压缩包合计约 98 MB；ATLAS 任务另需下载约 **2.81
 
 ## 如何交给 Agent
 
-在具有科学环境、数据权限和进程执行能力的宿主中打开仓库根目录。已明确的单项操作可以直接使用对应 skill 或工具。新研究需要选择方法、拆解多步依赖时，从 `pdf-research-plan` 开始。只打开选中的技能和相关工具说明。[技能索引](skills/README.md) · [Agent 工作流](docs/agent-workflow.md)
+在具有科学环境、数据权限和进程执行能力的宿主中打开仓库根目录。已明确的单项操作可以直接使用对应 skill 或工具。新研究需要选择方法、拆解多步依赖时，从 `pdf-research-plan` 开始。只打开选中的技能和相关工具说明。[技能索引](docs/skills.md) · [研究案例](examples/README.md) · [Agent 工作流](docs/agent-workflow.md)
 
 > 使用 $pdf-compute-predictions。用已缓存的 NNPDF3.1 NNLO 计算指定 x、Q 处的奇异海比值，按 PDG 系数明确分子和分母，保留全部成员及统计约定。
 
@@ -112,13 +112,15 @@ PDF 比较的两个压缩包合计约 98 MB；ATLAS 任务另需下载约 **2.81
 | `src/physics_agent/state/` | 日志、环境与哈希、manifest |
 | `src/physics_agent/validation/` | 配置约定和文献参考值验收 |
 | `configs/` | 注册任务与示例，包括独立的矩工具配置 |
-| `docs/` | 架构、Agent 操作规程、环境与复现记录 |
+| [`.agents/skills/`](.agents/skills/) | 按物理问题选择项目技能 |
+| [`examples/`](examples/README.md) | 具体研究的配置、脚本和验证方法 |
+| `docs/` | 架构、工作流、环境与复现记录。共享的[物理约定](docs/references/physics-conventions.md)和[工具说明](docs/references/execution.md)位于 `docs/references/` |
 | `tests/` | 输入错误、资产完整性、物理选择条件与失败/超时状态测试 |
 
 ```bash
 python -m pytest -q
 ```
 
-轻量测试使用现有环境，真实网格和冻结工作流另有验证记录。项目使用已发布的 PDF 和本地缓存。已验收的科学计算可以在输入、实现与设置一致时复用，其范围和限制见 [工具路线](skills/references/execution.md) 和 [工作流实测](docs/benchmark-workflow-validation.md)。
+轻量测试使用现有环境，真实网格和冻结工作流另有验证记录。项目使用已发布的 PDF 和本地缓存。已验收的科学计算可以在输入、实现与设置一致时复用，其范围和限制见 [工具路线](docs/references/execution.md) 和 [工作流实测](docs/benchmark-workflow-validation.md)。
 
 仓库名 `physics-agent` 和包名 `physics_agent` 沿用初始项目。大型资产、内部资料和常规运行输出保存在仓库外；仓库目前未选择开源许可证，也未发布软件包。

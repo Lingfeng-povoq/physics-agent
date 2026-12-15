@@ -7,8 +7,8 @@ description: "Choose the scientific method and necessary steps for a new parton-
 
 1. Fix the researcher's question, target, requested output and claim. Extract the hadron/process, observable, kinematics, units, inputs varied and held fixed, uncertainty/likelihood and reference precision from the supplied sources. Ask only about unresolved choices that materially change the study.
 2. Select only the necessary operations. Conceptual questions can end with a derivation; interpretation can start from existing results.
-3. Choose the implementation for each required calculation from the [tool routes](../../../skills/references/execution.md). Check the matching tool's scientific contract before writing code. A missing example is not a missing capability.
-4. For work spanning dependencies or sessions, use a compact [study record](../../../skills/references/study-record.md): input, method, output, check and status per step. This is not a CLI task JSON. Set meaningful validation tolerances before checking target results.
+3. Choose the implementation for each required calculation from the [tool routes](../../../docs/references/execution.md). Check the matching tool's scientific contract before writing code. A missing example is not a missing capability.
+4. For work spanning dependencies or sessions, use a compact [study record](../../../docs/references/study-record.md): input, method, output, check and status per step. This is not a CLI task JSON. Set meaningful validation tolerances before checking target results.
 
 | Need | Skill |
 | --- | --- |

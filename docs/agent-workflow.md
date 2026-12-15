@@ -1,6 +1,6 @@
 # PDF Agent 通用研究工作流
 
-宿主先确定物理定义和所需交付，再定位能执行它的工具。已明确的单项任务直接打开对应的项目 skill。新的多步研究用 `pdf-research-plan` 组织依赖。按任务打开相关入口和参考。[阶段索引](../skills/README.md)
+宿主先确定物理定义和所需交付，再定位能执行它的工具。已明确的单项任务直接打开对应的项目 skill。新的多步研究用 `pdf-research-plan` 组织依赖。按任务打开相关入口和参考。[技能索引](skills.md)
 
 ## 1. 从问题确定方法
 
@@ -21,11 +21,11 @@
 
 顺序由依赖决定。拟合后的 PDF 可以进入预测；reweighting 往往需要先计算先验预测，再研究后验变化。问题只涉及已有图表时，不重做上游。失败恢复属于条件分支。
 
-对需要持久化的工作，记录每步输入、方法、输出、完成条件与真实状态，格式见 [研究记录](../skills/references/study-record.md)。这份记录不是目前 CLI 接受的 JSON 配置。
+对需要持久化的工作，记录每步输入、方法、输出、完成条件与真实状态，格式见 [研究记录](references/study-record.md)。这份记录不是目前 CLI 接受的 JSON 配置。
 
 ## 3. 为每步选择执行方式
 
-对照定义选择已有工具。点值、派生量、矩和亮度走 LHAPDF/Python 接口。数据比较按数据集数量和相关结构选择单数据集接口或联合接口。需要推断时，按似然和先验选择重加权、profiling 或原生拟合，拟合与演化可使用已集成的 n3fit 和 EKO 入口。需要闭合检验时，原生训练和统计诊断各有入口。[工具路线及验证范围](../skills/references/execution.md#find-the-tool)
+对照定义选择已有工具。点值、派生量、矩和亮度走 LHAPDF/Python 接口。数据比较按数据集数量和相关结构选择单数据集接口或联合接口。需要推断时，按似然和先验选择重加权、profiling 或原生拟合，拟合与演化可使用已集成的 n3fit 和 EKO 入口。需要闭合检验时，原生训练和统计诊断各有入口。[工具路线及验证范围](references/execution.md#find-the-tool)
 
 注册数据可能有跨数据集命名系统源。按各变体查明共享类型、单位和 cuts，明确实验源政策与共同的 `t0` 参考 PDF/成员。用原始点号组成联合点身份，为每个 PDF 单独取成员统计。关联数据的边缘 χ² 取协方差主子矩阵。[联合比较契约](dataset-comparison.md#compare-registered-datasets-jointly) · [研究示例](../examples/joint-dataset-comparison.md)
 
@@ -49,4 +49,6 @@
 
 ## 现有案例入口
 
-具体配置与约定见 [案例参考](../skills/cases/README.md)。已冻结 benchmark 的 [完整控制器](benchmark-workflow.md)及其 [恢复实现](resumable-workflow.md)仍保持原有行为。它们实例化通用步骤，不能代表所有 PDF 研究都必须采用同一过程、统计定义或七阶段控制器。
+从[研究案例](../examples/README.md)查找具体配置和验收方法。完整案例通过科学验收后，按[案例总结流程](../.agents/skills/pdf-absorb-completed-case/SKILL.md)提炼可复用的方法，同一验收版本只处理一次。
+
+已冻结 benchmark 的 [完整控制器](benchmark-workflow.md)及其 [恢复实现](resumable-workflow.md)仍保持原有行为。它们实例化通用步骤，不能代表所有 PDF 研究都必须采用同一过程、统计定义或七阶段控制器。

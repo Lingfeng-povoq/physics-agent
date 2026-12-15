@@ -17,6 +17,6 @@ Classify the first relevant failure: environment/assets, interface, scientific d
 | Native fit/job | Inspect actual checkpoint or scheduler semantics |
 | Ordinary script | Rerun only the necessary unit in a fresh output location |
 
-A saved result is not a training checkpoint. Do not fabricate resume commands, change status to force reuse or erase failed evidence. For recurrent failures, inspect new evidence before retrying. See [execution routes](../../../skills/references/execution.md#failures-and-continuation) if needed.
+A saved result is not a training checkpoint. Do not fabricate resume commands, change status to force reuse or erase failed evidence. For recurrent failures, inspect new evidence before retrying. See [execution routes](../../../docs/references/execution.md#failures-and-continuation) if needed.
 
 Verify repaired outputs and dependent checks. Record cause, repair, reused/recomputed work and final result, or the precise missing dependency. Do not make a completed scientific acceptance depend on another audit of a resolved issue.

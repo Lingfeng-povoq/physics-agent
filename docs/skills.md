@@ -1,25 +1,35 @@
-# PDF skills：通用步骤与研究实例
+# PDF Agent 技能索引
 
-## 新版入口
-
-新版沿用八个通用技能名称。每个入口说明何时使用、匹配的工具、关键物理约定及交付证据。详细接口、通用物理和统计方法放在各自的工具文档或参考中，按当前问题读取。固定案例保留对应的 [案例参考](../skills/cases/README.md)、配置和冻结验收。
+项目技能集中在 [`.agents/skills/`](../.agents/skills/)。单项任务直接选用对应的技能。涉及方法选择或多步计算时，从 `pdf-research-plan` 开始，按研究问题组合步骤。复现指定研究时，先查[案例索引](../examples/README.md)。
 
 ## 组成与边界
 
-| Skill | 通用操作 | 完成后交付 |
+| 研究需求 | 技能入口 | 预期结果 |
 | --- | --- | --- |
-| pdf-research-plan | 理解问题、选择方法、拆解依赖 | 科学目标和必要步骤；执行请求继续推进 |
-| pdf-prepare-inputs | 整理分布、数据、理论和约定 | 可消费的输入与身份/变换映射 |
-| pdf-compute-predictions | 计算 PDF 及其导出物理量 | 中心/成员预测、定义和数值元信息 |
-| pdf-statistical-analysis | 分析误差、相容性和敏感性 | 统计量、不确定性及其假设 |
-| pdf-fit-and-update | 确定或更新 PDF | 拟合/更新产物与诊断 |
-| pdf-validate-results | 检验研究声明和复现目标 | 有对应证据的检查结论 |
-| pdf-report-results | 解释物理结果 | 所需答案、报告及图表 |
-| pdf-recover-run | 继续未完成工作 | 修复与复用/重算记录、接续结果 |
+| 确定科学目标、方法与步骤 | [`pdf-research-plan`](../.agents/skills/pdf-research-plan/SKILL.md) | 物理定义、计算依赖和验收目标 |
+| 准备 PDF、实验数据、理论与拟合资源 | [`pdf-prepare-inputs`](../.agents/skills/pdf-prepare-inputs/SKILL.md) | 输入版本、数据点与成员映射、可用资源 |
+| 计算分布、截面、矩或部分子光度 | [`pdf-compute-predictions`](../.agents/skills/pdf-compute-predictions/SKILL.md) | 中心和逐成员预测、单位及运动学范围 |
+| 分析误差、相关性和数据相容性 | [`pdf-statistical-analysis`](../.agents/skills/pdf-statistical-analysis/SKILL.md) | 统计量、协方差和适用假设 |
+| 重新拟合、重加权或做 Hessian profiling | [`pdf-fit-and-update`](../.agents/skills/pdf-fit-and-update/SKILL.md) | 拟合或更新结果、选择依据和诊断 |
+| 检查数值、物理结论或文献复现 | [`pdf-validate-results`](../.agents/skills/pdf-validate-results/SKILL.md) | 每项结论的证据和限制 |
+| 解释结果并形成报告 | [`pdf-report-results`](../.agents/skills/pdf-report-results/SKILL.md) | 物理解释、图表与复现信息 |
+| 接续中断的任务 | [`pdf-recover-run`](../.agents/skills/pdf-recover-run/SKILL.md) | 故障原因、可复用结果和重算范围 |
+| 总结已经验收的完整案例 | [`pdf-absorb-completed-case`](../.agents/skills/pdf-absorb-completed-case/SKILL.md) | 可复用的方法、验证经验和案例记录 |
 
-单项任务进入匹配的 skill。多项任务按物理依赖组合，概念问题可直接推导，报告可读取已有结果。先查 [执行路线](../skills/references/execution.md#find-the-tool) 找符合定义的工具，再按需使用匹配的原生 NNPDF／LHAPDF 方法或最小扩展。
+完整案例通过科学验收后，自动执行一次案例总结。按案例及验收版本核对[研究记录](references/study-record.md)，避免重复处理。中间阶段随所属案例一起总结。
 
-保留 f/xf、Q/Q²、完整成员、数据点号和似然等科学约定。共享细节在 [物理约定](../skills/references/physics-conventions.md) 和 [推断方法](../skills/references/inference-methods.md)。2.1–2.3 已提供点值与有限区间矩比、pp 亮度和注册数据的固定实验协方差比较，其证据范围见 [项目能力](../README.md#已实际运行的任务)。
+支持项目技能发现的宿主可以根据名称和描述选择技能，也可以显式指定。下例只需要计算已有 PDF 的预测。
+
+> 使用 `$pdf-compute-predictions`，用已缓存的 NNPDF3.1 NNLO 计算指定 x、Q 处的奇异海比值。按给定的 PDG 系数构造分子与分母，保留逐成员结果和分母诊断。
+
+## 按需查阅
+
+- [工具与执行路线](references/execution.md#find-the-tool)列出可调用的接口和已验证范围。查找安装版本提供的功能时，参见[原生执行](native-execution.md)、[教程覆盖表](nnpdf-tutorial-coverage.md)和[恢复方法](native-recovery.md)。
+- [物理约定](references/physics-conventions.md)说明 f 与 xf、Q 与 Q²、味道、成员、数据点顺序及协方差的含义。
+- [推断方法](references/inference-methods.md)说明拟合、重加权与 profiling 各自需要的输入及假设。
+- [研究记录](references/study-record.md)用于跨步骤或跨会话保存研究问题、输入、结果与验收证据。
+
+[研究工作流](agent-workflow.md)说明如何组织这些步骤。[项目能力](../README.md#已实际运行的任务)列出已完成的计算与验证范围。
 
 ## 参考项目
 

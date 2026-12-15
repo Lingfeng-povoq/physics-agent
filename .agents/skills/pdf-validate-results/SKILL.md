@@ -12,7 +12,7 @@ State the claim being checked and distinguish execution success, numerical accur
 3. For a physical or statistical claim, use the applicable limits, constraints, likelihood, fit/update diagnostics or predictive checks; do not impose irrelevant tests.
 4. For a reproduction, use the supplied paper/contract and its precision; set tolerances independently of the result. Digitized curves carry digitization uncertainty.
 
-Check existing tool diagnostics and reuse verified evidence when dependencies match. Read [tool routes](../../../skills/references/execution.md) and [physics conventions](../../../skills/references/physics-conventions.md) only as needed. A frozen registered benchmark retains its original complete checker/controller. A second command sharing the same convolution is not an independent perturbative calculation.
+Check existing tool diagnostics and reuse verified evidence when dependencies match. Read [tool routes](../../../docs/references/execution.md) and [physics conventions](../../../docs/references/physics-conventions.md) only as needed. A frozen registered benchmark retains its original complete checker/controller. A second command sharing the same convolution is not an independent perturbative calculation.
 
 For [polarized fitting](../../../docs/pdf-polarized-fitting.md), verify member TSR draws and first moments in dx, replay the shifted FK-basis positivity tensors and compare all-flavour EKO contractions and off-node predictions with LHAPDF.
 

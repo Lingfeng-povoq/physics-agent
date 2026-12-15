@@ -12,7 +12,7 @@ final results and acceptance evidence. If the parent study still has
 open acceptance criteria, defer absorption.
 
 Identify the revision by the case ID and the accepted revision ID or
-digest of the final acceptance evidence. Check the [study record](../../../skills/references/study-record.md)
+digest of the final acceptance evidence. Check the [study record](../../../docs/references/study-record.md)
 for this pair. If already absorbed, return the existing summary.
 Resume interrupted absorption from its last verified step.
 
@@ -25,18 +25,18 @@ to recurring research problems.
 
 For each method, identify the required inputs, adjustable parameters,
 physical assumptions, applicability and supporting evidence. Keep
-case-specific parameters and numerical results in the [case profile](../../../skills/cases/README.md).
+case-specific parameters and results with the [research example](../../../examples/README.md#记录新案例).
 
 ## 3. Integrate with PDF Agent
 
-Compare each finding with the relevant [skills](../../../skills/README.md),
-[tools](../../../skills/references/execution.md), references and cases.
+Compare each finding with the relevant [skills](../../../docs/skills.md),
+[tools](../../../docs/references/execution.md), references and cases.
 Choose the smallest authorized change that captures each finding.
 
 - Extend an existing skill with validated decision guidance or correct outdated instructions.
 - Add shared scientific knowledge to the appropriate reference.
 - Generalize useful numerical scripts into reusable tools where appropriate.
-- Add or update the research example in the case library.
+- Update the relevant example and link new cases from the examples index.
 - Propose a new skill when a distinct capability is missing.
 
 Prefer improving existing capabilities over duplicating them.

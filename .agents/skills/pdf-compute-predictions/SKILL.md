@@ -16,7 +16,7 @@ Fix the quantity, units, x/Q or observable domain, member prescription and varyi
 | Registered dataset, FK predictions and fixed covariance | [nnpdf_comparison.prepare_nnpdf_dataset / compare_nnpdf_dataset](../../../docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset) |
 | Converted publication table with matching FK | [Local CommonData with native cuts and fixed t0](../../../docs/commondata-ingestion.md) |
 | Joint predictions for registered datasets | [nnpdf_joint_comparison.compare_nnpdf_datasets](../../../docs/dataset-comparison.md#compare-registered-datasets-jointly) |
-| Other quantities or sources | [native provider or minimal extension](../../../skills/references/execution.md) |
+| Other quantities or sources | [native provider or minimal extension](../../../docs/references/execution.md) |
 
 All Python tool modules are under `physics_agent.tools`. For ratios of aligned observables use `lhapdf_derived.divide`; statistics are in pdf-statistical-analysis.
 
