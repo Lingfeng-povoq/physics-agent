@@ -25,6 +25,10 @@ This is a planning record, not an executable schema accepted by `physics-agent p
 
 Describe tool readiness per operation: verified project adapter, upstream implementation requiring task-specific integration, or a method requiring development. These states describe the execution route; they do not redefine the user's scientific question.
 
+## Completed case revisions
+
+- [nn40-local50](../../examples/nn40-local50/#案例迁移) · ABSORBED 2026-12-16. The original acceptance digest identifies the revision. The repository migration links the [reusable checks](global-fit-checks.md), offline replay and evidence limits to that revision. Replaying the same ZIPs does not create a new study.
+
 ## Progress and reuse
 
 Store the record in the study's output area, such as `study-plan.md`, when persistence is useful. Include commands, software/input identities, job/run locations, failed boundaries and links to checks; large arrays remain in their own files.

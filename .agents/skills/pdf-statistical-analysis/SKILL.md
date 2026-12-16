@@ -14,6 +14,7 @@ Fix the estimand, data/member axes, error representation, centre, interval and c
 | Replica PDF with one alpha_s pair | [replicas+as native route](../../../docs/pdf-alpha-s.md). Keep the appended centres outside ordinary replica statistics and record the one-sided envelope and quadrature rule. |
 | Complete ordered member values | [pdf_statistics.summarize_members / MemberValues.summary](../../../docs/pdf-moments.md#statistical-conventions) |
 | Aligned derived observables | [pdf_derived.ratio, member_covariance, member_correlation, replica_quantiles](../../../docs/pdf-derived.md#statistics) |
+| Stored native prediction mean with all MC error columns | [PredictionBlock and score_block](../../../docs/dataset-comparison.md#stored-replica-predictions). Keep a missing member-0 convolution absent. Compare full and process-marginal statistics separately. |
 | Data/prediction arrays with fixed covariance | [dataset_comparison.compare_dataset](../../../docs/dataset-comparison.md) |
 | Registered dataset | [nnpdf_comparison.compare_nnpdf_dataset](../../../docs/dataset-comparison.md#compare-a-registered-nnpdf-dataset) |
 | Several registered datasets sharing systematic sources or a fixed reference | [Joint comparison and covariance](../../../docs/dataset-comparison.md#compare-registered-datasets-jointly) |

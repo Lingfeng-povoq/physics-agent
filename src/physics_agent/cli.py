@@ -106,6 +106,11 @@ def main(argv=None):
                         help="Force this stage and its dependants to execute; earlier stages still require valid evidence")
     status = commands.add_parser("status")
     status.add_argument("run_directory", type=Path)
+    replay = commands.add_parser("replay", help="Audit a frozen global fit without native execution")
+    replay.add_argument("case", choices=["nn40-local50"])
+    replay.add_argument("--archive", type=Path, required=True)
+    replay.add_argument("--supplement", type=Path, required=True)
+    replay.add_argument("--output", type=Path, required=True, help="New directory for audit records")
     moments = commands.add_parser("moments", help="Integrate member-resolved moments using local LHAPDF grids")
     moments.add_argument("task", type=Path)
     moments.add_argument("--output", type=Path, required=True, help="New output directory; existing directories are not overwritten")
@@ -145,6 +150,16 @@ def main(argv=None):
             value["stage_execution"] = {stage["name"]: stage.get("execution", "not_started") for stage in result["stages"]}
             if "resume" in result:
                 value["resume"] = result["resume"]
+        elif args.command == "replay":
+            try:
+                from physics_agent.workflows.replay import run_replay
+            except ModuleNotFoundError as exc:
+                raise ValueError(f"Missing {exc.name}. Install the replay extra with pip install '.[replay]'") from exc
+            result = run_replay(args.archive, args.supplement, args.output)
+            code = result["returncode"]
+            value = {k: result[k] for k in ("case", "status", "stage", "global_per_point", "accepted",
+                                            "returncode", "error") if k in result}
+            value["run_directory"] = str(args.output.resolve())
         elif args.command == "moments":
             from physics_agent.workflows.moments import run_moments
             result, code = run_moments(args.task, args.output, args.pdf_path)

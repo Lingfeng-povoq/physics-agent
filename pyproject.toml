@@ -19,6 +19,7 @@ classifiers = [
 [project.optional-dependencies]
 nnpdf = ["nnpdf==4.1.6"]
 test = ["pytest>=8"]
+replay = ["numpy>=1.26", "scipy>=1.11", "threadpoolctl>=3"]
 
 [project.scripts]
 physics-agent = "physics_agent.cli:main"
