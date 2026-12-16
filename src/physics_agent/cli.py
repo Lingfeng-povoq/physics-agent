@@ -106,6 +106,16 @@ def main(argv=None):
                         help="Force this stage and its dependants to execute; earlier stages still require valid evidence")
     status = commands.add_parser("status")
     status.add_argument("run_directory", type=Path)
+    fit = commands.add_parser("fit", help="Plan, run or resume a bounded native fit")
+    actions = fit.add_subparsers(dest="action", required=True)
+    actions.add_parser("plan").add_argument("config", type=Path)
+    start = actions.add_parser("run")
+    start.add_argument("config", type=Path)
+    start.add_argument("--output", type=Path, required=True)
+    restart = actions.add_parser("resume")
+    restart.add_argument("output", type=Path)
+    for action in (start, restart):
+        action.add_argument("--pause-after", type=int, help="Stop after N completed training candidates")
     replay = commands.add_parser("replay", help="Audit a frozen global fit without native execution")
     replay.add_argument("case", choices=["nn40-local50"])
     replay.add_argument("--archive", type=Path, required=True)
@@ -128,6 +138,9 @@ def main(argv=None):
             if args.fingerprint and value["ready"]:
                 from physics_agent.workflows.recovery import capture_runtime
                 value["runtime_fingerprint"] = capture_runtime(load_task(args.task))
+        elif args.command == "fit":
+            from physics_agent.workflows.fit import command as fit_command
+            value, code = fit_command(args)
         elif args.command == "status":
             filename = "workflow.json" if (args.run_directory / "workflow.json").is_file() else "manifest.json"
             value = json.loads((args.run_directory / filename).read_text())

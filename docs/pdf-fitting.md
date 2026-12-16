@@ -1,6 +1,6 @@
 # Native PDF fitting and Level-0 closure
 
-`physics_agent.tools.pdf_fitting.NativeFit` records commands and artifacts from
+Use [`physics-agent fit`](fit-study.md) for managed real-data fitting, candidate selection and recovery. For individual stages, `physics_agent.tools.pdf_fitting.NativeFit` records commands and artifacts from
 NNPDF 4.1.6. It accepts a native YAML runcard from any dataset supported by the
 installed NNPDF. `vp-setupfit` creates the native prepared inputs. `n3fit`
 trains one replica per stage using the original fast-kernel implementation.

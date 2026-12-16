@@ -12,6 +12,7 @@ A reproducible NNPDF research executor for an external agent harness.
 
 | 能力 | 入口 | 已验证范围 |
 | --- | --- | --- |
+| 从配置启动新拟合 | [`physics-agent fit`](docs/fit-study.md) · [HERA 实测](examples/fit-iteration-dis/VALIDATION.md) | 训练与接续、全池筛选、EKO 演化、原生 postfit、LHAPDF 回读和两轮共同评价 |
 | 全球拟合档案复核 | [`physics-agent replay nn40-local50`](examples/nn40-local50/) | 从两份外部 ZIP 重算全局及分过程 χ²，核查候选、网格、误差带和成本。无需重新训练 |
 | PDF 点值、组合、比值和有限区间矩 | [`LHAPDFEnsemble.point`、`point_ratio`、`moment`、`moment_ratio`](docs/pdf-derived.md#direct-lhapdf-evaluation) | 真实 LHAPDF 网格上的点值比和矩比，逐成员核验。保存输入指纹、分母诊断与积分收敛 |
 | 单独运行有限区间矩任务 | [`physics-agent moments`](docs/pdf-moments.md) | LHAPDF 光子矩和总动量回归。独立任务配置可指定收敛、截断和尾部检查 |

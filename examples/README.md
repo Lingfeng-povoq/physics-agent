@@ -7,7 +7,7 @@
 | 研究问题 | 案例和配置 | 方法与验收 |
 | --- | --- | --- |
 | 如何核对独立全球拟合的 χ²、筛选与成员来源？ | [nn40-local50 档案重放](nn40-local50/) | [中心、相关性与交付核查](../docs/references/global-fit-checks.md) |
-| 如何用真实 HERA 数据拟合，并在更新 t₀ 后比较两轮结果？ | [首轮 runcard](fit-iteration-dis/round1.yml) · [研究设置](fit-iteration-dis/study.json) | [训练、迭代与共同评价](../docs/pdf-fit-iteration.md) |
+| 如何用真实 HERA 数据拟合，并在更新 t₀ 后比较两轮结果？ | [拟合控制器](../docs/fit-study.md) · [实测](fit-iteration-dis/VALIDATION.md) · [首轮 runcard](fit-iteration-dis/round1.yml) · [研究设置](fit-iteration-dis/study.json) | [训练、迭代与共同评价](../docs/pdf-fit-iteration.md) |
 | 无噪声时能否恢复生成模型的可观测量？ | [HERA Level-0](level0-hera/) | [原生拟合与网格回读](../docs/pdf-fitting.md#level-0-evidence) |
 | 如何分辨训练波动与伪数据抽样的影响？ | [HERA Level-1 和 Level-2](closure-hera/) | [偏差、方差与单次伪实验的限制](../docs/pdf-closure.md) |
 | 低估部分相关系统误差会怎样影响拟合？ | [双通道 HERA 对照](inconsistent-closure/) | [配对拟合与协方差复核](../docs/pdf-inconsistent-closure.md) |

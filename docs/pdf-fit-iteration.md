@@ -2,6 +2,8 @@
 
 这里的入口面向固定实验数据、理论和 cuts 的两轮原生 n3fit。先用一套发布 PDF 的 member 0 建立训练用 t0，然后由第一轮 postfit 网格产生新 t0 与新的预处理区间。每轮重新原生采样伪数据和训练；共同评价另用一份冻结的矩阵。[NNPDF 原生迭代](https://docs.nnpdf.science/tutorials/run-iterated-fit.html)
 
+[从配置运行两轮](fit-study.md) · [实测与未通过的诊断](../examples/fit-iteration-dis/VALIDATION.md)。`run_study.py` 将以下阶段连起来，也可单独调用各脚本。
+
 ## 输入与训练
 
 示例卡 [round1.yml](../examples/fit-iteration-dis/round1.yml) 使用已缓存 NLO theory 40000001、HERA 318 GeV 的两组非极化中性流约化截面。按原生内部 cuts 同时固定 \(Q^2\)、\(W^2\) 门槛，两组属于同一个 HERACOMB 误差组。实验中心来自发布数据。 `genrep: true` 生成训练 MC 伪数据，不启用 closure。 [study.json](../examples/fit-iteration-dis/study.json) 声明成员、postfit 及迭代种子和诊断门槛。

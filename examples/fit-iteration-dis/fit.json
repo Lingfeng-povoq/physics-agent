@@ -1,0 +1,13 @@
+{
+  "schema": "fit-study/v1",
+  "purpose": "Fit real HERA 318 GeV DIS data and retain the complete native accepted ensemble for the iteration study.",
+  "name": "pa43_hera318_round1",
+  "runcard": "round1.yml",
+  "sha256": "95520e529ff11e8fd7624bffb7d2ae40c748f8d45e42b97e7834be2be0976308",
+  "backend": "nnpdf-4.1.6",
+  "theory": {"ID": 40000001, "PTO": 1, "alphas": 0.118},
+  "t0": "NNPDF40_nlo_as_01180",
+  "pool": {"initial": 6, "minimum": 3, "maximum": 6},
+  "veto": {"chi2_nsigma": 4.0, "arclength_nsigma": 4.0, "integrability": 0.5},
+  "resources": {"workers": 3, "worker_rss_mib": 6144, "stage_seconds": 1800, "training_retries": 1}
+}

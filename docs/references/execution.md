@@ -37,6 +37,7 @@ contains a runnable example, input contract, output and scientific checks.
 | Real-data fit and native t0/preprocessing iteration | [Two-round DIS example](../pdf-fit-iteration.md) | Prepared experimental data, independent saved-weight scores, a fixed comparison covariance and native report |
 | Native QED fit with one LUX iteration | [FiatLux, EKO and LHAPDF chain](../pdf-qed-fitting.md) | Scoped real photon members, photon-aware normalization and saved-weight fit checks |
 | Polarized DIS fit and saved-weight recovery | [Native polarized route](../pdf-polarized-fitting.md) · [TSR replay](../native-recovery.md#极化-tsr-的适用入口) | Check the exact architecture, original seed, T3/T8 and dependent export metadata |
+| Managed real-data PDF fit | [`physics-agent fit`](../fit-study.md) · [HERA study](../../examples/fit-iteration-dis/VALIDATION.md) | One experimental group, QCD, MC t0 sampling, bounded n3fit, full-pool vetoes, EKO, postfit and readback |
 | Native PDF fit | [`NativeFit`](../pdf-fitting.md#python-entry-point) · [Level-0 example](../../examples/level0-hera) | Native preparation, n3fit replicas, EKO export, postfit and observable recovery within one DIS channel |
 | Controlled inconsistent closure | [Native scaled uncertainties and paired Level-2 fits](../pdf-inconsistent-closure.md) | One fixed outer draw, native export/readback, distinct generation, sampling and fitting matrices |
 | Noisy closure and statistics | [`closure_diagnostics`](../pdf-closure.md#array-interface) · [Level-1/2 example](../../examples/closure-hera) | Native pseudodata and fit plus independent arithmetic on stored arrays, conditional on one outer experiment |
@@ -116,9 +117,7 @@ hard-scattering calculation.
 
 Locate the first relevant error and a bounded log excerpt. Fix the responsible
 environment, input, method or output layer. Reuse matching evidence.
-The project's [resume mechanism](../resumable-workflow.md) applies
-only to its implemented benchmark controller. A native fit/job needs its own
-checkpoint/job support. See [native recovery](../native-recovery.md) for stage retries, prediction/export from saved weights and training state. A script without checkpoints reruns the affected unit.
+Use [`fit resume`](../fit-study.md) for fit studies. The [top-level resume command](../resumable-workflow.md) handles the frozen benchmark. Other native jobs need their own checkpoint support. See [native recovery](../native-recovery.md) for stage retries, prediction/export from saved weights and training state. A script without checkpoints reruns the affected unit.
 When a joint comparison rejects an error type or point axis, inspect the native
 variant definitions, source labels, cuts and FK rows. Resolve the source policy
 or the input mismatch explicitly. Treat a non-positive-definite result as a

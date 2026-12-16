@@ -4,6 +4,7 @@
 
 | 恢复目标 | 当前入口与边界 |
 | --- | --- |
+| fit-study 的阶段接续 | [`physics-agent fit resume RUN`](fit-study.md) 核对输入和已完成产物，原候选的新尝试沿用种子。科学筛除按缺额增补候选 |
 | 冻结 benchmark 的阶段接续 | `physics-agent status RUN` 后用 `physics-agent resume RUN --repository-root REPO --offline`。检查锁和真实进程、合同及输入哈希、资产和解压文件、科学运行环境和代码签名、各阶段 checkpoint 和产物哈希。已有接受证据时重建报告，受影响阶段及其下游重算。保留旧目录及复用的证据依赖。[控制器说明](resumable-workflow.md) |
 | 原生阶段失败后的重放 | [NativeFit](pdf-fitting.md#python-entry-point) 校验原始 runcard、独占锁、前置阶段记录、退出码及声明产物。它会拒绝覆盖已有的失败记录、日志或目的文件。先确认该阶段的完整输入，再在新目录运行相同阶段。重复准备需理论/FK、CommonData、t₀ 和卡。训练需原生 setup 落盘的 `md5`、cuts/矩阵和声明的种子、约束。演化需声明的精确 exportgrid 集合与匹配 EKO。postfit 需已演化成员文件及训练元数据。比较需完整 fit、同名网格及模板的理论资产。若移用已有阶段产物，记录并核对每项输入和哈希。通用 NativeFit 没有自动跨目录导入成功 checkpoint 的命令。 |
 | 已保存权重 · 重建预测或重新导出 | 用相同卡、归一化、种子、模型构造和额外输入重建。例如极化 TSR [成员回放](#极化-tsr-的适用入口)，以及 4.7a 的 photon-aware [analyse.py](../examples/qed-fitting/analyse.py)。可生成预测／导出，再在新路径运行匹配的后续验证。 |
