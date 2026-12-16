@@ -13,6 +13,8 @@ Record:
 - Resource/access constraints and the relevant existing authorization.
 - Acceptance criteria chosen for the claim, including the source and precision of reference values.
 
+For a [review handoff](../../roles/protocol.md), link the task directory, request digest, actual assurance level and disposition here. Keep the original run and any unresolved warnings intact.
+
 ## Dependency plan
 
 For each necessary step, record its inputs, method, executable route, outputs and completion check. An adequate table is:

@@ -10,6 +10,8 @@ description: "Choose the scientific method and necessary steps for a new parton-
 3. Choose the implementation for each required calculation from the [tool routes](../../../docs/references/execution.md). Check the matching tool's scientific contract before writing code. A missing example is not a missing capability.
 4. For work spanning dependencies or sessions, use a compact [study record](../../../docs/references/study-record.md): input, method, output, check and status per step. This is not a CLI task JSON. Set meaningful validation tolerances before checking target results.
 
+If a second judgment can change a decision, choose only the relevant [responsibility](../../../roles/README.md). Check authorization, available capabilities, information access and dispatch budget. Freeze the question and minimum assurance before handing off. Leave training to the numerical controller.
+
 | Need | Skill |
 | --- | --- |
 | Resolve inputs | pdf-prepare-inputs |

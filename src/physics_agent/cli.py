@@ -104,6 +104,8 @@ def main(argv=None):
     resume.add_argument("--preparation-timeout", type=int, default=1800)
     resume.add_argument("--from-stage", choices=["calculation", "native", "acceptance", "report"],
                         help="Force this stage and its dependants to execute; earlier stages still require valid evidence")
+    from physics_agent.workflows import review
+    review.register(commands)
     status = commands.add_parser("status")
     status.add_argument("run_directory", type=Path)
     fit = commands.add_parser("fit", help="Plan, run or resume a bounded native fit")
@@ -141,9 +143,17 @@ def main(argv=None):
         elif args.command == "fit":
             from physics_agent.workflows.fit import command as fit_command
             value, code = fit_command(args)
+        elif args.command in {"roles", "review"}:
+            try:
+                value, code = review.command(args)
+            except ModuleNotFoundError as exc:
+                raise ValueError(f"Missing {exc.name}. Install physics-agent[replay] for numerical reviews.") from exc
         elif args.command == "status":
             filename = "workflow.json" if (args.run_directory / "workflow.json").is_file() else "manifest.json"
             value = json.loads((args.run_directory / filename).read_text())
+            if value.get("schema") == "research-handoff/v1":
+                from physics_agent.workflows.handoff import inspect_run
+                value = inspect_run(args.run_directory)
         elif args.command in {"benchmark", "resume"}:
             from physics_agent.workflows.benchmark import run_benchmark, resume_benchmark
             if args.command == "benchmark":

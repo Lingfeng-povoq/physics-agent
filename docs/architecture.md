@@ -6,7 +6,9 @@
 
 通用 CLI 的 `plan / prepare / run` 支持 `pdf_compare` 和 `dataset_chi2`。矩计算和 W+jet 复现各有专用命令，详见[复现记录](reproduction.md)和[工作流实测](benchmark-workflow-validation.md)。真实数据小拟合从 [`physics-agent fit`](fit-study.md) 进入。它管理有界进程、候选顺序和恢复证据，角色分工不参与调度。单阶段原生操作从 Python 接口 [`NativeFit`](pdf-fitting.md) 或[具体案例](../examples/README.md#拟合与验证)进入。对应文档记录了 NNPDF 4.1.6 下验证过的范围。HPC 调度、自定义 PDF 格式和 MCP 服务仍属后续设计。
 
-单独的 [`replay` 入口](../examples/nn40-local50/) 复核已经完成的研究。通用数值工具接收带标签的数组，案例适配器负责两份档案、版本和来源链，工作流写出新报告。可按[协作设计提案](../roles/README.md)分配研究职责，当前操作不要求启动子代理。
+单独的 [`replay` 入口](../examples/nn40-local50/) 复核已经完成的研究。通用数值工具接收带标签的数组，案例适配器负责两份档案、版本和来源链，工作流写出新报告。
+
+[科研分工](../roles/README.md)由 `roles` 提供长期职责，`review` 冻结具体任务、输入与主结果，记录能力匹配、意见和裁决。宿主负责授权、实际派工与隔离。数值复核只读任务包，通过另一条求解路径复算。采纳仅适用于指定的科学问题，原研究状态与发布权限不变。
 
 ## 从 NNPDF 复用什么
 

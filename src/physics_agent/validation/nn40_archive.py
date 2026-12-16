@@ -213,3 +213,14 @@ def replay_scores(base, extra, selected):
             "card_sha256": run["card_sha256"], "observation": "unfluctuated_data",
             "denominator": "retained_experimental_points", "prescriptions": ["exp", "t0"],
             "statistic_rtol": 2e-7, "statistic_atol": 1e-8}, receipts
+
+
+def review_inputs(base, directory):
+    """Project an already verified case onto just the common axes and numerical inputs."""
+    axes, groups, _ = _points(base)
+    for name, points in axes.items():
+        with np.load(io.BytesIO(base.read(RUN + name + ".npz")), allow_pickle=False) as npz:
+            path = directory / (name + ".npz")
+            np.savez(path, point_id=np.array(points), process=[groups[p] for p in points],
+                     D=npz["D"], T=npz["T"], C_exp=npz["C_exp"], C_t0=npz["C_t0"])
+            yield path

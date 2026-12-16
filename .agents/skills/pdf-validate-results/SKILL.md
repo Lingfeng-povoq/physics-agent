@@ -14,6 +14,8 @@ State the claim being checked and distinguish execution success, numerical accur
 
 Check existing tool diagnostics and reuse verified evidence when dependencies match. Read [tool routes](../../../docs/references/execution.md) and [physics conventions](../../../docs/references/physics-conventions.md) only as needed. A frozen registered benchmark retains its original complete checker/controller. A second command sharing the same convolution is not an independent perturbative calculation.
 
+For a [review](../../../roles/protocol.md), seal the response before comparing evidence. Separate a self-check, technical worker and scientific reviewer. Claim blinding only with documented isolation and excluded answer access. Record the coordinator’s decision and unresolved differences, even when the numbers agree.
+
 For a [completed fit](../../../docs/references/global-fit-checks.md), align attempts, ordered veto masks, publication links and grid hashes before checking prediction columns. A correct mean can hide a permutation. Record whether column evidence was captured during production or only later.
 
 For [polarized fitting](../../../docs/pdf-polarized-fitting.md), verify member TSR draws and first moments in dx, replay the shifted FK-basis positivity tensors and compare all-flavour EKO contractions and off-node predictions with LHAPDF.

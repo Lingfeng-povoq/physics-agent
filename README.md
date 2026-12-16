@@ -13,6 +13,7 @@ A reproducible NNPDF research executor for an external agent harness.
 | 能力 | 入口 | 已验证范围 |
 | --- | --- | --- |
 | 从配置启动新拟合 | [`physics-agent fit`](docs/fit-study.md) · [HERA 实测](examples/fit-iteration-dis/VALIDATION.md) | 训练与接续、全池筛选、EKO 演化、原生 postfit、LHAPDF 回读和两轮共同评价 |
+| 专业分工与复核 | [`physics-agent roles` 和 `review`](roles/) | 七项职责，单代理自检与分进程复算。全球 χ² 的相关性对照和 HERA 网格偏差逐点核查 |
 | 全球拟合档案复核 | [`physics-agent replay nn40-local50`](examples/nn40-local50/) | 从两份外部 ZIP 重算全局及分过程 χ²，核查候选、网格、误差带和成本。无需重新训练 |
 | PDF 点值、组合、比值和有限区间矩 | [`LHAPDFEnsemble.point`、`point_ratio`、`moment`、`moment_ratio`](docs/pdf-derived.md#direct-lhapdf-evaluation) | 真实 LHAPDF 网格上的点值比和矩比，逐成员核验。保存输入指纹、分母诊断与积分收敛 |
 | 单独运行有限区间矩任务 | [`physics-agent moments`](docs/pdf-moments.md) | LHAPDF 光子矩和总动量回归。独立任务配置可指定收敛、截断和尾部检查 |
@@ -116,7 +117,7 @@ PDF 比较的两个压缩包合计约 98 MB；ATLAS 任务另需下载约 **2.81
 | `configs/` | 注册任务与示例，包括独立的矩工具配置 |
 | [`.agents/skills/`](.agents/skills/) | 按物理问题选择项目技能 |
 | [`examples/`](examples/README.md) | 具体研究的配置、脚本和验证方法 |
-| [`roles/`](roles/README.md) | 科研职责与独立复核设计草案，未启用代理运行时 |
+| [`roles/`](roles/README.md) | 专业职责、可移植派工协议和实测案例 |
 | `docs/` | 架构、工作流、环境与复现记录。共享的[物理约定](docs/references/physics-conventions.md)和[工具说明](docs/references/execution.md)位于 `docs/references/` |
 | `tests/` | 输入错误、资产完整性、物理选择条件与失败/超时状态测试 |
 
