@@ -246,3 +246,50 @@ See [PDF representation validation](pdf-representation.md#实际验收入口).
 The raw-error reconstruction and independent χ² arithmetic
 use the native convolution arrays. See [the upstream tutorial](https://docs.nnpdf.science/tutorials/datthcomp.html)
 and [validphys covariance providers](https://docs.nnpdf.science/_modules/validphys/covmats.html).
+
+## Stored replica predictions
+
+For an unweighted MC ensemble with all error-member predictions and a stored
+mean prediction, use `physics_agent.tools.replica_replay`. This route also
+accepts a genuine member-0 convolution in a separate field. The original
+`MemberPredictions` interface still requires all members including 0.
+
+```python
+from physics_agent.tools.dataset_comparison import ExperimentalData
+from physics_agent.tools.pdf_derived import Ensemble
+from physics_agent.tools.replica_replay import (
+    PredictionBlock, score_block, combine_independent_blocks,
+)
+
+points = ("a/4", "b/7")
+data = ExperimentalData("A", points, [1, 2], points, [[1, .5], [.5, 1]], "experimental")
+block = PredictionBlock("A", Ensemble("release", 3, "replicas"), points, (1, 2),
+                        [[1, 3], [2, 4]], native_mean=[2, 3])
+receipt = block.column_hashes()  # Persist at generation time.
+score = score_block(data, block, {"a/4": "jet", "b/7": "W"})
+result = combine_independent_blocks([score])
+print(result["per_point"], result["process_weighted"], result["member0_per_point"])
+# 2/3 (up to rounding), 1.0, None
+```
+
+Use stable release and selection identifiers, a common ordered axis and an
+exhaustive mapping from every original point to one process. The replica
+axis must be exactly 1 through N in publication order. The supplied mean must
+agree with the predictions within reduction precision. Keep its original
+dtype on input. Stored values and the mean recomputed in float64 are scored
+separately. `member0=None` indicates missing data.
+
+`score_block` whitens all columns with the shared scaled Cholesky kernel,
+cross-checks the stored centre by a direct solve, and compares principal
+submatrix results against a solve with cross-process covariance set to zero.
+Combine only disjoint, independent experimental blocks in a common prescription
+and verified ensemble. The caller establishes independence and original labels.
+This algorithm does not infer missing shared sources or repair a covariance.
+
+When loading a later copy, call `block.verify_columns(trusted_receipt)`.
+The receipt uses canonical little-endian float64 column values and binds the
+ordered points, ensemble, block and member label. Preserve input file hashes,
+original precision, upstream grid identity and computation version separately.
+Fingerprints derived from the same copy under review do not establish its
+original provenance. See the [global fit checks](references/global-fit-checks.md)
+and [two-archive example](../examples/nn40-local50/).

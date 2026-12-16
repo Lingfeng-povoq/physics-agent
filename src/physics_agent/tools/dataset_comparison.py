@@ -65,6 +65,13 @@ def _factor(cov):
     return scale, lower, float(np.linalg.cond(corr)), asymmetry
 
 
+def _whiten(covariance, residuals):
+    """Whiten point-major residual columns using the same fixed metric."""
+    scale, lower, condition, asymmetry = _factor(covariance)
+    white = solve_triangular(lower, residuals / scale[:, None], lower=True)
+    return white, condition, asymmetry
+
+
 @dataclass(frozen=True, eq=False)
 class ExperimentalData:
     """One retained data selection with a fixed, explicitly labelled covariance.
@@ -155,9 +162,8 @@ def compare_dataset(data, predictions, *, groups=None, replica_ddof=0, confidenc
     for name, ids in selections.items():
         idx = [by_id[key] for key in ids]
         c = data.covariance[np.ix_(idx, idx)]
-        scale, lower, condition, asymmetry = _factor(c)
         residual = aligned[idx, :] - data.values[idx, None]
-        whitened = solve_triangular(lower, residual / scale[:, None], lower=True)
+        whitened, condition, asymmetry = _whiten(c, residual)
         chi = np.sum(whitened**2, axis=0)
         obs = MemberValues(e, dict(enumerate(chi)))
         summary = obs.summary(**summary_options)
