@@ -12,6 +12,7 @@ A reproducible NNPDF research executor for an external agent harness.
 
 | 能力 | 入口 | 已验证范围 |
 | --- | --- | --- |
+| 全球拟合档案复核 | [`physics-agent replay nn40-local50`](examples/nn40-local50/) | 从两份外部 ZIP 重算全局及分过程 χ²，核查候选、网格、误差带和成本。无需重新训练 |
 | PDF 点值、组合、比值和有限区间矩 | [`LHAPDFEnsemble.point`、`point_ratio`、`moment`、`moment_ratio`](docs/pdf-derived.md#direct-lhapdf-evaluation) | 真实 LHAPDF 网格上的点值比和矩比，逐成员核验。保存输入指纹、分母诊断与积分收敛 |
 | 单独运行有限区间矩任务 | [`physics-agent moments`](docs/pdf-moments.md) | LHAPDF 光子矩和总动量回归。独立任务配置可指定收敛、截断和尾部检查 |
 | 质子–质子部分子亮度 | [`LHAPDFEnsemble.luminosity`](docs/pdf-luminosity.md) | 真实 gg、五味 qqbar、带权和非对称用例。含等价 validphys 原生核、独立积分、三种归一化及同集能量比 |
@@ -106,7 +107,7 @@ PDF 比较的两个压缩包合计约 98 MB；ATLAS 任务另需下载约 **2.81
 
 | 路径 | 当前职责 |
 | --- | --- |
-| `src/physics_agent/cli.py` | `doctor / plan / prepare / run / moments / benchmark / resume / status` |
+| `src/physics_agent/cli.py` | `doctor / plan / prepare / run / replay / moments / benchmark / resume / status` |
 | `src/physics_agent/tools/` | 资产准备、NNPDF / LHAPDF 薄适配、数值计算 |
 | `src/physics_agent/workflows/` | 有界计算 worker、benchmark 控制器、checkpoint 与失效判断、进程管理和结果生成 |
 | `src/physics_agent/state/` | 日志、环境与哈希、manifest |
@@ -114,6 +115,7 @@ PDF 比较的两个压缩包合计约 98 MB；ATLAS 任务另需下载约 **2.81
 | `configs/` | 注册任务与示例，包括独立的矩工具配置 |
 | [`.agents/skills/`](.agents/skills/) | 按物理问题选择项目技能 |
 | [`examples/`](examples/README.md) | 具体研究的配置、脚本和验证方法 |
+| [`roles/`](roles/README.md) | 科研职责与独立复核设计草案，未启用代理运行时 |
 | `docs/` | 架构、工作流、环境与复现记录。共享的[物理约定](docs/references/physics-conventions.md)和[工具说明](docs/references/execution.md)位于 `docs/references/` |
 | `tests/` | 输入错误、资产完整性、物理选择条件与失败/超时状态测试 |
 
